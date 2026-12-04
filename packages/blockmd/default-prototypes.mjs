@@ -15,7 +15,8 @@ const MATCHED = [
   '<block is="separator" _="${hr}" :styles=\'{"align":"full"}\' />',
   // One image form: the caption paragraph is an optional NODE (`${p?/textarea}`), so
   // this matches an image with OR without a caption -- no second prototype needed.
-  '<block is="image" description="${p?/textarea}" url="${img/src}" alt="${img?/alt}" title="${img?/title}" align="center" size="l" />',
+  // Its `url` is one reference (`${img/link}`), as every image field holds one.
+  '<block is="picture" description="${p?/textarea}" url="${img/link}" alt="${img?/alt}" title="${img?/title}" align="center" size="l" />',
   [
     '<block is="codeExample">',
     '  <region name="tabs" widget="object_list" idField="@id" typeField="@type">',
@@ -46,7 +47,7 @@ const TAGGED = [
   // Standalone (always tagged): a teaser needn't have a title or link, so the
   // linked heading is optional too. Not in the grid below, where cards are bare
   // and an optional heading would let any paragraph read as a teaser.
-  '<block is="teaser" title="${h?/text}" head_title="${strong?/text}" href="${h?/link}" description="${p?/textarea}" />',
+  '<block is="teaser" title="${h?/text}" head_title="${strong?/text}" href="${h?/links}" description="${p?/textarea}" />',
   '<block is="introduction" value="${p,h*/slate}" />',
   [
     '<block is="slateTable">',
@@ -63,7 +64,7 @@ const TAGGED = [
   [
     '<block is="gridBlock" headline="${h/text}">',
     '  <region name="items" widget="blocks_layout">',
-    '    <block is="teaser" title="${h/text}" head_title="${strong?/text}" href="${h/link}" description="${p?/textarea}" />',
+    '    <block is="teaser" title="${h/text}" head_title="${strong?/text}" href="${h/links}" description="${p?/textarea}" />',
     '  </region>',
     '</block>',
   ].join('\n'),

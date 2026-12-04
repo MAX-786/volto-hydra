@@ -6,7 +6,8 @@
  * what a block's search text is.
  */
 import { htmlText, searchTextOptions, withSearchableText } from '@volto-hydra/helpers/searchableText.js';
-import { linkItemSnapshot } from '@volto-hydra/helpers/linkItem.js';
+import { imagePickMeta, linkItemSnapshot, objectBrowserSnapshot } from '@volto-hydra/helpers/linkItem.js';
+import { imageOnChangeArgs, storedImageShape } from '@volto-hydra/helpers/mappingConversions.js';
 import { buildBlockPathMap } from '@volto-hydra/helpers/buildBlockPathMap.js';
 import { getBlockByPath, updateBlockById } from '@volto-hydra/helpers/blockPath.js';
 import { buildIdFieldMap } from '@volto-hydra/helpers/buildBlockPathMap.js';
@@ -52,12 +53,14 @@ export function resolveSchemaExamples(page, { schemaFor }) {
 }
 
 // The markdown mount stores a link to a local object as the bare, non-stale
-// reference `[{'@id':'/path'}]` — the readable form, and the one that can't go
-// stale because the label lives on the target, not the link. Volto snapshots a
-// block link's summary at edit time and NEVER re-resolves it, so the
-// DISTRIBUTION this builds (what gets imported) must already carry the summary,
-// or the deployed teaser/link ships with no title/description. So fill it after
-// decode, from the local target — driven by the WIDGET (an `object_browser`
+// reference `{'@id':'/path'}` (a list of them where the picker takes
+// several): the readable form, and the one that can't go stale because the
+// label lives on the target, not the link. A pick in the editor stores a
+// snapshot of the picked item (objectBrowserSnapshot) and Plone NEVER
+// re-resolves it, so the DISTRIBUTION this builds (what gets imported) must
+// already carry the same snapshot, or the deployed teaser/link ships with no
+// title/description. So fill it after decode, from the local target, with the
+// same function the editor's pick is pinned to — driven by the WIDGET (an `object_browser`
 // field), never the field name: `href` is object_browser on a teaser but a
 // plain url string on a card, so only the schema knows which is a link. A
 // `url`-widget field is an external string and is left alone; an `@id` that
@@ -69,29 +72,26 @@ export function resolveSchemaExamples(page, { schemaFor }) {
 // `catalogEntry` gives an item's catalog entry, as a search returns it; the
 // snapshot is the link editor's own (linkItemSnapshot). A link already carrying
 // one keeps it.
-// The summary of a link's target, as Volto snapshots it when the link is picked.
-function linkSummary(id, target) {
-  // Mirror the server serializer's teaser summary. image_field names WHICH
-  // field a teaser pulls its preview from: an Image / a lead `image` field ->
-  // 'image'; a `preview_image` -> 'preview_image'; nothing -> '' (no preview).
-  const leadImage = !!(target.image && (target.image.blob_path || target.image.width));
-  const hasPreview = !!(target.preview_image || target['@type'] === 'Image');
-  const imageField = (target['@type'] === 'Image' || leadImage) ? 'image'
-    : (hasPreview ? 'preview_image' : '');
-  return {
-    '@id': id,
-    '@type': target['@type'],
-    Title: target.title ?? null,
-    Description: target.description ?? '',
-    title: target.title ?? null,
-    head_title: target.head_title ?? null,
-    getRemoteUrl: target.getRemoteUrl ?? null,
-    hasPreviewImage: hasPreview,
-    image_field: imageField,
-  };
+
+// What a pick of `target` stores in a link field (objectBrowserSnapshot, the
+// helper Volto's widget is pinned to), under the link's own `@id` as written.
+// `catalogEntry(target)`: the target as the object browser's search returns it
+// (metadata_fields: '_all').
+function pickSnapshot(id, target, def, catalogEntry) {
+  if (!catalogEntry) {
+    throw new Error(`a link field to ${id} needs catalogEntry: the item as the object browser's search returns it`);
+  }
+  // An image widget keeps the image's title and scales inside the reference
+  // (imagePickMeta), a link field the whole entry (objectBrowserSnapshot).
+  if (def.widget === 'image') return imageOnChangeArgs('single', id, imagePickMeta(catalogEntry(target)))[0];
+  return objectBrowserSnapshot({ ...catalogEntry(target), '@id': id }, def);
 }
 
-// Every object_browser value of a block, at any depth, replaced with fn(value):
+// An image field declaring `return: 'string'` holds a plain string
+// (storedImageShape), which carries nothing to fill or leave out.
+const holdsReference = (def, name) => def.widget !== 'image' || storedImageShape(name, def) !== 'string';
+
+// Every object_browser or image value of a block, at any depth, replaced with fn(value, def, name):
 // its own fields, the fields of its object_list items, and the blocks either
 // holds. `visit(block)` is called on each block reached.
 function mapLinkFields(block, schemaFor, fn, visit = () => {}) {
@@ -102,8 +102,8 @@ function mapLinkFields(block, schemaFor, fn, visit = () => {}) {
     for (const [field, def] of Object.entries(schema.properties)) {
       const v = block[field];
       if (v == null) continue;
-      if (def.widget === 'object_browser') {
-        block[field] = fn(v);
+      if (def.widget === 'object_browser' || def.widget === 'image') {
+        block[field] = fn(v, def, field);
       } else if (def.widget === 'object_list' && Array.isArray(v) && def.schema && def.schema.properties) {
         // Items are block instances; their object_browser fields, and any
         // content blocks they hold (a teaser inside a panel).
@@ -111,7 +111,7 @@ function mapLinkFields(block, schemaFor, fn, visit = () => {}) {
         for (const item of v) {
           if (!item || typeof item !== 'object') continue;
           for (const [f, d] of Object.entries(itemProps)) {
-            if (d.widget === 'object_browser' && item[f] != null) item[f] = fn(item[f]);
+            if ((d.widget === 'object_browser' || d.widget === 'image') && item[f] != null) item[f] = fn(item[f], d, f);
           }
           if (item.blocks && typeof item.blocks === 'object') {
             for (const child of Object.values(item.blocks)) mapLinkFields(child, schemaFor, fn, visit);
@@ -132,17 +132,19 @@ export function resolveLinkSummaries(items, { schemaFor, prefix = '', catalogEnt
   const isBareLink = (o) => o && typeof o === 'object' && !Array.isArray(o)
     && typeof o['@id'] === 'string' && Object.keys(o).length === 1;
 
-  // Fill a single object_browser field value in place. The widget stores the
-  // object-list-of-one shape Volto uses, `[{'@id'}]`; a value already carrying a
-  // summary (the snapshot form) is left untouched, so this only ever ENRICHES a
-  // bare reference and can't overwrite authored data.
-  const fillField = (value) => {
-    if (!Array.isArray(value)) return value;
-    return value.map((el) => {
-      if (!isBareLink(el)) return el;
-      const target = items.get(localId(el['@id']));
-      return target ? linkSummary(el['@id'], target) : el; // unresolvable -> keep bare
-    });
+  // Fill an object_browser field value. A single picker (mode link or image)
+  // stores ONE reference, `{'@id'}`; a multiple one a list of them. A value
+  // already carrying a summary (the snapshot form) is left untouched, so this
+  // only ever ENRICHES a bare reference and can't overwrite authored data.
+  const fillOne = (el, def) => {
+    if (!isBareLink(el)) return el;
+    const target = items.get(localId(el['@id']));
+    if (!target) return el; // unresolvable -> keep bare
+    return pickSnapshot(el['@id'], target, def, catalogEntry);
+  };
+  const fillField = (value, def, name) => {
+    if (!holdsReference(def, name)) return value;
+    return Array.isArray(value) ? value.map((el) => fillOne(el, def)) : fillOne(value, def);
   };
 
   // Every text link in a value: a slate node `{ type: 'link', data: { url } }`.
@@ -181,11 +183,17 @@ export function resolveLinkSummaries(items, { schemaFor, prefix = '', catalogEnt
 export function withoutLinkSummaries(page, { schemaFor, targetOf, catalogEntry = null }) {
   if (!page.blocks) return page;
   const blocks = structuredClone(page.blocks);
-  const strip = (value) => (Array.isArray(value) ? value.map((el) => {
+  // One reference (a single picker) or a list of them (a multiple one).
+  const stripOne = (el, def) => {
     if (!el || typeof el !== 'object' || typeof el['@id'] !== 'string' || Object.keys(el).length === 1) return el;
     const target = targetOf(el['@id']);
-    return target && JSON.stringify(el) === JSON.stringify(linkSummary(el['@id'], target)) ? { '@id': el['@id'] } : el;
-  }) : value);
+    return target && JSON.stringify(el) === JSON.stringify(pickSnapshot(el['@id'], target, def, catalogEntry))
+      ? { '@id': el['@id'] } : el;
+  };
+  const strip = (value, def, name) => {
+    if (!holdsReference(def, name)) return value;
+    return Array.isArray(value) ? value.map((el) => stripOne(el, def)) : stripOne(value, def);
+  };
   const stripTextLinks = (value) => {
     if (!value || typeof value !== 'object') return;
     if (Array.isArray(value)) { value.forEach(stripTextLinks); return; }

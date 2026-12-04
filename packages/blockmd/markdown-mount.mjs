@@ -26,6 +26,13 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { join, dirname, relative, extname, basename } from 'path';
 import ignore from 'ignore';
 import { decodePage } from './prototype-mapping.mjs';
+import {
+  assignTemplate,
+  slotOf,
+  templateIdOf,
+  templateOf,
+  templateRefMatcher,
+} from '@volto-hydra/helpers/templateMembership.js';
 
 /**
  * Decode one page to a content object. The one markdown source format is the
@@ -93,6 +100,10 @@ export function resolveMediaUrl(url, base, prefix = '') {
   return prefix && prefix !== '/' ? prefix + (treePath === '/' ? '' : treePath) : treePath;
 }
 
+/** The field names whose plain string plone.restapi resolves as an address on
+ *  any block (ResolveUIDDeserializerBase.fields). */
+export const PLONE_ADDRESS_FIELDS = ['url', 'href', 'preview_image'];
+
 /** An `@id` written as a path relative to the page (`./x`, `../x`, `x.md`), not
  *  an object list item's own id (`link-1`). */
 const isRelativePath = (id) => /^\.\.?\//.test(id) || id.split('#')[0].endsWith('.md');
@@ -118,7 +129,7 @@ const isLinkList = (value) => Array.isArray(value) && value.length > 0 && value.
 /** Walk a decoded page and rewrite hand-authored relative references against
  *  `base`, prefixed by the mount path so they match the served @ids: every
  *  slate link's `.md` url, every link field's `@id` (one reference or a list
- *  of them), and every image block's media `url`. */
+ *  of them), and a plain address under a name Plone resolves. */
 export function resolveMarkdownLinksInBlocks(node, base, prefix = '') {
   if (Array.isArray(node)) { node.forEach((n) => resolveMarkdownLinksInBlocks(n, base, prefix)); return node; }
   if (!node || typeof node !== 'object') return node;
@@ -130,8 +141,17 @@ export function resolveMarkdownLinksInBlocks(node, base, prefix = '') {
     if (isLinkList(value)) node[key] = value.map(resolvedRef);
     else if (isLinkRef(value)) node[key] = resolvedRef(value);
   }
-  if (node['@type'] === 'image' && typeof node.url === 'string') {
-    node.url = resolveMediaUrl(node.url, base, prefix);
+  // A plain string under one of the names Plone resolves as an address
+  // (ResolveUIDDeserializerBase.fields), on any block: the same rule Plone
+  // applies, keyed on those names alone, never on a block type.
+  // Every value under those names is an address, so a bare relative name
+  // (`shot.png`) is one too, unlike an `@id`, which may be a list item's own id.
+  for (const key of PLONE_ADDRESS_FIELDS) {
+    const value = node[key];
+    if (typeof value !== 'string') continue;
+    node[key] = value.split('#')[0].endsWith('.md')
+      ? resolveMarkdownLink(value, base, prefix)
+      : resolveMediaUrl(value, base, prefix);
   }
   for (const value of Object.values(node)) resolveMarkdownLinksInBlocks(value, base, prefix);
   return node;
@@ -630,8 +650,8 @@ function normalizeInstanceTemplateFields(items) {
   for (const [, page] of items) {
     const blocks = page.blocks || {};
     const top = (page.blocks_layout || {}).items || [];
-    const own = new Set([page.UID && `resolveuid/${page.UID}`, page['@id']].filter(Boolean));
-    const isTemplate = top.some((bid) => blocks[bid] && own.has(blocks[bid].templateId));
+    const isOwn = templateRefMatcher(page);
+    const isTemplate = top.some((bid) => blocks[bid] && isOwn(templateIdOf(blocks[bid])));
     if (isTemplate) continue;
     const walk = (container) => {
       for (const block of Object.values(container.blocks || {})) {
@@ -639,9 +659,12 @@ function normalizeInstanceTemplateFields(items) {
         // Only a block that actually fills a slot (templateId + slotId). A
         // templateId block with NO slotId is the render bug — leave it bare so
         // the validator flags it rather than papering it over with defaults.
-        if (block.templateId && block.slotId) {
-          if (typeof block.fixed !== 'boolean') block.fixed = false;
-          if (typeof block.readOnly !== 'boolean') block.readOnly = false;
+        if (templateIdOf(block) && slotOf(block)) {
+          const { fixed, readOnly } = templateOf(block);
+          assignTemplate(block, {
+            fixed: typeof fixed === 'boolean' ? fixed : false,
+            readOnly: typeof readOnly === 'boolean' ? readOnly : false,
+          });
         }
         walk(block);
       }

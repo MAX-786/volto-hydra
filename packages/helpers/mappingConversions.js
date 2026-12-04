@@ -131,9 +131,11 @@ export function targetKind(wrapped) {
   // widget's own default, so an undeclared mode means several. Answering
   // 'link' for every non-image mode offered a multi field the conversion that
   // gives ONE reference, which would quietly reduce it to its first.
+  // A schema's `return` beats the mode (storedLinkShape), as it does in
+  // Volto's widget.
   if (def.widget === 'object_browser') {
     if (def.mode === 'image') return 'image_link';
-    return def.mode === 'link' ? 'link' : 'links';
+    return storedLinkShape(undefined, def) === 'single' ? 'link' : 'links';
   }
   if (def.widget === 'url') return 'link';
   if (def.widget === 'image') return 'image';
@@ -160,16 +162,25 @@ export function targetKind(wrapped) {
  * @param {string} widget - The widget name from the schema field
  * @param {Object} fieldDef - The full field definition (to check mode, etc.)
  */
-export function widgetToTargetType(widget, fieldDef) {
+export function widgetToTargetType(widget, fieldDef, fieldName) {
   if (widget === 'object_browser') {
     // `mode` says how many the author can pick, so it says which type: one
     // image reference, one link, or several. 'multiple' is the widget's own
-    // default, so an undeclared mode means several.
+    // default, so an undeclared mode means several. A schema's `return` beats
+    // the mode (storedLinkShape), as it does in Volto's widget.
     if (fieldDef?.mode === 'image') return 'image_link';
-    return fieldDef?.mode === 'link' ? 'link' : 'links';
+    return storedLinkShape(fieldName, fieldDef) === 'single' ? 'link' : 'links';
   }
-  // ImageWidget: string value + sibling image_field/image_scales fields on the block
-  if (widget === 'image') return 'image';
+  // An image widget stores what storedImageShape says, as the editor writes
+  // it: ONE image reference (`image_link`, its scales inside) unless the
+  // field's `return` asks for a plain url (`image`, its image_field and
+  // image_scales beside it on the block) or a list.
+  if (widget === 'image') {
+    const shape = storedImageShape(fieldName, fieldDef);
+    if (shape === 'string') return 'image';
+    if (shape === 'single') return 'image_link';
+    return 'links';
+  }
   if (widget === 'url') return 'link';
   if (widget === 'slate') return 'slate';
   if (widget === 'textarea') return 'textarea';
@@ -177,19 +188,6 @@ export function widgetToTargetType(widget, fieldDef) {
 }
 
 const unwrap = (def) => (def?.widget === 'copyFromTargetField' ? def.baseWidget : def);
-
-/**
- * The field NAMES whose plain string value plone.restapi resolves — and gives
- * `image_scales` to — all on its own: `ResolveUIDSerializerBase.fields`.
- *
- * This list is the whole reason a widget:image field's stored shape is not a
- * matter of taste. For a name in here, a bare string is resolved to the
- * image's URL and the scale table is attached beside it on the block. For any
- * OTHER name the string is left untouched: no resolution, no scales, so the
- * only form that survives a round trip is an object, whose `@id` is resolved
- * wherever it sits.
- */
-export const SERVER_RESOLVED_STRING_FIELDS = new Set(['url', 'href', 'preview_image']);
 
 const IMAGE_SHAPES = new Set(['string', 'single', 'multiple']);
 
@@ -249,20 +247,23 @@ export function linkRefs(value) {
 }
 
 /**
- * The shape a `widget: 'image'` field stores: 'string', 'single' (one object)
- * or 'multiple' (a list of them).
+ * The shape a `widget: 'image'` field stores: 'single' (one object), unless
+ * the field's `return` -- the option ObjectBrowserWidget already takes -- asks
+ * for 'string' or 'multiple'.
  *
- * Derived from the field's NAME, because that is what the server's own rule
- * keys on (SERVER_RESOLVED_STRING_FIELDS). A schema can say so explicitly with
- * `return`, the same option ObjectBrowserWidget already takes, for a field
- * whose consumer knows better than the name does.
+ * One image is one reference, `{ '@id', image_field, image_scales }`, whatever
+ * the field is called: plone.restapi resolves an object's `@id` in any field
+ * of any block, and puts the image's `image_scales` inside that object when
+ * the page is read. The field's name plays no part.
  *
- * Why it matters beyond scales: Volto's image block REQUIRES the string.
- * restapi's ImageBlockDeserializer calls `path2uid(block["url"])` with no type
- * check, so an object there raises AttributeError and every save of that page
- * returns 500 — an outage that took 63 pages of a production site with it.
+ * `return: 'string'` is for a block whose server-side code needs a bare
+ * string. Volto's own Image block is one: plone.restapi runs an extra save
+ * step on every block of type `image` (ImageBlockDeserializer) that calls
+ * `path2uid(block["url"])` and fails on anything but a string -- an outage
+ * that took 63 pages of a production site with it, from a list stored there.
+ * A block that holds its image as an object is simply not called `image`.
  *
- * @param {string} fieldName - the field's name in the block schema
+ * @param {string} fieldName - the field's name, for the error message
  * @param {Object} fieldDef - its definition (unwrapped if copy-from-target)
  */
 export function storedImageShape(fieldName, fieldDef) {
@@ -277,9 +278,9 @@ export function storedImageShape(fieldName, fieldDef) {
     return declared;
   }
   // A single reference, not a list of one. `multiple` exists for a field that
-  // really holds several; nothing here does, and a selection list wrapping one
-  // image was only ever the picker's own value shape leaking into storage.
-  return SERVER_RESOLVED_STRING_FIELDS.has(fieldName) ? 'string' : 'single';
+  // really holds several; a selection list wrapping one image was only ever
+  // the picker's own value shape leaking into storage.
+  return 'single';
 }
 
 /**
@@ -316,14 +317,12 @@ export function urlInShape(shape, value) {
  * The whole `onChange(id, value, meta)` call for an image field, as
  * `[value, meta]`.
  *
- * Where the metadata goes follows the shape, and is not a free choice either.
- * `image_field` and `image_scales` beside the field (onChange's third
- * argument, which imageMetadata.js puts on the block, as core's
- * Blocks/Image/Edit.jsx:30-35 does) only mean anything where the server
- * resolves the block-level value -- the three names in
- * SERVER_RESOLVED_STRING_FIELDS. Under any other name they would sit next to a
- * value the server never resolved, describing nothing. There the metadata goes
- * INSIDE the object, which is where the serializer puts it on the way back.
+ * Where the metadata goes follows the shape. For one object (or a list of
+ * them) it goes INSIDE the object, which is where Plone's serializer puts the
+ * scales of an object's `@id` on the way back. For a bare string
+ * (`return: 'string'`) there is nowhere inside, so it is onChange's third
+ * argument, which imageMetadata.js puts beside the field on the block, as
+ * core's Blocks/Image/Edit.jsx:30-35 does.
  *
  * A pending reference (pendingImages.js) travels the same way: withUploaded
  * recurses, so a ref at `@id` has the uploaded image's URL put in its place
@@ -378,9 +377,9 @@ export function isAccepted(kind, def, conversion) {
  * source needs (a list into text is joined: `string`). undefined: nothing makes
  * it fit, so it isn't offered.
  */
-export function conversionFor(kind, def) {
+export function conversionFor(kind, def, fieldName) {
   const field = unwrap(def);
-  const derived = widgetToTargetType(field?.widget, field);
+  const derived = widgetToTargetType(field?.widget, field, fieldName);
   if (isAccepted(kind, def, derived)) return derived;
   return ACCEPTED[kind]?.[targetKind(def)]?.[0];
 }

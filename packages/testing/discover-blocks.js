@@ -11,6 +11,8 @@
  */
 
 import { isObjectListRegion, regionIdField } from '@volto-hydra/helpers/regionWidgets.js';
+import { isFixed, isReadOnly, slotOf, templateIdOf, templateRefMatcher } from '@volto-hydra/helpers/templateMembership.js';
+import { isUnlabelledDefinition } from '@volto-hydra/helpers';
 
 /**
  * Build a map of blockType → { fieldName → idField } for object_list fields.
@@ -121,7 +123,7 @@ function holdsBlocksIn(blockData, field) {
  * template's id but is the page's own, emptied like any other block.
  */
 function isLockedExample(b) {
-  return !!(b.blockData?.readOnly || /\/templates\//.test(b.pagePath));
+  return !!(isReadOnly(b.blockData) || /\/templates\//.test(b.pagePath));
 }
 
 /**
@@ -195,7 +197,7 @@ function offerRegionHolder(holders, key, candidate) {
 function buildEmptyRegionCases(blocksConfig, blocks) {
   // Prefer an example an editor can empty (see isLockedExample).
   // A page holding template content at all, open slots included.
-  const isTemplated = (b) => !!(b.blockData?.templateId || isLockedExample(b));
+  const isTemplated = (b) => !!(templateIdOf(b.blockData) || isLockedExample(b));
   // Then an example with blocks in THIS region: a container may draw only some
   // of its regions (a layout whose setting picks the left or the right
   // sidebar), and one that has content in a region draws it. Emptying a region
@@ -469,38 +471,6 @@ function variationOf(blockData) {
   );
 }
 
-/**
- * Is this document the template the block belongs to? A `templateId` is written
- * either as the template's path or as `resolveuid/<uid>`, so match both.
- *
- * @param {Object} content - The page JSON the block was found in
- * @param {string} templateId
- * @returns {boolean}
- */
-function isOwnDefinition(content, templateId) {
-  if (!templateId || typeof templateId !== 'string') return false;
-  const ids = new Set();
-  if (content?.['@id']) ids.add(new URL(content['@id'], 'http://x').pathname);
-  if (content?.UID) ids.add(`resolveuid/${content.UID}`);
-  if (ids.has(templateId)) return true;
-  return ids.has(new URL(templateId, 'http://x').pathname);
-}
-
-/**
- * Is this document a template definition that does not name itself? A definition
- * need not: its top-level blocks hold slots and name no template at all (the same
- * test the editor's merge uses when the document is opened).
- *
- * @param {Object} content - The page JSON
- * @returns {boolean}
- */
-function isUnlabelledDefinition(content) {
-  const top = Object.values(content?.blocks_layout || {})
-    .flatMap((ids) => (Array.isArray(ids) ? ids : []))
-    .map((id) => content.blocks?.[id])
-    .filter(Boolean);
-  return top.some((block) => block.slotId) && !top.some((block) => block.templateId);
-}
 
 /**
  * Can an author edit this instance, and what does it take? Only an editable
@@ -543,10 +513,10 @@ function isUnlabelledDefinition(content) {
  * @returns {{needsUnlock: boolean}|null} null when not a subject
  */
 function editableInstance(content, blockData) {
-  const templateId = blockData?.templateId;
+  const templateId = templateIdOf(blockData);
   const onOwnDefinition =
-    isOwnDefinition(content, templateId) ||
-    (!templateId && Boolean(blockData?.slotId) && isUnlabelledDefinition(content));
+    templateRefMatcher(content)(templateId) ||
+    (!templateId && Boolean(slotOf(blockData)) && isUnlabelledDefinition(content));
   // Template CHROME (`fixed` or `readOnly`) as opposed to slot CONTENT (neither,
   // and the author's own). A `fixed` member is re-inserted from the template on
   // every render — "copy block content from a page block with the same slotId" —
@@ -556,10 +526,10 @@ function editableInstance(content, blockData) {
   //
   // `fixed` alone is NOT chrome: a contentLayout is fixed with no templateId,
   // position-locked rather than template-owned, and is edited in place.
-  if (templateId && blockData?.fixed === true && !onOwnDefinition) {
+  if (templateId && isFixed(blockData) && !onOwnDefinition) {
     return null;
   }
-  if (blockData?.readOnly === true) {
+  if (isReadOnly(blockData)) {
     return onOwnDefinition ? { needsUnlock: true } : null;
   }
   return { needsUnlock: false };
@@ -917,7 +887,7 @@ function collectFieldMappingIssues(blockData, blockSchema, blocksConfig, issues)
     if (!kind) continue; // reported above: not a source the sidebar offers
     // The renderer converts as stored, and refuses an entry that stores none.
     if (!isAccepted(kind, targetDef, type)) {
-      const fix = conversionFor(kind, targetDef);
+      const fix = conversionFor(kind, targetDef, target);
       const how = type !== undefined ? `converted as "${type}"` : 'with no conversion stored';
       issues.push(
         `fieldMapping "${source}" → "${target}": puts a ${kind} ${how} into a ${targetKind(targetDef) ?? 'field nothing maps onto'}, ` +
@@ -1060,19 +1030,28 @@ function collectWidgetShapeIssues(
       }
     } else if (widget === 'image') {
       // ONE shape, and the field's schema says which: `storedImageShape` is the
-      // same function the widget writes with, and it keys on the NAME because
-      // that is what the server's own rule keys on. `url`, `href` and
-      // `preview_image` are resolved from a bare string (and get
-      // `image_scales`); under any other name only an object's `@id` is
-      // resolved, so a string there is an image nothing can scale.
+      // same function the widget writes with. One reference unless the
+      // field's `return` says otherwise, whatever the field is called.
       //
       // This branch USED to accept a string, one object AND an array, with a
       // comment calling all three legitimate. That made it vacuous: the shape
       // that 500s every save of a page (an object in an image block's `url`,
-      // which path2uid() calls with no type check) passed it, and so did three
-      // of this repo's own fixtures holding a bare string in a `single` field.
-      // A check that accepts every shape is not a check.
+      // which path2uid() calls with no type check) passed it. A check that
+      // accepts every shape is not a check.
       const shape = storedImageShape(field, def);
+      // Volto's Image block: plone.restapi runs an extra save step on every
+      // block of type `image` (ImageBlockDeserializer) that calls
+      // path2uid(block["url"]) and fails on anything but a string, so every
+      // save of the page returns 500. The schema is what's wrong here, whatever
+      // this one value holds: the editor writes what the schema says.
+      if (blockType === 'image' && field === 'url' && shape !== 'string') {
+        issues.push(
+          `field "url": a block of type "image" must declare its url \`return: "string"\` — ` +
+            `Plone's Image block save step (ImageBlockDeserializer) fails on anything else, so every ` +
+            `save of the page returns 500 — or hold its image as an object in a block not called "image".`,
+        );
+        continue;
+      }
       const empty = value === '' || (Array.isArray(value) && value.length === 0);
       const ok =
         empty || // cleared: the editor writes '' for "no image", which is unset, not a shape
@@ -1083,12 +1062,12 @@ function collectWidgetShapeIssues(
             : Array.isArray(value) && value.every((v) => v && typeof v['@id'] === 'string'));
       if (!ok) {
         const want = {
-          string: 'a bare url string (the server resolves this name and attaches image_scales)',
-          single: 'ONE reference, {"@id": url} (a string under this name is resolved by nobody)',
+          string: 'a bare url string (its schema declares return: "string")',
+          single: 'ONE reference, {"@id": url} (an image field stores one unless its return says otherwise)',
           multiple: 'a list of references, each with "@id"',
         }[shape];
         issues.push(
-          `field "${field}": an image field named "${field}" holds ${want} — got ` +
+          `field "${field}": this image field holds ${want} — got ` +
             `${Array.isArray(value) ? `array(${value.length})` : typeof value}.`,
         );
       }
@@ -1477,7 +1456,7 @@ function isContainmentExempt(entry, blockData, rules = { slots: [] }, pagePath =
     return true;
   }
   if (entry.allowedSiblingTypes.includes(entry.blockType)) return true;
-  const slotId = blockData && blockData.slotId;
+  const slotId = blockData && slotOf(blockData);
   return !!slotId && (rules.slots || []).includes(slotId);
 }
 

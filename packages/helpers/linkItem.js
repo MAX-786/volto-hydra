@@ -28,3 +28,39 @@ export function linkItemSnapshot(item) {
     ),
   );
 }
+
+/**
+ * What a link field (an object_browser widget) keeps of the item picked for
+ * it, as Volto's ObjectBrowserWidget stores it on a pick: the catalog entry
+ * the object browser's search returned (metadata_fields: '_all'), or only the
+ * field's `selectedItemAttrs` with `@id` and `title`. A single picker stores
+ * this; a multiple one a list of them.
+ *
+ * Markdown writes the link alone, and loading puts this snapshot back, from
+ * the same function, so a link named in Markdown deploys as one picked in the
+ * editor. A test pins it to the widget, which is Volto's own code.
+ */
+export function objectBrowserSnapshot(item, { selectedItemAttrs } = {}) {
+  if (typeof item?.['@id'] !== 'string') {
+    throw new Error(`a picked item names what it links to by @id, got ${JSON.stringify(item)}`);
+  }
+  if (!selectedItemAttrs) return { ...item };
+  const keep = new Set([...selectedItemAttrs, '@id', 'title']);
+  return Object.fromEntries(Object.entries(item).filter(([key]) => keep.has(key)));
+}
+
+/**
+ * What the image widget keeps of a picked image beside its address: its title,
+ * the field its scales are under and the scales themselves, from the catalog
+ * entry the object browser's search returned. imageOnChangeArgs puts it inside
+ * the reference (or beside a plain string). Loading Markdown puts back the same,
+ * from this function, so a frontend knows which scales exist rather than
+ * guessing.
+ */
+export function imagePickMeta(item) {
+  return {
+    title: item?.title,
+    image_field: item?.image_field || 'image',
+    image_scales: item?.image_scales,
+  };
+}

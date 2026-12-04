@@ -60,7 +60,7 @@ import Api from '@plone/volto/helpers/Api/Api';
  */
 function restoreInstance(current, snapshot, instanceId, idFieldMap) {
   const saved = instanceContent(snapshot, instanceId, idFieldMap);
-  const isInstance = (block) => block?.templateInstanceId === instanceId;
+  const isInstance = (block) => instanceOf(block) === instanceId;
   const rebuild = (container, path) => {
     const fields = getChildFields(container, idFieldMap, { allObjectLists: true });
     if (fields.length === 0) return container;
@@ -347,6 +347,7 @@ import slateTransforms from '../../utils/slateTransforms';
 import OpenObjectBrowser from './OpenObjectBrowser';
 import SyncedSlateToolbar from '../Toolbar/SyncedSlateToolbar';
 import { getBlockTypeSchema } from '../../utils/blockPath';
+import { withPageSearchText } from '../../utils/pageSearchText';
 import { copyTranslationBlocks } from '../../utils/copyTranslationBlocks';
 import { removeReplacedPlaceholder, buildBlockPathMap, buildIdFieldMap, stripBlockPathMapForPostMessage, getBlockByPath, getBlockById, updateBlockById, getChildBlockIds, getContainerFieldConfig, getSelectAfterDelete, insertBlockInContainer, deleteBlockFromContainer, mutateBlockInContainer, ensureEmptyBlockIfEmpty, ensureAllContainersHaveBlocks, initializeContainerBlock, moveBlockBetweenContainers, reorderBlocksInContainer, getAllContainerFields, insertTableColumn, deleteTableColumn, removeTemplateInstance, getContainerItems, getResolvedSchema, getCommonAncestor, wrapBlocksInContainer, unwrapContainer, wrapRoute, unwrapRoute, getEmptyBlockType, getContainerRegionDescriptors, inheritTemplateMembershipDeep, freshNestedInstances } from '../../utils/blockPath';
 import { mergeAnchorsIntoContent } from '../../utils/linkableAnchors';
@@ -371,6 +372,7 @@ import {
   populateTypeSchemaCache,
   syncChildBlockTypes,
   getConvertibleTypes,
+  isHtmlElementSource,
   getConversionMap,
   convertBlockType,
   convertBlockInPlace as convertBlockInPlaceIn,
@@ -396,6 +398,13 @@ import PageLayoutsSection from '../Sidebar/PageLayoutsSection';
 import ChildBlocksWidget from '../Sidebar/ChildBlocksWidget';
 import ParentBlocksWidget from '../Sidebar/ParentBlocksWidget';
 import { expandSidebar } from '../Sidebar/expandSidebar';
+import {
+  assignTemplate,
+  instanceOf,
+  isFixed,
+  templateIdOf,
+  withTemplate,
+} from '@volto-hydra/helpers/templateMembership.js';
 
 /**
  * NoPreview component for frontend-defined blocks.
@@ -407,8 +416,8 @@ import { expandSidebar } from '../Sidebar/expandSidebar';
  * means. Said by the editor's handlers themselves, which keep a template's
  * lock for every caller (its buttons hide the controls; an agent has none).
  */
-const templateNote = (block) => (block?.templateId
-  ? ` (it belongs to the template ${block.templateId}: unlock it to change the template, and so every page that uses it)`
+const templateNote = (block) => (templateIdOf(block)
+  ? ` (it belongs to the template ${templateIdOf(block)}: unlock it to change the template, and so every page that uses it)`
   : '');
 
 const NoPreview = () => null;
@@ -792,8 +801,8 @@ const rewriteTemplateRefs = (node, oldId, newId) => {
     out[k] = nv;
     if (nv !== v) changed = true;
   }
-  if (out.templateId === oldId) { out.templateId = newId; changed = true; }
-  if (out.templateInstanceId === oldId) { out.templateInstanceId = newId; changed = true; }
+  if (templateIdOf(out) === oldId) { assignTemplate(out, { id: newId }); changed = true; }
+  if (instanceOf(out) === oldId) { assignTemplate(out, { instance: newId }); changed = true; }
   return changed ? out : node;
 };
 
@@ -1215,14 +1224,15 @@ const Iframe = (props) => {
       // from. Markers used to wait for a comparison to be switched on, which is
       // not when a translator wants them.
       translationSource
-        ? translationStatus(properties?.blocks, translationSource?.blocks, {
-            idFieldMap: buildIdFieldMap(config.blocks.blocksConfig, intl),
-            fingerprintOf: (sourceBlock, id, type) =>
-              sourceFingerprint(
-                sourceBlock,
-                getBlockTypeSchema(type, intl, config.blocks.blocksConfig),
-              ),
-          })
+        ? translationStatus(
+            properties?.blocks,
+            // Fingerprinted by its search text as this editor writes it.
+            withPageSearchText(translationSource, intl)?.blocks,
+            {
+              idFieldMap: buildIdFieldMap(config.blocks.blocksConfig, intl),
+              fingerprintOf: (sourceBlock) => sourceFingerprint(sourceBlock),
+            },
+          )
         : { statuses: {}, missing: [], unknown: [] },
     [translationSource, properties?.blocks, intl],
   );
@@ -1481,7 +1491,7 @@ const Iframe = (props) => {
         newFormData,
         pasteBlocks.map(([newId]) => newId),
         Object.fromEntries(
-          pasteBlocks.map(([newId, b]) => [newId, { templateInstanceId: b.templateInstanceId }]),
+          pasteBlocks.map(([newId, b]) => [newId, withTemplate({}, { instance: instanceOf(b) })]),
         ),
       );
 
@@ -1785,8 +1795,10 @@ const Iframe = (props) => {
   };
 
   const templateIdOfInstance = (formData, instanceId) =>
-    Object.values(instanceContent(formData, instanceId, idFieldMap).blocks)
-      .find((block) => block.templateId)?.templateId;
+    templateIdOf(
+      Object.values(instanceContent(formData, instanceId, idFieldMap).blocks)
+      .find((block) => templateIdOf(block)),
+    );
 
   const refuseInvalidTemplate = (formData, isOurs, title) => {
     const blockPathMap = buildBlockPathMap(formData, config.blocks.blocksConfig, intl);
@@ -1947,8 +1959,8 @@ const Iframe = (props) => {
     const instance = instanceContent(formData, prevInstanceId, idFieldMap);
     let templateId = null;
     for (const block of Object.values(instance.blocks)) {
-      if (block.templateId) {
-        templateId = block.templateId;
+      if (templateIdOf(block)) {
+        templateId = templateIdOf(block);
         break;
       }
     }
@@ -2352,7 +2364,7 @@ const Iframe = (props) => {
 
     // Each block's membership before the move restamps it: where it came FROM
     // decides how it lands (applyMembershipWhereLanded).
-    const membershipOf = (b) => ({ templateInstanceId: b?.templateInstanceId, fixed: b?.fixed });
+    const membershipOf = (b) => withTemplate({}, { instance: instanceOf(b), fixed: isFixed(b) });
     const sourceById = Object.fromEntries(
       blocksToMove.map((bid) => [bid, membershipOf(getBlockById(currentFormData, currentBlockPathMap, bid))]),
     );
@@ -2526,7 +2538,7 @@ const Iframe = (props) => {
           // Get templateInstanceId from any template block
           const firstBlockId = newFormData.blocks_layout?.items?.[0];
           const firstBlock = newFormData.blocks?.[firstBlockId];
-          const tplInstanceId = firstBlock?.templateInstanceId;
+          const tplInstanceId = instanceOf(firstBlock);
 
           if (tplInstanceId) {
             flushSync(() => {
@@ -5595,7 +5607,7 @@ const Iframe = (props) => {
           properties, bpm, pp.afterBlockId, pp.newId, converted, cfg, 'after',
         );
         updatedProperties = placeAddedBlocks(updatedProperties, [pp.newId], {
-          [pp.newId]: { templateInstanceId: pp.blockData.templateInstanceId },
+          [pp.newId]: withTemplate({}, { instance: instanceOf(pp.blockData) }),
         });
         // The pick placed the block; run `@type` rules in case the position re-types
         // it or a sibling. No second confirm — the pick itself was the ask.
@@ -5644,7 +5656,7 @@ const Iframe = (props) => {
                 metadata,
                 insertAfterById: { [chooser.blockId]: pm.insertAfter },
                 sourceById: {
-                  [chooser.blockId]: { templateInstanceId: blockData.templateInstanceId, fixed: blockData.fixed },
+                  [chooser.blockId]: withTemplate({}, { instance: instanceOf(blockData), fixed: isFixed(blockData) }),
                 },
               },
             );
@@ -5678,8 +5690,8 @@ const Iframe = (props) => {
   const enterTemplateEdit = async (instanceId) => {
     let editTemplateId = null;
     for (const block of Object.values(iframeSyncState.formData?.blocks || {})) {
-      if (block.templateInstanceId === instanceId && block.templateId) {
-        editTemplateId = block.templateId;
+      if (instanceOf(block) === instanceId && templateIdOf(block)) {
+        editTemplateId = templateIdOf(block);
         break;
       }
     }
@@ -5740,7 +5752,7 @@ const Iframe = (props) => {
     if (
       refuseInvalidTemplate(
         iframeSyncState.formData,
-        (block) => block.templateInstanceId === instanceId,
+        (block) => instanceOf(block) === instanceId,
         "This template can't be saved",
       )
     ) {
@@ -6076,7 +6088,7 @@ const Iframe = (props) => {
       return;
     }
     const templateCount = Object.values(properties.blocks || {})
-      .filter(b => b.templateInstanceId === b.templateId)
+      .filter(b => instanceOf(b) === templateIdOf(b))
       .length;
     const defaultName = `untitled-template-${templateCount + 1}`;
     const newTemplateId = `${settings.folder}/${defaultName}`;
@@ -6086,12 +6098,14 @@ const Iframe = (props) => {
     // the merge takes a template's blocks by their templateId, so an
     // unlabelled child is dropped from the template and from every
     // published page (inka#231).
-    const updatedBlock = inheritTemplateMembershipDeep({
-      ...blockData,
-      templateId: newTemplateId,
-      templateInstanceId: newInstanceId,
-      slotId: 'default', // a layout's main content slot is always 'default'
-    }, idFieldMap);
+    const updatedBlock = inheritTemplateMembershipDeep(
+      withTemplate(blockData, {
+        id: newTemplateId,
+        instance: newInstanceId,
+        slot: 'default', // a layout's main content slot is always 'default'
+      }),
+      idFieldMap,
+    );
 
     // Update the block in formData
     const updatedProperties = updateBlockById(
@@ -6177,7 +6191,7 @@ const Iframe = (props) => {
     // takes the author there; once it is unlocked, "Save template" locks it.
     const instanceId = topTemplateInstanceOf(bpm, blockId);
     const canEditTemplate = instanceId
-      ? templateCacheRef.current?.[bpm[instanceId].templateId]?.can_edit ?? true
+      ? templateCacheRef.current?.[templateIdOf(bpm[instanceId])]?.can_edit ?? true
       : false;
     const editingTemplate = !!instanceId
       && (iframeSyncState.templateEditMode || []).includes(instanceId);
@@ -6218,7 +6232,7 @@ const Iframe = (props) => {
       // `fixed` keeps a template's block on the PAGE; the template's author,
       // once it is unlocked, may remove it.
       isFixed: !!pathInfo?.isFixed && !editingTemplate,
-      isInTemplate: !!block?.templateId,
+      isInTemplate: !!templateIdOf(block),
       onMakeTemplate: () => makeTemplate(blockId),
       isTemplateInstance: canEditTemplate,
       isEditingTemplate: editingTemplate,
@@ -6955,13 +6969,32 @@ const Iframe = (props) => {
                   const containerConfig = getContainerFieldConfig(
                     selectedBlock, bpm, fd, config.blocks.blocksConfig, intl,
                   );
-                  let lastId = selectedBlock;
+                  // A pasted element (an `@img`) converts to the one block it
+                  // can become here, as a pasted block does. One with no such
+                  // block, or several, is left out rather than guessed at.
+                  // Anything else the emitters made (a table) goes in as it is.
+                  const allowed = containerConfig?.allowedBlocks;
+                  const placed = [];
                   for (const [newId, blockData] of extraBlocks) {
+                    const bType = blockData['@type'];
+                    if (!isHtmlElementSource(bType)) {
+                      placed.push([newId, blockData]);
+                      continue;
+                    }
+                    const options = getConvertibleTypes(bType, config.blocks.blocksConfig, allowed).map((t) => t.type);
+                    if (options.length === 1) {
+                      placed.push([newId, convertBlockType(blockData, options[0], config.blocks.blocksConfig, '@type', intl)]);
+                    } else {
+                      console.warn(`[HYDRA] pasted ${bType} left out: ${options.length ? `it could become ${options.join(' or ')}` : 'no block here takes it'}`);
+                    }
+                  }
+                  let lastId = selectedBlock;
+                  for (const [newId, blockData] of placed) {
                     fd = insertBlockInContainer(fd, bpm, lastId, newId, blockData, containerConfig, 'after');
                     bpm = buildBlockPathMap(fd, config.blocks.blocksConfig, intl);
                     lastId = newId;
                   }
-                  fd = placeAddedBlocks(fd, extraBlocks.map(([newId]) => newId));
+                  fd = placeAddedBlocks(fd, placed.map(([newId]) => newId));
                   bpm = buildBlockPathMap(fd, config.blocks.blocksConfig, intl);
                   pendingSelectBlockUid = lastId;
                   dataChanged = true;
@@ -7011,7 +7044,15 @@ const Iframe = (props) => {
               };
 
               if (selectedBlock === PAGE_BLOCK_UID) {
-                // Page-level field - update directly on properties
+                // Page-level field - update directly on properties.
+                // A picked image arrives as one reference, its metadata inside
+                // (imageOnChangeArgs), or as an address with the metadata beside
+                // it; a page's image FILE field is built from either.
+                if (url && typeof url === 'object' && !Array.isArray(url)) {
+                  const { '@id': address, ...inside } = url;
+                  metadata = metadata || inside;
+                  url = address;
+                }
                 // For image fields with metadata, construct NamedBlobImage format
                 if (metadata?.image_scales) {
                   const imageField = metadata.image_field || 'image';
@@ -7284,7 +7325,7 @@ const Iframe = (props) => {
         onChangeTemplateSettings={(instanceId, settings) => {
           // Update template settings in templateCache
           const pathInfo = iframeSyncState.blockPathMap?.[instanceId];
-          const templateId = pathInfo?.templateId || instanceId;
+          const templateId = templateIdOf(pathInfo) || instanceId;
           if (templateCacheRef.current[templateId]) {
             templateCacheRef.current[templateId] = {
               ...templateCacheRef.current[templateId],
