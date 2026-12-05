@@ -951,7 +951,7 @@ const Iframe = (props) => {
     () => chooserAnchor && { getBoundingClientRect: () => chooserAnchor },
     [chooserAnchor],
   );
-  const { styles, attributes } = usePopper(chooserReference, popperElement, {
+  const { styles, attributes, update: updateChooser } = usePopper(chooserReference, popperElement, {
     strategy: 'fixed',
     // The corner it opens from: top-left, or top-right in a right-to-left admin.
     placement: isRtl ? 'bottom-end' : 'bottom-start',
@@ -986,6 +986,15 @@ const Iframe = (props) => {
         : new DOMRect(frame.left, frame.top, frame.width, 0),
     );
   }, [chooserOpen, chooserAnchor]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Opening a folded group makes it taller than it opened: place it again,
+  // so a group opened near the bottom of the window stays on screen.
+  useEffect(() => {
+    if (!popperElement || !updateChooser || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => updateChooser());
+    observer.observe(popperElement);
+    return () => observer.disconnect();
+  }, [popperElement, updateChooser]);
 
   // Hold the height it opened with (see above).
   useEffect(() => {
