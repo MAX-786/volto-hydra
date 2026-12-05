@@ -251,8 +251,9 @@ body .template-edit-modal p {
   border: 0 !important;
 }
 
-/* Rows: one block a line. */
-.blocks-chooser .ui.styled.accordion > .content > div > div {
+/* Rows: one block a line. Only in an open group: a folded one is hidden by
+ * its height animation (display: none), which this must not undo. */
+.blocks-chooser .ui.styled.accordion > .content.active > div > div {
   display: flex !important;
   flex-direction: column;
   gap: 2px;
@@ -316,7 +317,7 @@ body .template-edit-modal p {
 }
 
 /* Most used: tiles, three to a row. */
-.blocks-chooser .ui.styled.accordion > .content.mostUsed > div > div {
+.blocks-chooser .ui.styled.accordion > .content.active.mostUsed > div > div {
   display: grid !important;
   gap: 8px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
