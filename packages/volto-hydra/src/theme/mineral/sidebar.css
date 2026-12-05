@@ -247,7 +247,7 @@
   gap: 8px;
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion,
+.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion {
   overflow: hidden;
   border: 1px solid transparent;
@@ -257,13 +257,22 @@
   box-shadow: none;
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion:has(.title.active),
+.hydra-sidebar
+  #sidebar-metadata
+  > form
+  > .ui.styled.accordion:has(> div > .title.active),
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion:has(.title.active) {
   border-color: var(--color-line);
   background: var(--color-surface-raised);
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion .title,
+/* A calendar or a list that opens from a field reaches past the card. */
+.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion:focus-within,
+.hydra-sidebar #sidebar-layouts .ui.styled.accordion:focus-within {
+  overflow: visible;
+}
+
+.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion > div > .title,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .title {
   display: flex;
   min-height: 44px;
@@ -281,12 +290,23 @@
   text-transform: none;
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion .title:hover,
+.hydra-sidebar
+  #sidebar-metadata
+  > form
+  > .ui.styled.accordion
+  > div
+  > .title:hover,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .title:hover {
   background: color-mix(in srgb, var(--color-ink) 4%, transparent);
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion .title svg,
+.hydra-sidebar
+  #sidebar-metadata
+  > form
+  > .ui.styled.accordion
+  > div
+  > .title
+  svg,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .title svg {
   width: 16px !important;
   height: 16px !important;
@@ -294,13 +314,19 @@
   fill: currentColor !important;
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion .content,
+.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion > div > .content,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .content {
   padding: 0 !important;
   border: 0 !important;
 }
 
-.hydra-sidebar #sidebar-metadata .ui.styled.accordion .content .ui.segment,
+.hydra-sidebar
+  #sidebar-metadata
+  > form
+  > .ui.styled.accordion
+  > div
+  > .content
+  > .ui.segment,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .content .ui.segment {
   padding: 2px 14px;
   border: 0;
@@ -423,6 +449,250 @@
   border-radius: var(--radius-md);
   background: var(--color-surface-sunken);
   color: var(--color-ink-muted);
+}
+
+/* A list of items in a field (Volto's object list: related products,
+ * sources): read as the blocks list above. Its name an eyebrow and its add
+ * button a small pill on one line; each item a 36px row, the grip and the
+ * tools faint; the open item a raised card with a line round it, its fields
+ * inside. Volto draws the list with a stacked shadow and a pink remove icon,
+ * both inline, so those answer with !important. */
+.hydra-sidebar .objectlist-widget {
+  margin-bottom: 14px;
+}
+
+.hydra-sidebar .objectlist-widget > .field {
+  margin-bottom: 6px !important;
+}
+
+.hydra-sidebar .objectlist-widget > .field > .ui.grid {
+  margin: 0;
+}
+
+.hydra-sidebar .objectlist-widget > .field > .ui.grid > .row {
+  padding: 0;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  > .field
+  > .ui.grid
+  > .row:first-child {
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  > .field
+  > .ui.grid
+  > .row
+  > .column {
+  width: auto !important;
+  padding: 0 !important;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  > .field
+  > .ui.grid
+  > .row
+  > .column.stretched {
+  width: 100% !important;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  > .field
+  .wrapper
+  > label {
+  margin: 0 !important;
+  color: var(--color-ink-muted) !important;
+  font-size: var(--text-xs) !important;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.hydra-sidebar .objectlist-widget .field .add-item-button-wrapper {
+  padding: 0;
+}
+
+.hydra-sidebar .objectlist-widget .field .add-item-button-wrapper .ui.button {
+  display: inline-flex;
+  width: auto;
+  min-width: 0;
+  height: var(--control-sm);
+  align-items: center;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  margin: 0;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: 2px;
+  opacity: 1;
+  white-space: nowrap;
+}
+
+.hydra-sidebar
+  .objectlist-widget
+  .field
+  .add-item-button-wrapper
+  .ui.button:hover {
+  border-color: var(--color-ink-faint);
+  background: var(--color-surface-sunken);
+}
+
+.hydra-sidebar
+  .objectlist-widget
+  .field
+  .add-item-button-wrapper
+  .ui.button
+  svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--color-accent);
+}
+
+.hydra-sidebar .objectlist-widget [data-rbd-droppable-id] {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  box-shadow: none !important;
+  gap: 2px;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .ui.styled.accordion {
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .ui.styled.accordion:has(> .title.active) {
+  border-color: var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .ui.styled.accordion
+  > .title {
+  display: flex;
+  min-height: var(--control-md);
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 8px 0 6px !important;
+  border: 0 !important;
+  background: transparent;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  gap: var(--spacing-2);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .ui.styled.accordion
+  > .title:hover {
+  background: var(--color-surface-sunken);
+}
+
+.hydra-sidebar .objectlist-widget .ui.styled.accordion > .title.active {
+  font-weight: var(--font-weight-semibold);
+}
+
+.hydra-sidebar .objectlist-widget .accordion-title-wrapper {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hydra-sidebar .objectlist-widget .title .drag.handle,
+.hydra-sidebar .objectlist-widget .accordion-tools {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--color-ink-faint);
+  gap: 4px;
+}
+
+.hydra-sidebar .objectlist-widget .title .drag.handle {
+  cursor: grab;
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .title
+  svg.icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--color-ink-faint);
+  fill: currentColor !important;
+}
+
+.hydra-sidebar .objectlist-widget .accordion-tools button {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
+.hydra-sidebar .objectlist-widget .accordion-tools button:hover {
+  background: var(--color-surface-sunken);
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .accordion-tools
+  button:hover
+  svg.icon {
+  color: var(--color-danger);
+}
+
+.hydra-sidebar
+  :is(#sidebar-metadata, #sidebar-properties, .parent-block-settings)
+  .objectlist-widget
+  .ui.styled.accordion
+  > .content
+  > .ui.segment {
+  padding: 4px 12px 0;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 /* The multi-select bar (several blocks picked). */

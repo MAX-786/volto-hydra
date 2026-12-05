@@ -253,6 +253,67 @@ body .mineral-field {
     border-color var(--motion-press) var(--ease-out);
 }
 
+/* A field that picks pages (Volto's object browser field): the same well,
+ * the picked pages as chips in it and the browse button at its end. */
+body .objectbrowser-field {
+  min-height: var(--field-height);
+  align-items: center;
+  padding: 0 4px 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  gap: 6px;
+  transition:
+    background-color var(--motion-press) var(--ease-out),
+    border-color var(--motion-press) var(--ease-out);
+}
+
+body .objectbrowser-field:focus-within {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+}
+
+body .objectbrowser-field .selected-values {
+  min-width: 0;
+  padding: 6px 0;
+  margin: 0;
+  gap: 4px;
+}
+
+body .objectbrowser-field .selected-values .placeholder {
+  color: var(--color-ink-faint);
+  font-size: var(--text-base);
+}
+
+body .objectbrowser-field .selected-values .ui.label {
+  border-radius: var(--radius-full);
+  margin: 0;
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+body .objectbrowser-field > .ui.button.action {
+  display: inline-flex;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink-muted);
+}
+
+body .objectbrowser-field > .ui.button.action:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-accent-strong);
+}
+
 body .ui.form textarea,
 body .field textarea {
   min-height: 96px;
@@ -1619,4 +1680,185 @@ body > aside.sidebar-container .object-browser .ob-fragments-empty {
 .hydra-sidebar .image-upload-widget .toolbar-wrapper,
 .hydra-sidebar .image-upload-widget .toolbar-inner {
   width: 100%;
+}
+
+/* ── The file field (Volto's drop zone) ─────────────────────────────────
+ * The same dashed card as the image field: the prompt in it, muted, and
+ * "Choose a file" a small pill under it. The whole card is still the click
+ * and drop target. */
+
+body .file-widget-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--color-line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  gap: 10px;
+  transition:
+    border-color var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) var(--ease-out);
+}
+
+body .file-widget-dropzone:hover,
+body .file-widget-dropzone:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-accent-wash);
+}
+
+body .file-widget-dropzone .dropzone-placeholder {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+body .file-widget-dropzone .dropzone-text {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  text-align: left;
+}
+
+body .file-widget-dropzone .label-file-widget-input {
+  display: inline-flex;
+  height: var(--control-sm);
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  margin: 0;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  opacity: 1;
+}
+
+/* ── The date field (Volto's date picker) ───────────────────────────────
+ * The date as a full-width well, the clear button a faint 34px circle at
+ * its end; the calendar that opens a raised card, the chosen day in the
+ * accent. */
+
+body .date-time-widget-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body .date-time-widget-wrapper .ui.input.date-input,
+body .date-time-widget-wrapper .ui.input.time-input {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body .date-time-widget-wrapper .SingleDatePicker,
+body .date-time-widget-wrapper .SingleDatePicker > div,
+body .date-time-widget-wrapper .SingleDatePickerInput,
+body .date-time-widget-wrapper .DateInput {
+  display: block;
+  width: 100% !important;
+  border: 0;
+  background: transparent;
+}
+
+/* Volto narrows it to 110px in the sidebar, from an id and !important. */
+body
+  .sidebar-container
+  :is(#sidebar-metadata, #sidebar-properties)
+  .date-time-widget-wrapper
+  .DateInput {
+  width: 100% !important;
+}
+
+/* ...and moves its calendar 115px left, to sit under that narrow field. */
+body
+  .sidebar-container
+  :is(#sidebar-metadata, #sidebar-properties)
+  .date-time-widget-wrapper
+  .SingleDatePicker_picker {
+  left: 0 !important;
+}
+
+body .date-time-widget-wrapper .DateInput_input {
+  width: 100% !important;
+  min-height: var(--field-height);
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+}
+
+body .date-time-widget-wrapper .DateInput_input__focused {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+}
+
+body .date-time-widget-wrapper .DateInput_fang {
+  display: none;
+}
+
+body .date-time-widget-wrapper > .ui.button.item {
+  display: inline-flex;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink-faint);
+}
+
+body .date-time-widget-wrapper > .ui.button.item svg.icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: inherit;
+  fill: currentColor !important;
+}
+
+body .date-time-widget-wrapper > .ui.button.item:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-danger);
+}
+
+body .SingleDatePicker_picker {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-popover);
+}
+
+body .SingleDatePicker_picker .DayPicker {
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+body .SingleDatePicker_picker .CalendarDay__default {
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-ink);
+}
+
+body .SingleDatePicker_picker .CalendarDay__default:hover {
+  border: 0;
+  background: var(--color-surface-sunken);
+}
+
+body .SingleDatePicker_picker .CalendarDay__selected,
+body .SingleDatePicker_picker .CalendarDay__selected:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+body .SingleDatePicker_picker .CalendarMonth_caption {
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
 }
