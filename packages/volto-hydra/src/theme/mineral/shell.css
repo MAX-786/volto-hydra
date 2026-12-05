@@ -146,12 +146,16 @@
     color: var(--color-ink);
   }
 
-  /* The current mode is the accent circle: Edit while editing, the open
-   * menu's button while its menu is open. */
-  #toolbar #toolbar-body .toolbar-body a.edit.active,
-  #toolbar #toolbar-body .toolbar-body button[aria-expanded='true'] {
+  /* The current mode is the accent circle (Edit while editing); the button
+   * whose menu is open is the dark one. */
+  #toolbar #toolbar-body .toolbar-body a.edit.active {
     background: var(--color-accent);
     color: var(--color-on-accent);
+  }
+
+  #toolbar #toolbar-body .toolbar-body button[aria-expanded='true'] {
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
   }
 
   #toolbar #toolbar-body .toolbar-body button:disabled {
@@ -590,7 +594,7 @@
     overflow: hidden;
   }
 
-  #toolbar .toolbar-content:has(.personal-tools) {
+  #toolbar .toolbar-content:has(.personal-tools, .frontend-switcher-panel) {
     top: auto !important;
     bottom: var(--gap-float);
   }
@@ -614,6 +618,14 @@
     padding: 8px 10px 6px !important;
     border: 0 !important;
     background: transparent;
+    /* The menu's name (Add's "Add Content…" is the header's own text). */
+    color: var(--color-ink-faint);
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wide);
+    line-height: var(--leading-xs);
+    text-transform: uppercase;
     gap: var(--spacing-2);
   }
 
@@ -776,6 +788,62 @@
     color: var(--color-ink-faint);
     font-size: var(--text-sm);
     text-transform: none;
+  }
+
+  /* The state (Paper 2.3): Volto's workflow select. Its value is a soft
+   * pill; the list of moves opens under it as rows, the current one ticked. */
+  #toolbar .toolbar-content .state-select .react-select__control {
+    min-height: 30px !important;
+    padding: 0 6px 0 12px;
+    border: 0 !important;
+    border-radius: var(--radius-full) !important;
+    background: var(--color-surface-sunken) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__single-value {
+    color: var(--color-ink) !important;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__single-value > span {
+    width: 8px !important;
+    height: 8px !important;
+    margin-right: 8px !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__indicator svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: var(--color-ink-muted) !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__menu {
+    overflow: hidden;
+    padding: 6px;
+    margin-top: 6px !important;
+    border: 0 !important;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-popover) !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option {
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    border-radius: var(--radius-sm);
+    color: var(--color-ink) !important;
+    font-size: var(--text-base);
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option--is-focused {
+    background: var(--color-surface-sunken) !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option svg {
+    fill: var(--color-accent) !important;
   }
 
   /* Personal tools: the avatar beside the name, not a picture above.
