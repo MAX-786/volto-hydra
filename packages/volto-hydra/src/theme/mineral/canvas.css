@@ -85,6 +85,32 @@ body .quanta-toolbar .format-dropdown-trigger svg.icon {
   font-size: var(--text-base);
 }
 
+/* The block menu's items (Paper 4.3): 14px ink, an 18px line icon, 10px
+ * between; Remove in the danger colour. DropdownMenu.jsx sets 15px/500
+ * and padding 10 inline, hence !important. */
+.volto-hydra-dropdown-menu .volto-hydra-dropdown-item {
+  box-sizing: border-box;
+  padding: 0 10px !important;
+  color: var(--color-ink);
+  font-size: var(--text-base) !important;
+  font-weight: var(--font-weight-regular) !important;
+  gap: 10px;
+}
+
+.volto-hydra-dropdown-menu .volto-hydra-dropdown-item svg.icon {
+  flex-shrink: 0;
+  color: var(--color-ink-muted);
+  fill: currentColor;
+}
+
+.volto-hydra-dropdown-menu
+  .volto-hydra-dropdown-item[data-action='delete-block'],
+.volto-hydra-dropdown-menu
+  .volto-hydra-dropdown-item[data-action='delete-block']
+  svg.icon {
+  color: var(--color-danger);
+}
+
 /* ── Template decisions (unlock, lock, save gate): the Mineral dialog ─── */
 
 body .template-edit-modal-overlay {

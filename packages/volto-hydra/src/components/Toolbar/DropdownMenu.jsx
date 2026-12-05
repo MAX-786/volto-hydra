@@ -9,6 +9,16 @@ import { blockActionTargets } from '../../utils/blockActionTargets';
 import showSVG from '@plone/volto/icons/show.svg';
 import hideSVG from '@plone/volto/icons/hide.svg';
 import { revealFieldsLabel } from './OptionalFieldsToggle';
+// Mineral's line icons in place of the emoji the items had.
+import settingsSVG from '../../theme/mineral/icons/settings.svg';
+import templateSVG from '../../theme/mineral/icons/template.svg';
+import contentsSVG from '../../theme/mineral/icons/contents.svg';
+import unwrapSVG from '../../theme/mineral/icons/chevron-up.svg';
+import convertSVG from '../../theme/mineral/icons/redo.svg';
+import copySVG from '../../theme/mineral/icons/copy.svg';
+import cutSVG from '../../theme/mineral/icons/cut.svg';
+import pasteSVG from '../../theme/mineral/icons/page.svg';
+import removeSVG from '../../theme/mineral/icons/remove.svg';
 
 /**
  * Dropdown Menu for Block Actions
@@ -264,7 +274,8 @@ const DropdownMenu = ({
             onMouseLeave={(e) => (e.target.style.background = 'transparent')}
             onClick={handleSettings}
           >
-            ⚙️ Settings
+            <Icon name={settingsSVG} size="18px" />
+            Settings
           </div>
           <div
             style={{
@@ -334,7 +345,8 @@ const DropdownMenu = ({
               onMakeTemplate();
             }}
           >
-            📋 Make Template
+            <Icon name={templateSVG} size="18px" />
+            Make Template
           </div>
           <div
             style={{
@@ -369,7 +381,8 @@ const DropdownMenu = ({
               fontWeight: '500',
             }}
           >
-            🎁 Wrap in container…
+            <Icon name={contentsSVG} size="18px" />
+            Wrap in container…
           </button>
           <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
@@ -402,7 +415,8 @@ const DropdownMenu = ({
               color: canUnwrap ? 'inherit' : 'var(--color-ink-faint)',
             }}
           >
-            ⤴ Unwrap container
+            <Icon name={unwrapSVG} size="18px" />
+            Unwrap container
           </button>
           <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
@@ -431,7 +445,8 @@ const DropdownMenu = ({
               fontWeight: '500',
             }}
           >
-            🔄 Convert to…
+            <Icon name={convertSVG} size="18px" />
+            Convert to…
           </button>
           <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
@@ -491,7 +506,8 @@ const DropdownMenu = ({
               }));
             }}
           >
-            📋 Copy
+            <Icon name={copySVG} size="18px" />
+            Copy
           </div>
           <div
             className="volto-hydra-dropdown-item"
@@ -510,7 +526,8 @@ const DropdownMenu = ({
               }));
             }}
           >
-            ✂️ Cut
+            <Icon name={cutSVG} size="18px" />
+            Cut
           </div>
           {hasClipboard && pasteAllowed && (
             <div
@@ -526,7 +543,8 @@ const DropdownMenu = ({
                 }));
               }}
             >
-              📌 Paste
+              <Icon name={pasteSVG} size="18px" />
+              Paste
             </div>
           )}
           <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
@@ -578,7 +596,8 @@ const DropdownMenu = ({
               }
             }}
           >
-            {removeIcon ? <Icon name={removeIcon} size="20px" /> : '🗑️'} {removeLabel}
+            <Icon name={removeIcon || removeSVG} size="18px" />
+            {removeLabel}
           </div>
         );
       })()}
