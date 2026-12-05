@@ -245,8 +245,8 @@
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion {
   overflow: hidden;
   border: 1px solid transparent;
-  margin: 0;
   border-radius: var(--radius-md);
+  margin: 0;
   background: var(--color-surface-sunken);
   box-shadow: none;
 }
@@ -368,9 +368,9 @@
  * as in the page's settings. */
 .hydra-sidebar .mineral-help-section {
   overflow: hidden;
-  margin-top: 8px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
+  margin-top: 8px;
   background: var(--color-surface-sunken);
 }
 
