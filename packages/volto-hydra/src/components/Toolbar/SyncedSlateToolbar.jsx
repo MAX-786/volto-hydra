@@ -1501,15 +1501,17 @@ const SyncedSlateToolbar = ({
           display: isBlockVisible ? 'flex' : 'none',
           opacity: isFaded ? 0 : 1,
           transition: 'opacity 0.3s',
+          // Mineral: the format bar, a white pill on the popover shadow.
+          alignItems: 'center',
           gap: '2px',
-          background: '#fff',
-          border: '1px solid #e0e0e0',
-          borderRadius: '3px',
-          padding: '2px',
+          background: 'var(--color-surface)',
+          border: 'none',
+          borderRadius: '18px',
+          padding: '2px 4px 2px 2px',
           // Quanta floats ABOVE the frontend's own content, so it needs enough
           // elevation to read as a separate layer. At 0.08/3px it blended into
           // whatever was behind it and the bar looked pasted onto the page.
-          boxShadow: '0 2px 12px rgba(0, 0, 0, 0.15)',
+          boxShadow: 'var(--shadow-popover)',
           pointerEvents: 'none', // Allow events to pass through to iframe drag button
           overflow: 'hidden', // Ensure buttons don't extend past maxWidth
         }}
@@ -1561,15 +1563,20 @@ const SyncedSlateToolbar = ({
             className="drag-handle"
             style={{
               cursor: 'move',
-              padding: '4px 6px',
+              // Mineral: the grip, a 32px sunken circle (the iframe's
+              // invisible 40x48 drag button lies under it).
+              width: '32px',
+              height: '32px',
+              flexShrink: 0,
+              padding: 0,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               pointerEvents: 'none',
-              color: '#666',
+              color: 'var(--color-ink-muted)',
               fontSize: '14px',
-              background: '#e8e8e8',
-              borderRadius: '2px',
+              background: 'var(--color-surface-sunken)',
+              borderRadius: '50%',
             }}
           >
             ⠿
@@ -1627,13 +1634,13 @@ const SyncedSlateToolbar = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 pointerEvents: 'none',
-                color: '#999',
+                color: 'var(--color-ink-faint)',
                 fontSize: '14px',
-                background: '#f5f5f5',
-                borderRadius: '2px',
+                background: 'var(--color-surface-sunken)',
+                borderRadius: 'var(--radius-full)',
               }}
             >
-              <Icon name={lockSVG} size="16px" color="#999" />
+              <Icon name={lockSVG} size="16px" color="var(--color-ink-faint)" />
             </div>
           );
           return isPositionLocked
@@ -1705,17 +1712,17 @@ const SyncedSlateToolbar = ({
                 setFieldLinkEditorOpen(true);
               }}
               style={{
-                background: fieldLinkEditorOpen ? '#e8e8e8' : 'none',
+                background: fieldLinkEditorOpen ? 'var(--color-surface-sunken)' : 'none',
                 border: 'none',
                 padding: '4px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '2px',
+                borderRadius: 'var(--radius-full)',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = '#e8e8e8')}
-              onMouseLeave={(e) => (e.currentTarget.style.background = fieldLinkEditorOpen ? '#e8e8e8' : 'none')}
+              onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
+              onMouseLeave={(e) => (e.currentTarget.style.background = fieldLinkEditorOpen ? 'var(--color-surface-sunken)' : 'none')}
             >
               <Icon name={linkSVG} size="18px" />
             </button>
@@ -1731,17 +1738,17 @@ const SyncedSlateToolbar = ({
                 setFieldImageEditorOpen(true);
               }}
               style={{
-                background: fieldImageEditorOpen ? '#e8e8e8' : 'none',
+                background: fieldImageEditorOpen ? 'var(--color-surface-sunken)' : 'none',
                 border: 'none',
                 padding: '4px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '2px',
+                borderRadius: 'var(--radius-full)',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = '#e8e8e8')}
-              onMouseLeave={(e) => (e.currentTarget.style.background = fieldImageEditorOpen ? '#e8e8e8' : 'none')}
+              onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
+              onMouseLeave={(e) => (e.currentTarget.style.background = fieldImageEditorOpen ? 'var(--color-surface-sunken)' : 'none')}
             >
               <Icon name={imageSVG} size="18px" />
             </button>
@@ -1770,9 +1777,9 @@ const SyncedSlateToolbar = ({
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    borderRadius: '2px',
+                    borderRadius: 'var(--radius-full)',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#e8e8e8')}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = 'none')}
                 >
                   {actionDef.icon ? (
@@ -1824,11 +1831,11 @@ const SyncedSlateToolbar = ({
             }
           }}
           style={{
-            background: '#fff',
+            background: 'var(--color-surface)',
             border: 'none',
             padding: '4px 6px',
             cursor: 'pointer',
-            color: '#222',
+            color: 'var(--color-ink)',
             pointerEvents: 'auto',
             display: 'flex',
             alignItems: 'center',
@@ -1836,7 +1843,7 @@ const SyncedSlateToolbar = ({
             flexShrink: 0,
           }}
         >
-          <Icon name={upSVG} size="20px" color="#222" />
+          <Icon name={upSVG} size="20px" color="var(--color-ink)" />
         </button>
       )}
 
@@ -1844,12 +1851,12 @@ const SyncedSlateToolbar = ({
       <button
         className="volto-hydra-menu-trigger"
         style={{
-          background: menuOpen ? '#e8e8e8' : '#fff',
+          background: menuOpen ? 'var(--color-surface-sunken)' : 'var(--color-surface)',
           border: 'none',
           padding: '4px 6px',
           cursor: 'pointer',
           fontSize: '14px',
-          color: '#999',
+          color: 'var(--color-ink-faint)',
           pointerEvents: 'auto',
           display: 'flex',
           alignItems: 'center',
@@ -2005,7 +2012,7 @@ const SyncedSlateToolbar = ({
                   width: '80px',
                   height: '80px',
                   borderRadius: '50%',
-                  background: 'rgba(0, 123, 255, 0.15)',
+                  background: 'var(--color-accent-soft)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2013,7 +2020,7 @@ const SyncedSlateToolbar = ({
                   pointerEvents: 'auto', // Icon itself captures events
                 }}
               >
-                <Icon name={imageSVG} size="40px" color="#007bff" />
+                <Icon name={imageSVG} size="40px" color="var(--color-accent)" />
               </div>
             )}
             <ImageInput
@@ -2070,13 +2077,13 @@ const SyncedSlateToolbar = ({
               padding: 0,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#fff';
+              e.currentTarget.style.background = 'var(--color-surface)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'rgba(255, 255, 255, 0.9)';
             }}
           >
-            <Icon name={clearSVG} size="16px" color="#e40166" />
+            <Icon name={clearSVG} size="16px" color="var(--color-danger)" />
           </button>
         );
       }

@@ -114,10 +114,10 @@ const DropdownMenu = ({
         position: 'fixed',
         left: `${menuButtonRect.right - 180}px`, // Align right edge with button
         top: `${menuButtonRect.bottom + 4}px`,
-        background: 'white',
-        border: '1px solid #ccc',
-        borderRadius: '4px',
-        boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
+        background: 'var(--color-surface-raised)',
+        border: 'none',
+        borderRadius: 'var(--radius-md)',
+        boxShadow: 'var(--shadow-popover)',
         zIndex: 10000,
         width: '180px',
         pointerEvents: 'auto',
@@ -132,7 +132,7 @@ const DropdownMenu = ({
             flexWrap: 'wrap',
             gap: '2px',
             padding: '8px',
-            borderBottom: '1px solid rgba(0, 0, 0, 0.1)',
+            borderBottom: '1px solid var(--color-line-soft)',
           }}
         >
           {/* Slate formatting buttons */}
@@ -191,7 +191,7 @@ const DropdownMenu = ({
                     justifyContent: 'center',
                     borderRadius: '2px',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#e8e8e8')}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = 'none')}
                 >
                   {actionDef.icon ? (
@@ -225,7 +225,7 @@ const DropdownMenu = ({
                     fontSize: '15px',
                     fontWeight: '500',
                   }}
-                  onMouseEnter={(e) => (e.target.style.background = '#f0f0f0')}
+                  onMouseEnter={(e) => (e.target.style.background = 'var(--color-surface-sunken)')}
                   onMouseLeave={(e) => (e.target.style.background = 'transparent')}
                   onClick={() => {
                     onClose();
@@ -240,7 +240,7 @@ const DropdownMenu = ({
             <div
               style={{
                 height: '1px',
-                background: 'rgba(0, 0, 0, 0.1)',
+                background: 'var(--color-line-soft)',
                 margin: '0 10px',
               }}
             />
@@ -260,7 +260,7 @@ const DropdownMenu = ({
               fontSize: '15px',
               fontWeight: '500',
             }}
-            onMouseEnter={(e) => (e.target.style.background = '#f0f0f0')}
+            onMouseEnter={(e) => (e.target.style.background = 'var(--color-surface-sunken)')}
             onMouseLeave={(e) => (e.target.style.background = 'transparent')}
             onClick={handleSettings}
           >
@@ -269,7 +269,7 @@ const DropdownMenu = ({
           <div
             style={{
               height: '1px',
-              background: 'rgba(0, 0, 0, 0.1)',
+              background: 'var(--color-line-soft)',
               margin: '0 10px',
             }}
           />
@@ -290,7 +290,7 @@ const DropdownMenu = ({
               fontSize: '15px',
               fontWeight: '500',
             }}
-            onMouseEnter={(e) => (e.target.style.background = '#f0f0f0')}
+            onMouseEnter={(e) => (e.target.style.background = 'var(--color-surface-sunken)')}
             onMouseLeave={(e) => (e.target.style.background = 'transparent')}
             onClick={() => {
               onClose();
@@ -302,7 +302,7 @@ const DropdownMenu = ({
           <div
             style={{
               height: '1px',
-              background: 'rgba(0, 0, 0, 0.1)',
+              background: 'var(--color-line-soft)',
               margin: '0 10px',
             }}
           />
@@ -327,7 +327,7 @@ const DropdownMenu = ({
               fontSize: '15px',
               fontWeight: '500',
             }}
-            onMouseEnter={(e) => (e.target.style.background = '#f0f0f0')}
+            onMouseEnter={(e) => (e.target.style.background = 'var(--color-surface-sunken)')}
             onMouseLeave={(e) => (e.target.style.background = 'transparent')}
             onClick={() => {
               onClose();
@@ -339,7 +339,7 @@ const DropdownMenu = ({
           <div
             style={{
               height: '1px',
-              background: 'rgba(0, 0, 0, 0.1)',
+              background: 'var(--color-line-soft)',
               margin: '0 10px',
             }}
           />
@@ -371,7 +371,7 @@ const DropdownMenu = ({
           >
             🎁 Wrap in container…
           </button>
-          <div style={{ height: '1px', background: 'rgba(0, 0, 0, 0.1)', margin: '0 10px' }} />
+          <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
       )}
       {/* Unwrap — promotes children to the parent. Renders for containers when
@@ -399,12 +399,12 @@ const DropdownMenu = ({
               cursor: canUnwrap ? 'pointer' : 'not-allowed',
               fontSize: '15px',
               fontWeight: '500',
-              color: canUnwrap ? 'inherit' : '#888',
+              color: canUnwrap ? 'inherit' : 'var(--color-ink-faint)',
             }}
           >
             ⤴ Unwrap container
           </button>
-          <div style={{ height: '1px', background: 'rgba(0, 0, 0, 0.1)', margin: '0 10px' }} />
+          <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
       )}
       {/* Convert to — opens BlockChooser overlay filtered to compatible
@@ -433,7 +433,7 @@ const DropdownMenu = ({
           >
             🔄 Convert to…
           </button>
-          <div style={{ height: '1px', background: 'rgba(0, 0, 0, 0.1)', margin: '0 10px' }} />
+          <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
       )}
       {/* Show / Hide empty fields — the same as the toolbar's eye button, here too
@@ -444,7 +444,7 @@ const DropdownMenu = ({
           role="button"
           aria-pressed={revealed}
           style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           onClick={() => {
             onClose();
@@ -463,7 +463,7 @@ const DropdownMenu = ({
           className="volto-hydra-dropdown-item"
           data-action="hand-back"
           style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           onClick={() => {
             onClose();
@@ -481,7 +481,7 @@ const DropdownMenu = ({
             className="volto-hydra-dropdown-item"
             data-action="copy-block"
             style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+            onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
             onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
             onClick={() => {
               onClose();
@@ -497,7 +497,7 @@ const DropdownMenu = ({
             className="volto-hydra-dropdown-item"
             data-action="cut-block"
             style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+            onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
             onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
             onClick={() => {
               onClose();
@@ -517,7 +517,7 @@ const DropdownMenu = ({
               className="volto-hydra-dropdown-item"
               data-action="paste-block"
               style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+              onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
               onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
               onClick={() => {
                 onClose();
@@ -529,7 +529,7 @@ const DropdownMenu = ({
               📌 Paste
             </div>
           )}
-          <div style={{ height: '1px', background: 'rgba(0, 0, 0, 0.1)', margin: '0 10px' }} />
+          <div style={{ height: '1px', background: 'var(--color-line-soft)', margin: '0 10px' }} />
         </>
       )}
       {/* Remove action - label changes based on table mode and add direction */}
@@ -567,7 +567,7 @@ const DropdownMenu = ({
               fontSize: '15px',
               fontWeight: '500',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+            onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
             onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
             onClick={() => {
               onClose();

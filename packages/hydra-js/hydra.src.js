@@ -3904,7 +3904,7 @@ export class Bridge {
       // CSS must not restyle it.
       label.style.cssText =
         'position:absolute;white-space:nowrap;padding:1px 6px;border-radius:3px;' +
-        'background:#007bff;color:#fff;font:600 11px/16px system-ui,sans-serif;' +
+        'background:#2F7F73;color:#fff;font:600 11px/16px system-ui,sans-serif;' +
         'letter-spacing:normal;text-transform:none;pointer-events:none;';
       el.appendChild(label);
     }
@@ -11346,8 +11346,8 @@ export class Bridge {
         draggedBlock = document.createElement('div');
         draggedBlock.classList.add('dragging', 'multi-element-ghost');
         draggedBlock.style.cssText = `
-          background: rgba(0, 123, 255, 0.2);
-          border: 2px dashed rgba(0, 123, 255, 0.5);
+          background: rgba(47, 127, 115, 0.12);
+          border: 2px dashed rgba(47, 127, 115, 0.5);
           border-radius: 4px;
         `;
       } else {
@@ -11660,7 +11660,7 @@ export class Bridge {
             if (!shade) {
               shade = document.createElement('div');
               shade.className = 'volto-hydra-drop-shade';
-              shade.style.cssText = 'position:absolute;background:rgba(0,123,255,0.15);border:2px dashed #007bff;border-radius:4px;pointer-events:none;z-index:9998;';
+              shade.style.cssText = 'position:absolute;background:rgba(47,127,115,0.08);border:1.5px dashed #2F7F73;border-radius:12px;pointer-events:none;z-index:9998;';
               document.body.appendChild(shade);
             }
             const shadeRect = emptyShadeEl.getBoundingClientRect();
@@ -11777,7 +11777,7 @@ export class Bridge {
             Object.assign(dropIndicator.style, {
               left: `${indicatorPos}px`, top: `${rect.top + window.scrollY}px`,
               width: `${indicatorSize}px`, height: `${rect.height}px`,
-              borderTop: 'none', borderLeft: '3px dashed #007bff', display: 'block'
+              borderTop: 'none', borderLeft: '4px solid #2F7F73', borderRadius: '2px', display: 'block'
             });
           } else {
             const edge = insertAt === 0 ? rect.top : rect.bottom;
@@ -11788,7 +11788,7 @@ export class Bridge {
             Object.assign(dropIndicator.style, {
               top: `${indicatorPos}px`, left: `${rect.left}px`,
               width: `${rect.width}px`, height: `${indicatorSize}px`,
-              borderLeft: 'none', borderTop: '3px dashed #007bff', display: 'block'
+              borderLeft: 'none', borderTop: '4px solid #2F7F73', borderRadius: '2px', display: 'block'
             });
           }
           // The indicator shows where the drop goes: a place the author can't

@@ -6776,8 +6776,10 @@ const Iframe = (props) => {
               top: `${iframeRect.top + rect.top - 2}px`,
               width: `${rect.width + 4}px`,
               height: `${rect.height + 4}px`,
+              // Mineral: the selected ring, 2px accent, radius 12.
               background: 'transparent',
-              border: '2px solid #007eb1',
+              border: '2px solid var(--color-accent)',
+              borderRadius: 12,
               pointerEvents: 'none',
               zIndex: 1,
             }}
@@ -6801,8 +6803,16 @@ const Iframe = (props) => {
               top: `${iframeTop + blockUI.rect.top - 2}px`,
               width: `${blockUI.rect.width + 4}px`,
               height: `${blockUI.rect.height + 4}px`,
-              background: 'transparent',
-              border: isTextMode ? '1px solid rgba(0, 126, 177, 0.3)' : '2px solid #007eb1',
+              // Mineral: selected is a 2px accent ring (radius 12) on the accent wash
+              // (multiplied, so the block's own colours show through); while
+              // typing it steps back to a 1px soft ring.
+              background: isTextMode ? 'transparent' : 'var(--color-accent-wash)',
+              mixBlendMode: 'multiply',
+              border: isTextMode
+                ? '1px solid var(--color-accent-soft)'
+                : '2px solid var(--color-accent)',
+              borderRadius: 12,
+              transition: 'border-color var(--motion-outline) var(--ease-out)',
               pointerEvents: 'none',
               zIndex: 1,
             }}
@@ -6816,7 +6826,8 @@ const Iframe = (props) => {
                 top: `${iframeTop + blockUI.focusedFieldRect.top + blockUI.focusedFieldRect.height - 1}px`,
                 width: `${blockUI.focusedFieldRect.width}px`,
                 height: '3px',
-                background: '#007eb1',
+                borderRadius: 2,
+                background: 'var(--color-accent)',
                 pointerEvents: 'none',
                 zIndex: 2,
               }}
@@ -6842,7 +6853,7 @@ const Iframe = (props) => {
           const isVertical = edge === 'top' || edge === 'bottom';
           const base = {
             position: 'fixed',
-            background: 'rgba(0, 126, 177, 0.35)',
+            background: 'color-mix(in srgb, var(--color-accent) 35%, transparent)',
             pointerEvents: 'none',
             zIndex: 2,
           };
@@ -6907,8 +6918,8 @@ const Iframe = (props) => {
                 width: '24px',
                 height: '24px',
                 borderRadius: '4px',
-                border: `2px solid ${isChecked ? '#007eb1' : '#999'}`,
-                background: isChecked ? '#007eb1' : 'white',
+                border: `2px solid ${isChecked ? 'var(--color-accent)' : 'var(--color-ink-faint)'}`,
+                background: isChecked ? 'var(--color-accent)' : 'var(--color-surface-raised)',
                 cursor: 'pointer',
                 zIndex: 10,
                 display: 'flex',
@@ -6917,7 +6928,7 @@ const Iframe = (props) => {
                 color: 'white',
                 fontSize: '14px',
                 fontWeight: 'bold',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.2)',
+                boxShadow: 'var(--shadow-thumb)',
               }}
             >
               {isChecked ? '\u2713' : ''}
@@ -7246,9 +7257,12 @@ const Iframe = (props) => {
                 zIndex: 10,
                 width: '30px',
                 height: '30px',
-                background: 'rgba(200, 200, 200, 0.5)',
-                color: '#666',
+                // Mineral: an accent circle with a soft accent glow.
+                boxSizing: 'border-box',
+                background: 'var(--color-accent)',
+                color: 'var(--color-on-accent)',
                 border: 'none',
+                boxShadow: '0 4px 10px color-mix(in srgb, var(--color-accent) 30%, transparent)',
                 borderRadius: '50%',
                 cursor: 'pointer',
                 display: 'flex',

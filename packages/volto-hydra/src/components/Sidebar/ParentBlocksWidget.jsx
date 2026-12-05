@@ -528,9 +528,9 @@ const ParentBlockSection = ({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        borderRadius: '2px',
+                        borderRadius: 'var(--radius-xs)',
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = '#e8e8e8')}
+                      onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-surface-sunken)')}
                       onMouseLeave={(e) => (e.currentTarget.style.background = 'none')}
                     >
                       {actionDef.icon ? (
@@ -1010,10 +1010,10 @@ const ParentBlocksWidget = ({
       return createPortal(
         <div className="multi-select-bar" style={{
           padding: '8px 12px',
-          background: '#e8f4fd',
-          borderTop: '1px solid #007eb1',
+          background: 'var(--color-accent-wash)',
+          borderTop: '1px solid var(--color-accent-soft)',
           fontSize: '13px',
-          color: '#007eb1',
+          color: 'var(--color-accent-strong)',
         }}>
           <div style={{ fontWeight: 'bold', marginBottom: '6px' }}>
             {multiSelected.length} selected
@@ -1031,7 +1031,7 @@ const ParentBlocksWidget = ({
                 className="selected-block-path"
                 style={{
                   padding: '4px 8px', margin: '2px 0',
-                  background: 'white', borderRadius: '3px',
+                  background: 'var(--color-surface-raised)', borderRadius: 'var(--radius-xs)',
                   fontSize: '12px', cursor: 'pointer',
                 }}
                 onClick={() => onSelectBlock(uid)}
@@ -1144,10 +1144,10 @@ const ParentBlocksWidget = ({
             return (
               <div className="multi-select-bar" style={{
                 padding: '8px 12px',
-                background: '#e8f4fd',
-                borderTop: '1px solid #007eb1',
+                background: 'var(--color-accent-wash)',
+                borderTop: '1px solid var(--color-accent-soft)',
                 fontSize: '13px',
-                color: '#007eb1',
+                color: 'var(--color-accent-strong)',
               }}>
                 <div style={{ fontWeight: 'bold', marginBottom: '6px' }}>
                   {multiSelected.length} selected
