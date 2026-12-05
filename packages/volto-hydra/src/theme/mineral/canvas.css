@@ -1,0 +1,154 @@
+/* Mineral — the chrome drawn over the site while editing (Paper "03 · Shell
+ * › Block on canvas" and screen 3.1): the format bar above the selected
+ * block, its menus, and the dialogs the canvas opens.
+ *
+ * The selection ring, add button and handles are drawn inline in View.jsx
+ * (they follow the block); the format bar's own box in SyncedSlateToolbar.jsx.
+ * This file gives the buttons inside them their look. Iframe/styles.css sets
+ * those with !important, so these do too, one step more specific.
+ */
+
+/* ── Format bar buttons: 32px circles, ink icons, the on state in accent ── */
+
+body .quanta-toolbar .ui.basic.button,
+body .quanta-toolbar .button,
+body .quanta-toolbar > div > button:not(.format-dropdown-trigger),
+body .quanta-toolbar .volto-hydra-menu-trigger {
+  display: inline-flex !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 7px !important;
+  border: 0 !important;
+  margin: 0 !important;
+  border-radius: var(--radius-full) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui) !important;
+  font-size: var(--text-base) !important;
+}
+
+body .quanta-toolbar .ui.basic.button:hover,
+body .quanta-toolbar .button:hover,
+body .quanta-toolbar > div > button:not(.format-dropdown-trigger):hover,
+body .quanta-toolbar .volto-hydra-menu-trigger:hover {
+  background: var(--color-surface-sunken) !important;
+  color: var(--color-ink) !important;
+}
+
+body .quanta-toolbar .ui.basic.button.active,
+body .quanta-toolbar .button.active {
+  background: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+
+body .quanta-toolbar .button svg.icon,
+body .quanta-toolbar button svg.icon {
+  fill: currentColor;
+}
+
+body .quanta-toolbar .volto-hydra-menu-trigger {
+  color: var(--color-ink-muted) !important;
+}
+
+/* A line between the formatting and the block's own actions. */
+body .quanta-toolbar .volto-hydra-menu-trigger::before {
+  position: relative;
+  left: -7px;
+  width: 1px;
+  height: 18px;
+  margin-right: 4px;
+  background: var(--color-line);
+  content: '';
+}
+
+body .quanta-toolbar .format-dropdown-trigger svg.icon {
+  fill: currentColor;
+}
+
+/* ── Menus opened from the canvas: rows 36 high, radius 8 ──────────────── */
+
+.format-dropdown-menu > *,
+.style-dropdown-menu > *,
+.volto-hydra-dropdown-menu > div:not([style*='height: 1px']) {
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+}
+
+.volto-hydra-dropdown-menu {
+  padding: 6px;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+/* ── Template decisions (unlock, lock, save gate): the Mineral dialog ─── */
+
+body .template-edit-modal-overlay {
+  background: var(--color-scrim);
+}
+
+body .template-edit-modal {
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-dock);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+body .template-edit-modal h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-xl);
+}
+
+body .template-edit-modal p {
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+/* ── The block chooser ("+") ─────────────────────────────────────────── */
+
+.add-new-block-popup .blocks-chooser {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-popover);
+  font-family: var(--font-ui);
+}
+
+.blocks-chooser .ui.input > input {
+  border-radius: var(--radius-full);
+}
+
+.blocks-chooser .accordion .title {
+  color: var(--color-ink-muted) !important;
+  font-size: var(--text-xs) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.blocks-chooser .ui.basic.button.block-type,
+.blocks-chooser .button {
+  border-radius: var(--radius-sm) !important;
+  color: var(--color-ink) !important;
+}
+
+.blocks-chooser .ui.basic.button.block-type:hover,
+.blocks-chooser .button:hover {
+  background: var(--color-surface-sunken) !important;
+}
+
+.blocks-chooser .ui.basic.button.block-type svg.icon {
+  color: var(--color-accent);
+  fill: currentColor;
+}

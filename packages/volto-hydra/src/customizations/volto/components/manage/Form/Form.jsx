@@ -7,7 +7,9 @@ import Icon from '@plone/volto/components/theme/Icon/Icon';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
 import { Field } from '@plone/volto/components/manage/Form';
 import BlocksToolbar from '@plone/volto/components/manage/Form/BlocksToolbar';
-import UndoToolbar from '@plone/volto/components/manage/Form/UndoToolbar';
+// Mineral: Volto's UndoToolbar, plugged into the action dock (same undo
+// manager, buttons and hotkeys), with the page's state beside it.
+import UndoToolbar from '../../../../../components/Toolbar/ActionDock';
 import FormValidation from '@plone/volto/helpers/FormValidation/FormValidation';
 import {
   getBlocksFieldname,

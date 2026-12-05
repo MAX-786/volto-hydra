@@ -1,0 +1,521 @@
+/* Mineral — the shell: three floating pieces on the ground, 14px apart.
+ *
+ *   rail (56)   the site, in a rounded sheet   sidebar (356)
+ *                    [ action dock ]
+ *
+ * The rail is Volto's own toolbar (#toolbar, Toolbar.jsx), drawn as a pill
+ * that floats 14px from the edge. The dock is the same toolbar's
+ * .toolbar-actions while a page is edited (it holds Save and Cancel then).
+ * The sidebar is Inka's (Sidebar.jsx). Nothing here changes what any of them
+ * holds or does: the same buttons, menus and ids the tests and add-ons use.
+ *
+ * Desktop only (≥1024px). Tablets and phones keep their own layout
+ * (mobile-tablet.css), which has a toolbar strip and a sheet of its own.
+ */
+
+@media only screen and (min-width: 1024px) {
+  body.cms-ui {
+    /* What stands left and right of the site's sheet. */
+    --shell-left: calc(2 * var(--gap-float) + var(--container-rail));
+    --shell-right: var(--gap-float);
+  }
+
+  body.cms-ui.has-sidebar {
+    --shell-right: calc(2 * var(--gap-float) + var(--container-sidebar));
+  }
+
+  body.cms-ui.has-sidebar-collapsed {
+    --shell-right: calc(2 * var(--gap-float));
+  }
+
+  /* ── Rail ─────────────────────────────────────────────────────────────── */
+
+  #toolbar #toolbar-body,
+  #toolbar #toolbar-body.expanded {
+    top: var(--gap-float);
+    bottom: var(--gap-float);
+    left: var(--gap-float);
+    width: var(--container-rail);
+    height: auto;
+    border-radius: calc(var(--container-rail) / 2);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+    transition: none;
+  }
+
+  #toolbar #toolbar-body .toolbar-body,
+  #toolbar #toolbar-body.expanded .toolbar-body {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    padding: 10px 0;
+  }
+
+  /* The editor's mark at the top of the rail: an italic serif "i". */
+  #toolbar #toolbar-body .toolbar-body::before {
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--color-accent);
+    content: 'i';
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-style: italic;
+    line-height: 40px;
+    text-align: center;
+  }
+
+  #toolbar #toolbar-body .toolbar-body::after {
+    position: absolute;
+    top: 60px;
+    left: 18px;
+    width: 20px;
+    height: 1px;
+    background: var(--color-line);
+    content: '';
+  }
+
+  #toolbar #toolbar-body .toolbar-actions,
+  #toolbar #toolbar-body.expanded .toolbar-actions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 17px 0 0;
+    gap: 6px;
+    opacity: 1;
+  }
+
+  #toolbar #toolbar-body .toolbar-bottom,
+  #toolbar #toolbar-body.expanded .toolbar-bottom {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: auto;
+    gap: 6px;
+    opacity: 1;
+  }
+
+  /* Every button of the rail: a 40px circle holding an 18px icon. */
+  #toolbar #toolbar-body .toolbar-body a,
+  #toolbar #toolbar-body .toolbar-body button,
+  #toolbar #toolbar-body .toolbar-body .ui.button {
+    display: flex;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-ink);
+    transition:
+      background-color var(--motion-press) var(--ease-out),
+      color var(--motion-press) var(--ease-out);
+  }
+
+  #toolbar #toolbar-body .toolbar-body a svg.icon,
+  #toolbar #toolbar-body .toolbar-body button svg.icon {
+    width: 18px !important;
+    height: 18px !important;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    background: none;
+    color: inherit;
+    fill: currentColor;
+  }
+
+  #toolbar #toolbar-body .toolbar-body a:hover,
+  #toolbar #toolbar-body .toolbar-body button:hover:not(:disabled) {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+  }
+
+  /* The current mode is the accent circle: Edit while editing, the open
+   * menu's button while its menu is open. */
+  #toolbar #toolbar-body .toolbar-body a.edit.active,
+  #toolbar #toolbar-body .toolbar-body button[aria-expanded='true'] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  #toolbar #toolbar-body .toolbar-body button:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: default;
+  }
+
+  /* Edit, Contents, Add, History, More: History (a plug) before More. */
+  #toolbar #toolbar-body .toolbar-actions > .mineral-history {
+    order: 4;
+  }
+
+  #toolbar #toolbar-body .toolbar-actions > .more {
+    order: 5;
+  }
+
+  #toolbar #toolbar-body .toolbar-button-spacer {
+    display: none;
+  }
+
+  /* The account: initials on the soft accent. */
+  #toolbar #toolbar-body .toolbar-bottom button.user {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin-top: 4px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+    opacity: 1;
+  }
+
+  #toolbar #toolbar-body .toolbar-bottom button.user .ui.image,
+  #toolbar #toolbar-body .toolbar-bottom button.user img,
+  #toolbar #toolbar-body .toolbar-bottom button.user > div {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: 36px;
+  }
+
+  #toolbar #toolbar-body .toolbar-bottom .divider {
+    display: none;
+  }
+
+  /* Volto's shrink handle and its workflow-state stripe: the rail does not
+   * shrink, and the state is said in words (status strip, dock). */
+  #toolbar #toolbar-body .toolbar-handler {
+    display: none;
+  }
+
+  /* ── The site, in its sheet ─────────────────────────────────────────── */
+
+  /* Room for the rail (Volto's toolbar pusher) and for the sidebar. */
+  #toolbar #toolbar-body + .pusher,
+  #toolbar #toolbar-body.expanded + .pusher {
+    margin-right: var(--shell-left);
+    transition: none;
+  }
+
+  html body #sidebar .pusher,
+  html body #sidebar .pusher.expanded {
+    margin-left: var(--shell-right);
+    transition: margin-left var(--motion-sidebar) var(--ease-out);
+  }
+
+  body #iframeContainer {
+    height: calc(100vh - 2 * var(--gap-float));
+    margin: var(--gap-float) 0;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-panel);
+  }
+
+  #iframeContainer .preview-panes,
+  #iframeContainer #previewIframe {
+    height: 100%;
+  }
+
+  /* ── Sidebar ────────────────────────────────────────────────────────── */
+
+  #sidebar .sidebar-container.hydra-sidebar {
+    top: var(--gap-float);
+    right: var(--gap-float);
+    bottom: var(--gap-float);
+    width: var(--container-sidebar);
+    height: auto;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+    transition: right var(--motion-sidebar) var(--ease-out);
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar .sidebar-content-wrapper {
+    height: 100%;
+    border-radius: inherit;
+    background: transparent;
+    overflow-y: auto;
+  }
+
+  /* Closed, the sidebar leaves the window; its handle stays in the gap. */
+  #sidebar .sidebar-container.hydra-sidebar.collapsed {
+    right: calc(-1 * var(--container-sidebar));
+    box-shadow: none;
+  }
+
+  /* The handle (Volto's .trigger): a short line in the gap left of the
+   * sidebar, to drag the eye to it; pressing it opens or closes it. */
+  #sidebar .sidebar-container.hydra-sidebar .ui.button.trigger {
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--gap-float));
+    width: var(--gap-float);
+    height: 64px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar .ui.button.trigger::before {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 5px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--color-line);
+    content: '';
+    transition: background-color var(--motion-press) var(--ease-out);
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar .ui.button.trigger:hover::before,
+  #sidebar .sidebar-container.hydra-sidebar .ui.button.trigger:focus-visible::before {
+    background: var(--color-accent);
+  }
+
+  /* Full width: a 30px circle in the head, beside Close. */
+  #sidebar .sidebar-container.hydra-sidebar .ui.button.full-size-sidenav-btn {
+    z-index: 3;
+    top: 18px;
+    right: 58px;
+    display: flex;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-ink-muted);
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar .ui.button.full-size-sidenav-btn:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar .full-size-sidenav-btn svg.icon {
+    width: 16px !important;
+    height: 16px !important;
+    fill: currentColor;
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar.collapsed .full-size-sidenav-btn {
+    display: none;
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar.full-size {
+    left: var(--shell-left);
+    width: auto !important;
+  }
+
+  #sidebar .sidebar-container.hydra-sidebar.full-size.no-toolbar {
+    left: var(--gap-float);
+  }
+
+  /* ── Action dock ────────────────────────────────────────────────────── */
+  /* While a page is edited or added, .toolbar-actions holds Save and
+   * Cancel (and, plugged in by ActionDock.jsx, the state and undo/redo).
+   * It leaves the rail and floats over the bottom of the site's sheet. */
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) {
+    position: fixed;
+    z-index: 120;
+    bottom: 24px;
+    left: calc((100vw + var(--shell-left) - var(--shell-right)) / 2);
+    height: 52px;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 8px 0 18px;
+    border-radius: 26px;
+    background: var(--color-inverse);
+    box-shadow: var(--shadow-dock);
+    color: var(--color-on-inverse);
+    gap: 6px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  #toolbar .toolbar-actions:has(> #toolbar-save) > .mineral-dock-status {
+    display: flex;
+    order: 1;
+    align-items: center;
+    color: var(--color-on-inverse-muted);
+    font-size: var(--text-base);
+    gap: 8px;
+    line-height: var(--leading-sm);
+  }
+
+  #toolbar .toolbar-actions:has(> #toolbar-save) > .mineral-dock-status::after {
+    width: 1px;
+    height: 20px;
+    margin: 0 4px 0 8px;
+    background: var(--color-inverse-line);
+    content: '';
+  }
+
+  .mineral-dock-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-on-inverse-muted);
+  }
+
+  .mineral-dock-dot[data-state='published'] {
+    background: var(--color-on-inverse-accent);
+  }
+
+  .mineral-dock-dot[data-state='pending'],
+  .mineral-dock-dot[data-state='pending_review'] {
+    background: var(--color-on-inverse-warning);
+  }
+
+  .mineral-dock-state {
+    color: var(--color-on-inverse);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  #toolbar .toolbar-actions:has(> #toolbar-save) > button.undo {
+    order: 2;
+  }
+
+  #toolbar .toolbar-actions:has(> #toolbar-save) > button.redo {
+    order: 3;
+  }
+
+  #toolbar .toolbar-actions:has(> #toolbar-save) > button.cancel {
+    order: 4;
+  }
+
+  #toolbar .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
+    order: 5;
+  }
+
+  /* Undo and redo: 36px circles, 17px icons, light on the dark. */
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.undo,
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.redo {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    color: var(--color-on-inverse);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.undo svg.icon,
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.redo svg.icon {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.undo:hover:not(:disabled),
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.redo:hover:not(:disabled) {
+    background: var(--color-inverse-raised);
+    color: var(--color-on-inverse);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button:disabled {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+
+  /* Cancel and Save are words in the dock: Volto draws them as icons, with
+   * their name in aria-label (translated), which the dock shows. */
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel,
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
+    width: auto;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 18px;
+    color: var(--color-on-inverse-soft);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-sm);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel svg.icon,
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save svg.icon {
+    display: none;
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel::after,
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save::after {
+    content: attr(aria-label);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel:hover {
+    background: var(--color-inverse-raised);
+    color: var(--color-on-inverse);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
+    padding: 0 20px;
+    margin-left: 2px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save:hover {
+    background: var(--color-accent-strong);
+    color: var(--color-on-accent);
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--color-inverse),
+      0 0 0 4px var(--color-on-inverse-accent);
+  }
+
+  /* ── Menus of the rail (More, Add, personal tools, viewport) ──────────── */
+  /* Volto slides a 320px panel out beside the toolbar. Here it is a popover:
+   * a raised white sheet, radius 12, 8px to the right of the rail. */
+
+  #toolbar .toolbar-content {
+    top: var(--gap-float) !important;
+    left: calc(var(--gap-float) + var(--container-rail) + var(--spacing-2)) !important;
+    width: var(--container-popover);
+    max-height: calc(100vh - 2 * var(--gap-float));
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-popover);
+    transform: translateY(var(--motion-menu-rise));
+    transition:
+      opacity var(--motion-menu) var(--ease-out),
+      transform var(--motion-menu) var(--ease-out);
+  }
+
+  #toolbar .toolbar-content.show {
+    transform: none;
+  }
+
+  #toolbar .pusher-puller > * {
+    width: var(--container-popover);
+  }
+}

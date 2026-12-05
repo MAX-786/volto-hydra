@@ -11,6 +11,7 @@ import FrontendSwitcherPlug from './components/Toolbar/FrontendSwitcherPlug';
 import ClearFormattingButton from './components/Toolbar/ClearFormattingButton';
 import formatClearIcon from '@plone/volto/icons/format-clear.svg';
 import SidebarToggleToolbarPlug from './components/Toolbar/SidebarToggleToolbarPlug';
+import HistoryToolbarPlug from './components/Toolbar/HistoryToolbarPlug';
 import FrontendSwitcherPanel from './components/Toolbar/FrontendSwitcherPanel';
 import MobileSubmenuClose from './components/Toolbar/MobileSubmenuClose';
 import AgentSite from './components/AgentSite/AgentSite';
@@ -48,6 +49,14 @@ import rowDeleteSVG from '@plone/volto/icons/row-delete.svg';
 import columnBeforeSVG from '@plone/volto/icons/column-before.svg';
 import './components/mobile-tablet.css';
 import './components/admin-chrome.css';
+// Mineral, the look of the editing screen: tokens first, everything else reads them.
+import './theme/mineral/tokens.css';
+import './theme/mineral/base.css';
+import './theme/mineral/components.css';
+import './theme/mineral/shell.css';
+import './theme/mineral/sidebar.css';
+import './theme/mineral/canvas.css';
+import './theme/mineral/login.css';
 import columnAfterSVG from '@plone/volto/icons/column-after.svg';
 import columnDeleteSVG from '@plone/volto/icons/column-delete.svg';
 import { applyBlockDefaults } from '@plone/volto/helpers';
@@ -221,6 +230,7 @@ config.settings.additionalToolbarComponents = {
     ...(config.settings.appExtras || []),
     { match: '/', component: FrontendSwitcherPlug },
     { match: '/', component: SidebarToggleToolbarPlug },
+    { match: '/', component: HistoryToolbarPlug },
     { match: '/', component: MobileSubmenuClose },
     // window.__inkaSite, the site-wide agent API (an MCP server drives it).
     { match: '/', component: AgentSite },

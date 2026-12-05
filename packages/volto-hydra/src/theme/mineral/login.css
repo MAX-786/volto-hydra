@@ -1,0 +1,213 @@
+/* Mineral — screens 1.1 to 1.4: log in, wrong password, reset, logged out.
+ * The ground with the editor's name on the left; the form on a raised sheet
+ * (520 wide, radius 20) on the right, 14px from the window's edges. */
+
+#page-login.mineral-login,
+#page-password-reset .mineral-auth,
+.mineral-auth-page {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  padding: var(--gap-float);
+  background: var(--color-ground);
+  gap: var(--gap-float);
+}
+
+.mineral-login-aside {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 50px;
+}
+
+.mineral-login-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--spacing-3);
+  line-height: var(--leading-sm);
+}
+
+.mineral-login-brand a {
+  color: inherit;
+}
+
+.mineral-login-mark {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: 30px;
+}
+
+.mineral-login-for {
+  color: var(--color-ink-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.mineral-login-for a {
+  color: var(--color-ink-muted);
+}
+
+.mineral-login-lede {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.mineral-login-headline {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 112px;
+  letter-spacing: -0.03em;
+  line-height: 104px;
+}
+
+.mineral-login-sub {
+  max-width: 520px;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-lg);
+  line-height: 30px;
+}
+
+.mineral-login-meta,
+.mineral-login-opening {
+  display: flex;
+  margin: 0;
+  color: var(--color-ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  gap: var(--spacing-5);
+  line-height: var(--leading-xs);
+}
+
+.mineral-login-sheet {
+  display: flex;
+  width: var(--container-dialog);
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 64px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.ui.form.mineral-login-form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.ui.form.mineral-login-form .field {
+  margin: 0;
+}
+
+.mineral-login-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.mineral-login-title h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-3xl);
+}
+
+.mineral-login-title p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.mineral-login-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ui.form .mineral-login-label-row label {
+  margin: 0 0 var(--spacing-1-5);
+}
+
+.mineral-login-forgot {
+  color: var(--color-accent-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The login form's fields are the large size of the field (48 high, 16px). */
+.ui.form.mineral-login-form .ui.input > input {
+  height: 48px;
+  font-size: var(--text-md);
+}
+
+.mineral-login-error {
+  margin: var(--spacing-1-5) 0 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.mineral-login-foot {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  gap: var(--spacing-4);
+  line-height: var(--leading-sm);
+}
+
+.mineral-login-foot a {
+  color: var(--color-ink-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media only screen and (max-width: 1023px) {
+  .mineral-login-headline {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  #page-login.mineral-login {
+    flex-direction: column;
+  }
+
+  .mineral-login-aside {
+    padding: var(--spacing-6);
+    gap: var(--spacing-6);
+  }
+
+  .mineral-login-sheet {
+    width: auto;
+    padding: var(--spacing-8) var(--spacing-6);
+  }
+}
