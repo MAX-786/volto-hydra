@@ -239,6 +239,15 @@
     height: 100%;
   }
 
+  /* Volto puts the page's tags (subjects) under the content. Here the
+   * content is the site in the frame, which shows its own tags; Volto's
+   * row sat under the sheet, past the window's bottom, so the admin page
+   * scrolled (by 24px) when a block near the end was scrolled into view,
+   * and the chrome drawn over the frame went off its blocks. */
+  body:has(#iframeContainer) #main .ui.container.tags {
+    display: none;
+  }
+
   /* While editing, the sheet stops above the action dock (bottom 24, 52
    * high, then a 12px gap), so the last block of a page that does not
    * scroll, a footer say, is never under the dock and stays clickable.
