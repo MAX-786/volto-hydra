@@ -6804,13 +6804,12 @@ const Iframe = (props) => {
               width: `${blockUI.rect.width + 4}px`,
               height: `${blockUI.rect.height + 4}px`,
               // Mineral: selected is a 2px accent ring (radius 12) on the accent wash
-              // (multiplied, so the block's own colours show through); while
-              // typing it steps back to a 1px soft ring.
-              background: isTextMode ? 'transparent' : 'var(--color-accent-wash)',
+              // (multiplied, so the block's own colours show through), the same
+              // while typing (Paper 3.1); the field being typed in is marked by
+              // the soft underline below.
+              background: 'var(--color-accent-wash)',
               mixBlendMode: 'multiply',
-              border: isTextMode
-                ? '1px solid var(--color-accent-soft)'
-                : '2px solid var(--color-accent)',
+              border: '2px solid var(--color-accent)',
               borderRadius: 12,
               transition: 'border-color var(--motion-outline) var(--ease-out)',
               pointerEvents: 'none',
@@ -6825,9 +6824,9 @@ const Iframe = (props) => {
                 left: `${iframeLeft + blockUI.focusedFieldRect.left}px`,
                 top: `${iframeTop + blockUI.focusedFieldRect.top + blockUI.focusedFieldRect.height - 1}px`,
                 width: `${blockUI.focusedFieldRect.width}px`,
-                height: '3px',
+                height: '2px',
                 borderRadius: 2,
-                background: 'var(--color-accent)',
+                background: 'var(--color-accent-soft)',
                 pointerEvents: 'none',
                 zIndex: 2,
               }}

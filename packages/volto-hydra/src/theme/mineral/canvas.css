@@ -178,3 +178,80 @@ body .template-edit-modal p {
   color: var(--color-accent);
   fill: currentColor;
 }
+
+/* ── The link editor (Paper 3.3) ───────────────────────────────────────
+ * Volto-slate's add-link form takes the format bar's place inside it: the
+ * address in a sunken 30px pill, the object browser and submit as 28px
+ * circles, nothing drawn round them (the bar is the popover). Its box
+ * and parts carry inline styles, hence !important. */
+
+.slate-inline-toolbar.add-link .link-form-container {
+  height: 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui);
+  gap: 2px !important;
+}
+
+.slate-inline-toolbar.add-link .link-form-container .link-input {
+  height: 30px !important;
+  padding: 0 12px !important;
+  border: 2px solid transparent !important;
+  border-radius: var(--radius-full) !important;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base) !important;
+}
+
+.slate-inline-toolbar.add-link .link-form-container .link-input:focus {
+  border-color: var(--color-accent) !important;
+  background: var(--color-surface-raised);
+}
+
+.slate-inline-toolbar.add-link .link-form-container .link-input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.slate-inline-toolbar.add-link .link-form-container .ui.button {
+  display: inline-flex !important;
+  width: 28px;
+  min-width: 28px;
+  height: 28px !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-ink-muted) !important;
+}
+
+.slate-inline-toolbar.add-link .link-form-container .ui.button:hover {
+  background: var(--color-surface-sunken) !important;
+  color: var(--color-ink) !important;
+}
+
+.slate-inline-toolbar.add-link .link-form-container .ui.primary.button {
+  background: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+
+.slate-inline-toolbar.add-link .link-form-container .ui.primary.button svg {
+  fill: currentColor !important;
+}
+
+.slate-inline-toolbar.add-link
+  .link-form-container
+  .ui.primary.button.disabled {
+  opacity: 0.4 !important;
+}
+
+.slate-inline-toolbar.add-link .link-form-container .ui.button svg.icon {
+  width: 18px !important;
+  height: 18px !important;
+}

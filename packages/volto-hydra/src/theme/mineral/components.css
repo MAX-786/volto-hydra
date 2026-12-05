@@ -1236,3 +1236,222 @@ body .ui.accordion .title svg.icon {
   color: var(--color-ink-muted);
   fill: currentColor;
 }
+
+/* ── Object browser (Choose target / Choose image) ─────────────────────
+ * Volto's SidebarPopup: on the desktop a floating sheet like the sidebar
+ * (gap all round, radius xl, panel shadow); inside, the sidebar's head
+ * (display-face title, 30px circle buttons), a muted trail and 40px rows
+ * that wash in accent when chosen. */
+
+@media (min-width: 1024px) {
+  body > aside.sidebar-container {
+    top: var(--gap-float) !important;
+    right: var(--gap-float);
+    bottom: var(--gap-float) !important;
+    width: var(--container-sidebar, 356px);
+    height: auto !important;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+}
+
+body > aside.sidebar-container .object-browser.ui.segments {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+body > aside.sidebar-container .object-browser > header.header.pulled {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  padding: 18px 18px 12px 22px;
+  border: 0;
+  background: transparent;
+  gap: 6px;
+}
+
+body > aside.sidebar-container .object-browser > header .vertical.divider {
+  display: none;
+}
+
+body > aside.sidebar-container .object-browser > header h2 {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-xl);
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+body > aside.sidebar-container .object-browser > header > svg.icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--color-ink-muted);
+  fill: currentColor !important;
+}
+
+body > aside.sidebar-container .object-browser > header button {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+body > aside.sidebar-container .object-browser > header button.clearSVG {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+
+body > aside.sidebar-container .object-browser > header button:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+
+body > aside.sidebar-container .object-browser > header button svg.icon {
+  width: 18px !important;
+  height: 18px !important;
+  fill: currentColor !important;
+}
+
+body > aside.sidebar-container .object-browser > header .ui.input.search {
+  flex: 1;
+}
+
+body > aside.sidebar-container .object-browser > header .ui.input.search input {
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+body
+  > aside.sidebar-container
+  .object-browser
+  > header
+  .ui.input.search
+  input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+}
+
+body > aside.sidebar-container .object-browser .ui.segment {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body > aside.sidebar-container .object-browser .ui.segment.breadcrumbs {
+  display: flex;
+  align-items: center;
+  padding: 0 18px 10px 22px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  gap: 4px;
+}
+
+body > aside.sidebar-container .object-browser .breadcrumbs a,
+body > aside.sidebar-container .object-browser .breadcrumbs .home-icon {
+  color: var(--color-ink-muted);
+}
+
+body > aside.sidebar-container .object-browser .breadcrumbs a:hover {
+  color: var(--color-ink);
+}
+
+body > aside.sidebar-container .object-browser .breadcrumbs svg.icon {
+  fill: currentColor !important;
+}
+
+body > aside.sidebar-container .object-browser .breadcrumbs .mode-switch {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  margin-left: auto;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink-muted);
+}
+
+body > aside.sidebar-container .object-browser .ob-upload-bar,
+body > aside.sidebar-container .object-browser .ui.segment.infos {
+  padding: 4px 22px 8px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+body > aside.sidebar-container .object-browser .ob-upload-button {
+  height: var(--control-sm);
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+body > aside.sidebar-container .object-browser ul.object-listing {
+  padding: 0 10px 10px;
+  margin: 0;
+}
+
+body > aside.sidebar-container .object-browser ul.object-listing > li {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+}
+
+body > aside.sidebar-container .object-browser ul.object-listing > li:hover {
+  background: var(--color-surface-sunken);
+}
+
+body
+  > aside.sidebar-container
+  .object-browser
+  ul.object-listing
+  > li.selected-item,
+body > aside.sidebar-container .object-browser ul.object-listing > li.selected {
+  background: var(--color-accent-wash);
+}
+
+body > aside.sidebar-container .object-browser ul.object-listing svg.icon {
+  color: var(--color-ink-muted);
+  fill: currentColor !important;
+}
+
+body > aside.sidebar-container .object-browser .ob-fragments-empty {
+  color: var(--color-ink-faint);
+  font-size: var(--text-sm);
+}
