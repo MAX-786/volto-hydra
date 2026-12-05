@@ -1,0 +1,1180 @@
+/* Mineral — base components (Paper "02 · Components").
+ *
+ * Volto draws its controls with Semantic UI (and react-select, react-toastify,
+ * react-dates). Rather than replace those components, which would lose what
+ * they do, this file gives each its Mineral look by its own class names. One
+ * interaction, one pattern: every button, field, menu, dialog and table of
+ * the admin looks and behaves the same, wherever it comes from.
+ */
+
+/* ── Button ─────────────────────────────────────────────────────────────────
+ * Pills. Height 36 (small 28, large 44). One primary per view.
+ * Secondary: white with a line. Ghost: no fill until hovered. Danger: red. */
+
+.ui.button {
+  display: inline-flex;
+  min-height: var(--control-md);
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid var(--color-line);
+  margin: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  box-shadow: none;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--spacing-2);
+  line-height: var(--leading-sm);
+  text-shadow: none;
+  transition:
+    background-color var(--motion-press) var(--ease-out),
+    border-color var(--motion-press) var(--ease-out),
+    color var(--motion-press) var(--ease-out);
+}
+
+.ui.button:hover,
+.ui.button:focus {
+  border-color: var(--color-ink-faint);
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+  color: var(--color-ink);
+}
+
+.ui.button:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.ui.button:active,
+.ui.active.button {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+
+.ui.button:disabled,
+.ui.disabled.button {
+  opacity: var(--opacity-disabled) !important;
+}
+
+.ui.buttons .button + .button,
+.ui.button + .ui.button {
+  margin-left: var(--spacing-2);
+}
+
+.ui.primary.button,
+.ui.primary.buttons .button,
+.ui.positive.button,
+.ui.green.button,
+.ui.teal.button,
+.ui.blue.button {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.ui.primary.button:hover,
+.ui.primary.button:focus,
+.ui.primary.button:active,
+.ui.positive.button:hover,
+.ui.green.button:hover,
+.ui.teal.button:hover,
+.ui.blue.button:hover {
+  border-color: transparent;
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+.ui.negative.button,
+.ui.red.button,
+.ui.button.danger {
+  border-color: transparent;
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.ui.negative.button:hover,
+.ui.red.button:hover,
+.ui.button.danger:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
+  color: var(--color-on-accent);
+}
+
+.ui.secondary.button {
+  border-color: var(--color-line);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+}
+
+/* Ghost: Semantic's "basic" text buttons (not the icon-only ones below). */
+.ui.basic.button:not(.icon),
+.ui.basic.buttons .button {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none !important;
+  color: var(--color-ink) !important;
+}
+
+.ui.basic.button:not(.icon):hover {
+  background: var(--color-surface-sunken) !important;
+}
+
+.ui.basic.primary.button:not(.icon) {
+  color: var(--color-accent-strong) !important;
+}
+
+.ui.basic.negative.button:not(.icon),
+.ui.basic.red.button:not(.icon) {
+  color: var(--color-danger) !important;
+}
+
+.ui.mini.button,
+.ui.tiny.button,
+.ui.small.button {
+  min-height: var(--control-sm);
+  padding: 0 12px;
+  font-size: var(--text-sm);
+  line-height: var(--leading-xs);
+}
+
+.ui.large.button,
+.ui.big.button,
+.ui.huge.button {
+  min-height: var(--control-lg);
+  padding: 0 24px;
+  font-size: var(--text-md);
+  line-height: 20px;
+}
+
+.ui.fluid.button {
+  display: flex;
+  width: 100%;
+}
+
+.ui.fluid.button + .ui.fluid.button {
+  margin-left: 0;
+}
+
+.ui.loading.button {
+  color: transparent !important;
+}
+
+.ui.loading.button::after {
+  border-color: currentColor transparent transparent;
+}
+
+/* Icon buttons: a 36px circle. Pastanaga draws them as a bare circled SVG;
+ * here the circle is the button, and the SVG is the 18px icon in it.
+ * basic + primary (Save, Log in, Apply) is the filled accent circle;
+ * basic + secondary or plain basic (Cancel, Close) is the sunken circle. */
+.ui.icon.button,
+.ui.basic.icon.button {
+  width: var(--control-md);
+  min-width: var(--control-md);
+  height: var(--control-md);
+  min-height: var(--control-md);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none !important;
+  color: var(--color-ink) !important;
+}
+
+.ui.icon.button:hover,
+.ui.basic.icon.button:hover {
+  background: var(--color-surface-sunken) !important;
+}
+
+.ui.basic.primary.icon.button,
+.ui.primary.icon.button {
+  background: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+
+.ui.basic.primary.icon.button:hover,
+.ui.primary.icon.button:hover {
+  background: var(--color-accent-strong) !important;
+}
+
+.ui.basic.secondary.icon.button {
+  background: var(--color-surface-sunken) !important;
+}
+
+.ui.icon.button > svg.icon,
+.ui.icon.button > .icon:not(.button) {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  fill: currentColor;
+  opacity: 1;
+}
+
+/* Pastanaga's "circled" icon: the ring is drawn by the button now. */
+svg.icon.circled {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ── Text field, textarea ───────────────────────────────────────────────────
+ * A well that turns white with an accent edge when you are in it.
+ * Height 42, radius 12, label above (13 semibold), hint below (13 muted). */
+
+.ui.input > input,
+.ui.form input:not([type]),
+.ui.form input[type='text'],
+.ui.form input[type='email'],
+.ui.form input[type='search'],
+.ui.form input[type='password'],
+.ui.form input[type='url'],
+.ui.form input[type='number'],
+.ui.form input[type='tel'],
+.ui.form input[type='date'],
+.ui.form input[type='datetime-local'],
+.ui.form input[type='time'],
+.ui.form textarea,
+.field textarea,
+.mineral-field {
+  min-height: var(--field-height);
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-sm);
+  transition:
+    background-color var(--motion-press) var(--ease-out),
+    border-color var(--motion-press) var(--ease-out);
+}
+
+.ui.form textarea,
+.field textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  line-height: var(--leading-base);
+}
+
+.ui.input > input:focus,
+.ui.form input:focus,
+.ui.form textarea:focus,
+.field textarea:focus,
+.mineral-field:focus,
+.mineral-field:focus-within {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  box-shadow: none;
+  color: var(--color-ink);
+  outline: none;
+}
+
+.ui.input > input::placeholder,
+.ui.form input::placeholder,
+.ui.form textarea::placeholder {
+  color: var(--color-ink-faint);
+  opacity: 1;
+}
+
+.ui.form .field.error input,
+.ui.form .field.error textarea,
+.ui.form .fields.error .field input,
+.ui.input.error > input,
+.field.error .react-select__control {
+  border-color: var(--color-danger) !important;
+  background: var(--color-surface-raised) !important;
+  color: var(--color-ink) !important;
+}
+
+.ui.form .field.disabled,
+.ui.form .field :disabled,
+.ui.disabled.input {
+  opacity: 1;
+}
+
+.ui.form .field :disabled,
+.ui.disabled.input > input {
+  color: var(--color-ink-faint);
+}
+
+.ui.form .field > label,
+.ui.form .field .wrapper > label,
+.ui.form label,
+.mineral-label {
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-xs);
+}
+
+.ui.form .field p.help,
+.ui.form .field .help,
+.field .help,
+.mineral-hint {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.ui.form .field.error > label,
+.ui.form .field.error .wrapper > label {
+  color: var(--color-ink);
+}
+
+/* Error text under a field. */
+.ui.form .field .ui.pointing.label,
+.ui.form .field .ui.basic.red.label,
+.ui.form .field .form-error-label,
+.field .ui.label.basic.red {
+  padding: 0;
+  border: 0;
+  margin: var(--spacing-1-5) 0 0;
+  background: none;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-sm);
+}
+
+.ui.form .field .ui.pointing.label::before {
+  display: none;
+}
+
+/* Required: said in words beside the label, not by colour alone. */
+.ui.form .required.field > label::after,
+.ui.form .field.required .wrapper > label::after {
+  margin-left: var(--spacing-1);
+  color: var(--color-ink-muted);
+  content: '·';
+}
+
+/* ── Select (react-select and Semantic dropdown) ────────────────────────── */
+
+.react-select__control,
+.ui.selection.dropdown {
+  min-height: var(--field-height) !important;
+  border: 2px solid transparent !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--color-surface-sunken) !important;
+  box-shadow: none !important;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+.react-select__control--is-focused,
+.react-select__control--menu-is-open,
+.ui.selection.active.dropdown,
+.ui.selection.dropdown:focus {
+  border-color: var(--color-accent) !important;
+  background: var(--color-surface-raised) !important;
+}
+
+.react-select__value-container {
+  padding: 0 12px !important;
+}
+
+.react-select__placeholder {
+  color: var(--color-ink-faint) !important;
+}
+
+.react-select__single-value {
+  color: var(--color-ink) !important;
+}
+
+.react-select__indicator-separator {
+  display: none;
+}
+
+.react-select__indicator {
+  color: var(--color-ink-muted) !important;
+}
+
+/* Many values: chips in the well. */
+.react-select__multi-value {
+  align-items: center;
+  border-radius: var(--radius-full) !important;
+  background: var(--color-surface-raised) !important;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.react-select__multi-value__label {
+  padding: 2px 4px 2px 10px !important;
+  color: var(--color-ink) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: var(--font-weight-semibold);
+}
+
+.react-select__multi-value__remove {
+  border-radius: var(--radius-full) !important;
+  color: var(--color-ink-muted) !important;
+}
+
+.react-select__multi-value__remove:hover {
+  background: var(--color-danger-soft) !important;
+  color: var(--color-danger) !important;
+}
+
+/* ── Menu and popover ───────────────────────────────────────────────────────
+ * White raised surface, radius 12, popover shadow, 6px inset. Rows 36 high,
+ * radius 8, hover sunken. Danger sits last, after a line. */
+
+.react-select__menu,
+.ui.dropdown .menu,
+.ui.popup,
+.mineral-menu {
+  overflow: hidden;
+  padding: var(--spacing-1-5) !important;
+  border: 0 !important;
+  margin-top: var(--spacing-1) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--color-surface-raised) !important;
+  box-shadow: var(--shadow-popover) !important;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+.react-select__menu-list {
+  padding: 0 !important;
+}
+
+.react-select__option,
+.ui.dropdown .menu > .item,
+.ui.menu.vertical > .item,
+.mineral-menu-item {
+  display: flex !important;
+  min-height: var(--control-md);
+  align-items: center;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: transparent !important;
+  color: var(--color-ink) !important;
+  cursor: pointer;
+  font-size: var(--text-base) !important;
+  gap: 10px;
+  line-height: var(--leading-sm) !important;
+}
+
+.react-select__option--is-focused,
+.react-select__option:hover,
+.ui.dropdown .menu > .item:hover,
+.ui.dropdown .menu > .selected.item,
+.mineral-menu-item:hover {
+  background: var(--color-surface-sunken) !important;
+}
+
+.react-select__option--is-selected,
+.ui.dropdown .menu > .active.item {
+  background: var(--color-accent-wash) !important;
+  color: var(--color-accent-strong) !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.ui.dropdown .menu > .divider,
+.mineral-menu-divider {
+  height: 1px;
+  margin: var(--spacing-1-5) 0;
+  background: var(--color-line-soft);
+}
+
+.ui.dropdown .menu > .header,
+.mineral-menu-heading {
+  padding: var(--spacing-2) 10px var(--spacing-1);
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* Tooltip: dark, 13px, after 400ms (Semantic's data-tooltip and .ui.popup.inverted). */
+[data-tooltip]::after,
+.ui.inverted.popup {
+  border-radius: var(--radius-xs) !important;
+  background: var(--color-inverse) !important;
+  color: var(--color-on-inverse) !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm) !important;
+  transition-delay: 400ms;
+}
+
+/* ── Checkbox, radio, toggle ────────────────────────────────────────────── */
+
+.ui.checkbox {
+  min-height: 20px;
+  font-size: var(--text-base);
+}
+
+.ui.checkbox label,
+.ui.checkbox + label {
+  padding-left: 30px !important;
+  color: var(--color-ink) !important;
+  font-size: var(--text-base);
+  line-height: 20px;
+}
+
+.ui.checkbox:not(.toggle):not(.slider) label::before {
+  top: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  border: 1.5px solid var(--color-ink-faint) !important;
+  border-radius: var(--radius-xs) !important;
+  background: var(--color-surface-raised) !important;
+}
+
+.ui.checkbox:not(.toggle):not(.slider) input:checked ~ label::before,
+.ui.checkbox:not(.toggle):not(.slider) input:indeterminate ~ label::before {
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+}
+
+.ui.checkbox:not(.toggle):not(.slider) input:checked ~ label::after,
+.ui.checkbox:not(.toggle):not(.slider) input:indeterminate ~ label::after {
+  top: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  color: var(--color-on-accent) !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+}
+
+.ui.radio.checkbox label::before {
+  border-radius: 50% !important;
+}
+
+.ui.radio.checkbox input:checked ~ label::before {
+  border-color: var(--color-accent) !important;
+  background: var(--color-surface-raised) !important;
+  box-shadow: inset 0 0 0 4px var(--color-surface-raised), inset 0 0 0 10px var(--color-accent);
+}
+
+.ui.radio.checkbox input:checked ~ label::after {
+  display: none;
+}
+
+.ui.toggle.checkbox {
+  min-height: 24px;
+}
+
+.ui.toggle.checkbox label {
+  padding-left: 52px !important;
+}
+
+.ui.toggle.checkbox label::before,
+.ui.toggle.checkbox input:focus ~ label::before {
+  top: 0 !important;
+  width: 40px !important;
+  height: 24px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--color-line) !important;
+  box-shadow: none !important;
+}
+
+.ui.toggle.checkbox label::after {
+  top: 3px !important;
+  left: 3px !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: var(--color-surface-raised) !important;
+  box-shadow: none !important;
+  transition: left var(--motion-press) var(--ease-out) !important;
+}
+
+.ui.toggle.checkbox input:checked ~ label::before,
+.ui.toggle.checkbox input:focus:checked ~ label::before {
+  background: var(--color-accent) !important;
+}
+
+.ui.toggle.checkbox input:checked ~ label::after {
+  left: 19px !important;
+}
+
+/* ── Segmented tabs and page tabs ─────────────────────────────────────────── */
+
+/* Segmented: a sunken pill, the current one a white thumb. */
+.mineral-segmented,
+.ui.pointing.secondary.menu.formtabs,
+.sidebar-container .tabs-wrapper .ui.pointing.secondary.menu {
+  display: flex !important;
+  height: 38px;
+  min-height: 38px;
+  padding: 4px !important;
+  border: 0 !important;
+  margin: 0 !important;
+  border-radius: 19px !important;
+  background: var(--color-surface-sunken) !important;
+  box-shadow: none !important;
+}
+
+.mineral-segmented > *,
+.ui.pointing.secondary.menu.formtabs > .item,
+.sidebar-container .tabs-wrapper .ui.pointing.secondary.menu > .item {
+  display: flex !important;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-2) !important;
+  border: 0 !important;
+  margin: 0 !important;
+  border-radius: 15px !important;
+  background: transparent !important;
+  color: var(--color-ink-muted) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: var(--leading-xs) !important;
+}
+
+.mineral-segmented > .active,
+.ui.pointing.secondary.menu.formtabs > .active.item,
+.sidebar-container .tabs-wrapper .ui.pointing.secondary.menu > .active.item {
+  background: var(--color-surface-raised) !important;
+  box-shadow: var(--shadow-thumb) !important;
+  color: var(--color-ink) !important;
+}
+
+/* Page tabs on full pages: an underline. */
+.ui.secondary.pointing.menu:not(.formtabs) {
+  border-bottom: 1px solid var(--color-line) !important;
+  gap: var(--spacing-6);
+}
+
+.ui.secondary.pointing.menu:not(.formtabs) > .item {
+  padding: var(--spacing-2) 0 !important;
+  border-bottom: 2px solid transparent !important;
+  margin: 0 0 -1px !important;
+  color: var(--color-ink-muted) !important;
+  font-size: var(--text-base) !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.ui.secondary.pointing.menu:not(.formtabs) > .active.item {
+  border-color: var(--color-ink) !important;
+  color: var(--color-ink) !important;
+}
+
+/* ── Status pill, chip, tag, label ──────────────────────────────────────── */
+
+.ui.label,
+.mineral-chip {
+  display: inline-flex;
+  height: 24px;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--spacing-1-5);
+  line-height: var(--leading-xs);
+}
+
+.mineral-status {
+  display: inline-flex;
+  height: 24px;
+  align-items: center;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--spacing-1-5);
+  white-space: nowrap;
+}
+
+.mineral-status::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+/* One colour per workflow state, everywhere. */
+.mineral-status.published {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.mineral-status.pending {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.mineral-status.private,
+.mineral-status.draft,
+.mineral-status.visible {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+}
+
+.mineral-status.rejected {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.mineral-status.scheduled {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+/* ── Card and section header ──────────────────────────────────────────────── */
+
+.ui.segment,
+.ui.segments,
+.mineral-card {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-ink);
+}
+
+.ui.basic.segment,
+.ui.segment.basic {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ui.segments > .segment {
+  border-top: 1px solid var(--color-line-soft);
+  background: transparent;
+}
+
+.ui.segments > .segment:first-child {
+  border-top: 0;
+}
+
+.ui.secondary.segment {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+}
+
+.ui.header,
+.mineral-section-title {
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui.header .sub.header {
+  color: var(--color-ink-muted);
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────────
+ * No vertical lines, rows 56 high, a hairline between. Head: 12px semibold,
+ * wide tracking. Selected rows take the accent wash. */
+
+.ui.table {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+.ui.table thead th {
+  padding: var(--spacing-3) var(--spacing-3) !important;
+  border-bottom: 1px solid var(--color-line);
+  border-left: 0 !important;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.ui.table td {
+  height: 56px;
+  padding: var(--spacing-2) var(--spacing-3) !important;
+  border-top: 1px solid var(--color-line-soft) !important;
+  border-left: 0 !important;
+}
+
+.ui.table tbody tr:hover {
+  background: var(--color-surface-sunken);
+}
+
+.ui.table tr.active,
+.ui.table tr.selected,
+.ui.table td.active,
+.ui.table tr[aria-selected='true'] {
+  background: var(--color-accent-wash) !important;
+  color: var(--color-ink) !important;
+}
+
+.ui.table tr.error,
+.ui.table tr.negative {
+  background: var(--color-danger-soft) !important;
+  color: var(--color-ink) !important;
+}
+
+.ui.celled.table tr td,
+.ui.celled.table tr th {
+  border-left: 0;
+}
+
+.ui.striped.table > tr:nth-child(2n),
+.ui.striped.table tbody tr:nth-child(2n) {
+  background: transparent;
+}
+
+/* ── Dialog and scrim ───────────────────────────────────────────────────────
+ * Width 520, radius 20, 28 inside, serif title, scrim at 32%.
+ * Actions right aligned, the safe one first. */
+
+.ui.dimmer,
+.ui.page.modals.dimmer {
+  background: var(--color-scrim) !important;
+}
+
+.ui.modal {
+  overflow: hidden;
+  border-radius: var(--radius-xl) !important;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-dock) !important;
+}
+
+.ui.modal:not(.fullscreen):not(.large) {
+  width: min(var(--container-dialog), calc(100vw - 32px));
+}
+
+.ui.modal > .header,
+.ui.modal > .content,
+.ui.modal > .actions {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.ui.modal > .header {
+  padding: 28px 28px 8px !important;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  line-height: var(--leading-xl);
+}
+
+.ui.modal > .content {
+  padding: 8px 28px 20px !important;
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.ui.modal > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 0 28px 28px !important;
+  gap: var(--spacing-2);
+}
+
+.ui.modal > .actions .ui.button {
+  margin: 0;
+}
+
+.ui.modal > .close {
+  top: 24px !important;
+  right: 24px !important;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink) !important;
+  line-height: 30px;
+  opacity: 1;
+}
+
+/* ── Toast and banner ───────────────────────────────────────────────────────
+ * Toasts are dark pills, bottom centre above the dock, at most two actions.
+ * Banners (Semantic messages) sit in the page in the soft state colour. */
+
+.Toastify__toast-container {
+  width: auto;
+  max-width: min(560px, calc(100vw - 32px));
+}
+
+.Toastify__toast-container--bottom-center,
+.Toastify__toast-container--top-right,
+.Toastify__toast-container--bottom-right {
+  top: auto !important;
+  right: auto !important;
+  bottom: 84px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+.Toastify__toast {
+  min-height: 48px;
+  align-items: center;
+  padding: 6px 8px 6px 16px;
+  margin-bottom: var(--spacing-3);
+  border-radius: 24px;
+  background: var(--color-inverse) !important;
+  box-shadow: var(--shadow-dock);
+  color: var(--color-on-inverse) !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+.Toastify__toast .toast-inner-content,
+.Toastify__toast-body {
+  color: var(--color-on-inverse);
+}
+
+.Toastify__toast .toast-inner-content h4,
+.Toastify__toast .title {
+  margin: 0;
+  color: var(--color-on-inverse);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.Toastify__toast .toast-inner-content p {
+  color: var(--color-on-inverse-muted);
+  font-size: var(--text-sm);
+}
+
+.Toastify__toast svg.icon {
+  fill: currentColor;
+}
+
+.Toastify__toast--success svg.icon,
+.Toastify__toast--success .toast-inner-content > svg {
+  color: var(--color-on-inverse-accent);
+}
+
+.Toastify__toast--error svg.icon,
+.Toastify__toast--error .toast-inner-content > svg {
+  color: var(--color-on-inverse-danger);
+}
+
+.Toastify__toast--warning svg.icon,
+.Toastify__toast--info svg.icon {
+  color: var(--color-on-inverse-warning);
+}
+
+.Toastify__close-button {
+  align-self: center;
+  color: var(--color-on-inverse-muted);
+  opacity: 1;
+}
+
+.Toastify__close-button > svg {
+  fill: currentColor;
+}
+
+.Toastify__progress-bar {
+  display: none;
+}
+
+.ui.message {
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-info-soft);
+  box-shadow: none !important;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.ui.message .header {
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui.warning.message,
+.ui.yellow.message {
+  background: var(--color-warning-soft);
+}
+
+.ui.error.message,
+.ui.negative.message,
+.ui.red.message {
+  background: var(--color-danger-soft);
+}
+
+.ui.success.message,
+.ui.positive.message,
+.ui.green.message {
+  background: var(--color-accent-soft);
+}
+
+/* ── Avatar ─────────────────────────────────────────────────────────────── */
+
+.mineral-avatar,
+.user-avatar-initials {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ── Skeleton, spinner and progress line ──────────────────────────────────── */
+
+.ui.loader::before {
+  border-color: var(--color-line) !important;
+}
+
+.ui.loader::after {
+  border-color: var(--color-accent) transparent transparent !important;
+}
+
+.ui.dimmer.inverted,
+.ui.inverted.dimmer {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent) !important;
+}
+
+.ui.placeholder,
+.mineral-skeleton {
+  background: var(--color-surface-sunken);
+}
+
+.ui.placeholder .line,
+.ui.placeholder .header > .line {
+  background: var(--color-line-soft);
+}
+
+.ui.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-line-soft);
+}
+
+.ui.progress .bar {
+  min-width: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-accent) !important;
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────── */
+
+.mineral-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--spacing-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  gap: var(--spacing-3);
+}
+
+.mineral-empty h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-xl);
+}
+
+.mineral-empty p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+/* ── Trail (breadcrumb) and pagination ──────────────────────────────────── */
+
+.ui.breadcrumb {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-xs);
+}
+
+.ui.breadcrumb a,
+.ui.breadcrumb .section {
+  color: var(--color-ink-muted);
+}
+
+.ui.breadcrumb .active.section {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui.breadcrumb .divider {
+  margin: 0 var(--spacing-1-5);
+  color: var(--color-ink-faint);
+}
+
+.ui.pagination.menu {
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: var(--spacing-1);
+}
+
+.ui.pagination.menu .item {
+  min-width: 28px !important;
+  height: 28px;
+  justify-content: center;
+  padding: 0 var(--spacing-2) !important;
+  border-radius: var(--radius-full) !important;
+  color: var(--color-ink) !important;
+  font-size: var(--text-sm);
+}
+
+.ui.pagination.menu .item::before {
+  display: none;
+}
+
+.ui.pagination.menu .active.item {
+  background: var(--color-inverse) !important;
+  color: var(--color-on-inverse) !important;
+}
+
+/* ── Accordion (sections of a form) ─────────────────────────────────────── */
+
+.ui.accordion .title:not(.ui),
+.ui.styled.accordion .title {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-3) var(--spacing-4) !important;
+  border-top: 1px solid var(--color-line-soft) !important;
+  background: transparent;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui.accordion .title:not(.ui):first-child {
+  border-top: 0 !important;
+}
+
+.ui.accordion .title svg.icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--color-ink-muted);
+  fill: currentColor;
+}
