@@ -1428,15 +1428,17 @@ class Form extends Component {
                       primary
                       floated="right"
                       type="submit"
+                      // Volto's reset pages put their label in the schema
+                      // (schema.submitLabel); read it there too.
                       aria-label={
-                        this.props.submitLabel
-                          ? this.props.submitLabel
-                          : this.props.intl.formatMessage(messages.save)
+                        this.props.submitLabel ||
+                        this.props.schema?.submitLabel ||
+                        this.props.intl.formatMessage(messages.save)
                       }
                       title={
-                        this.props.submitLabel
-                          ? this.props.submitLabel
-                          : this.props.intl.formatMessage(messages.save)
+                        this.props.submitLabel ||
+                        this.props.schema?.submitLabel ||
+                        this.props.intl.formatMessage(messages.save)
                       }
                       loading={this.props.loading}
                     >

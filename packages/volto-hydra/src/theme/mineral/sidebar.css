@@ -51,12 +51,17 @@
 }
 
 /* With nothing selected, the page is what the sidebar is about. */
-.hydra-sidebar .sidebar-content-wrapper:not(:has(#sidebar-parents > *)) .page-header .section-title {
+.hydra-sidebar
+  .sidebar-content-wrapper:not(:has(#sidebar-parents > *))
+  .page-header
+  .section-title {
   color: var(--color-accent-strong);
 }
 
 /* A parent's row: a step of the trail. */
-.hydra-sidebar .parent-block-section .sidebar-section-header:not([data-is-current='true']) {
+.hydra-sidebar
+  .parent-block-section
+  .sidebar-section-header:not([data-is-current='true']) {
   min-height: 40px;
   padding-top: 6px;
   padding-bottom: 6px;
@@ -82,7 +87,10 @@
   text-align: left;
 }
 
-.hydra-sidebar .sidebar-section-header[data-is-current='true'] .nav-title > span {
+.hydra-sidebar
+  .sidebar-section-header[data-is-current='true']
+  .nav-title
+  > span {
   color: var(--color-ink-faint);
   font-family: var(--font-ui);
   font-size: var(--text-base);
@@ -189,7 +197,11 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.hydra-sidebar .child-blocks-widget .widget-header .widget-actions button:hover {
+.hydra-sidebar
+  .child-blocks-widget
+  .widget-header
+  .widget-actions
+  button:hover {
   border-color: var(--color-ink-faint);
   background: var(--color-surface-sunken);
 }

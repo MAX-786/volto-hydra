@@ -65,7 +65,9 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
           />
           <span className="mineral-dock-state">{label}</span>
           <span className="mineral-dock-changes">
-            {intl.formatMessage(canUndo ? messages.unsaved : messages.noChanges)}
+            {intl.formatMessage(
+              canUndo ? messages.unsaved : messages.noChanges,
+            )}
           </span>
         </div>
       </Plug>

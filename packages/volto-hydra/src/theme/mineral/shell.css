@@ -233,6 +233,16 @@
     height: 100%;
   }
 
+  /* While editing, the sheet stops above the action dock (bottom 24, 52
+   * high, then a 12px gap), so the last block of a page that does not
+   * scroll, a footer say, is never under the dock and stays clickable.
+   * Paper lets the dock float over the sheet; this keeps every block in
+   * reach instead. */
+  body:has(#toolbar-save) #iframeContainer {
+    height: calc(100vh - var(--gap-float) - 88px);
+    margin-bottom: 88px;
+  }
+
   /* ── Sidebar ────────────────────────────────────────────────────────── */
 
   #sidebar .sidebar-container.hydra-sidebar {
@@ -291,7 +301,9 @@
   }
 
   #sidebar .sidebar-container.hydra-sidebar .ui.button.trigger:hover::before,
-  #sidebar .sidebar-container.hydra-sidebar .ui.button.trigger:focus-visible::before {
+  #sidebar
+    .sidebar-container.hydra-sidebar
+    .ui.button.trigger:focus-visible::before {
     background: var(--color-accent);
   }
 
@@ -313,7 +325,9 @@
     color: var(--color-ink-muted);
   }
 
-  #sidebar .sidebar-container.hydra-sidebar .ui.button.full-size-sidenav-btn:hover {
+  #sidebar
+    .sidebar-container.hydra-sidebar
+    .ui.button.full-size-sidenav-btn:hover {
     background: var(--color-surface-sunken);
     color: var(--color-ink);
   }
@@ -427,19 +441,36 @@
     color: var(--color-on-inverse);
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.undo svg.icon,
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.redo svg.icon {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.undo
+    svg.icon,
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.redo
+    svg.icon {
     width: 17px !important;
     height: 17px !important;
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.undo:hover:not(:disabled),
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.redo:hover:not(:disabled) {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.undo:hover:not(:disabled),
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.redo:hover:not(:disabled) {
     background: var(--color-inverse-raised);
     color: var(--color-on-inverse);
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button:disabled {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button:disabled {
     color: var(--color-ink-muted);
     opacity: 1;
   }
@@ -459,17 +490,34 @@
     line-height: var(--leading-sm);
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel svg.icon,
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save svg.icon {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.cancel
+    svg.icon,
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > #toolbar-save
+    svg.icon {
     display: none;
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel::after,
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save::after {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.cancel::after,
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > #toolbar-save::after {
     content: attr(aria-label);
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel:hover {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button.cancel:hover {
     background: var(--color-inverse-raised);
     color: var(--color-on-inverse);
   }
@@ -482,12 +530,18 @@
     font-weight: var(--font-weight-semibold);
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save:hover {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > #toolbar-save:hover {
     background: var(--color-accent-strong);
     color: var(--color-on-accent);
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button:focus-visible {
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > button:focus-visible {
     box-shadow:
       0 0 0 2px var(--color-inverse),
       0 0 0 4px var(--color-on-inverse-accent);
@@ -499,7 +553,9 @@
 
   #toolbar .toolbar-content {
     top: var(--gap-float) !important;
-    left: calc(var(--gap-float) + var(--container-rail) + var(--spacing-2)) !important;
+    left: calc(
+      var(--gap-float) + var(--container-rail) + var(--spacing-2)
+    ) !important;
     width: var(--container-popover);
     max-height: calc(100vh - 2 * var(--gap-float));
     border-radius: var(--radius-md);

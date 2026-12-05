@@ -562,7 +562,10 @@ body .ui.checkbox:not(.toggle):not(.slider) label::before {
 }
 
 body .ui.checkbox:not(.toggle):not(.slider) input:checked ~ label::before,
-body .ui.checkbox:not(.toggle):not(.slider) input:indeterminate ~ label::before {
+body
+  .ui.checkbox:not(.toggle):not(.slider)
+  input:indeterminate
+  ~ label::before {
   border-color: var(--color-accent) !important;
   background: var(--color-accent) !important;
 }
@@ -584,7 +587,9 @@ body .ui.radio.checkbox label::before {
 body .ui.radio.checkbox input:checked ~ label::before {
   border-color: var(--color-accent) !important;
   background: var(--color-surface-raised) !important;
-  box-shadow: inset 0 0 0 4px var(--color-surface-raised), inset 0 0 0 10px var(--color-accent);
+  box-shadow:
+    inset 0 0 0 4px var(--color-surface-raised),
+    inset 0 0 0 10px var(--color-accent);
 }
 
 body .ui.radio.checkbox input:checked ~ label::after {
@@ -667,7 +672,11 @@ body .sidebar-container .tabs-wrapper .ui.pointing.secondary.menu > .item {
 
 body .mineral-segmented > .active,
 body .ui.pointing.secondary.menu.formtabs > .active.item,
-body .sidebar-container .tabs-wrapper .ui.pointing.secondary.menu > .active.item {
+body
+  .sidebar-container
+  .tabs-wrapper
+  .ui.pointing.secondary.menu
+  > .active.item {
   background: var(--color-surface-raised) !important;
   box-shadow: var(--shadow-thumb) !important;
   color: var(--color-ink) !important;
@@ -953,6 +962,15 @@ body .Toastify__toast-container--bottom-right {
   transform: translateX(-50%);
 }
 
+/* With a dialog open the toast would sit over its buttons: it goes to the
+ * top of the window instead. */
+body.dimmed .Toastify__toast-container--bottom-center,
+body.dimmed .Toastify__toast-container--top-right,
+body.dimmed .Toastify__toast-container--bottom-right {
+  top: var(--gap-float) !important;
+  bottom: auto !important;
+}
+
 body .Toastify__toast {
   min-height: 48px;
   align-items: center;
@@ -1081,7 +1099,11 @@ body .ui.loader::after {
 
 body .ui.dimmer.inverted,
 body .ui.inverted.dimmer {
-  background: color-mix(in srgb, var(--color-surface) 80%, transparent) !important;
+  background: color-mix(
+    in srgb,
+    var(--color-surface) 80%,
+    transparent
+  ) !important;
 }
 
 body .ui.placeholder,

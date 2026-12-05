@@ -12,6 +12,7 @@ import ClearFormattingButton from './components/Toolbar/ClearFormattingButton';
 import formatClearIcon from '@plone/volto/icons/format-clear.svg';
 import SidebarToggleToolbarPlug from './components/Toolbar/SidebarToggleToolbarPlug';
 import HistoryToolbarPlug from './components/Toolbar/HistoryToolbarPlug';
+import AuthFrame from './components/Auth/AuthFrame';
 import FrontendSwitcherPanel from './components/Toolbar/FrontendSwitcherPanel';
 import MobileSubmenuClose from './components/Toolbar/MobileSubmenuClose';
 import AgentSite from './components/AgentSite/AgentSite';
@@ -231,6 +232,8 @@ config.settings.additionalToolbarComponents = {
     { match: '/', component: FrontendSwitcherPlug },
     { match: '/', component: SidebarToggleToolbarPlug },
     { match: '/', component: HistoryToolbarPlug },
+    // Mineral 1.3: the sign-in screen's left half beside Volto's reset pages.
+    { match: '/passwordreset', component: AuthFrame },
     { match: '/', component: MobileSubmenuClose },
     // window.__inkaSite, the site-wide agent API (an MCP server drives it).
     { match: '/', component: AgentSite },

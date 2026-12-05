@@ -13,8 +13,7 @@ import {
   resetLoginRequest,
 } from '@plone/volto/actions/userSession/userSession';
 import { toast } from 'react-toastify';
-import { getURlsFromEnv } from '../../../../../utils/getSavedURLs';
-import getDomainInitials from '../../../../../utils/getDomainInitials';
+import AuthAside from '../../../../../components/Auth/AuthAside';
 import { LOGIN } from '@plone/volto/constants/ActionTypes';
 
 const messages = defineMessages({
@@ -82,12 +81,19 @@ const Login = (props) => {
   const [signInOptions, setSignInOptions] = useState(null);
   const [optionsError, setOptionsError] = useState(null);
   useEffect(() => {
-    dispatch({ type: 'GET_SIGN_IN_OPTIONS', request: { op: 'get', path: '@login' } })
+    dispatch({
+      type: 'GET_SIGN_IN_OPTIONS',
+      request: { op: 'get', path: '@login' },
+    })
       .then((result) => setSignInOptions(result.options))
-      .catch((failure) => setOptionsError(failure?.message || String(failure?.status)));
+      .catch((failure) =>
+        setOptionsError(failure?.message || String(failure?.status)),
+      );
   }, [dispatch]);
-  const demo = signInOptions?.find((option) => option.plugin === 'demo') ?? null;
-  const signInAsDemo = () => dispatch({ type: LOGIN, request: { op: 'post', path: '@login-demo' } });
+  const demo =
+    signInOptions?.find((option) => option.plugin === 'demo') ?? null;
+  const signInAsDemo = () =>
+    dispatch({ type: LOGIN, request: { op: 'post', path: '@login-demo' } });
   const returnUrl =
     query.return_url ||
     location.pathname.replace(/\/login\/?$/, '').replace(/\/logout\/?$/, '') ||
@@ -142,14 +148,15 @@ const Login = (props) => {
     );
     event.preventDefault();
   };
-  const frontends = getURlsFromEnv();
-  const siteNames = frontends
-    .map(({ url, name }) => name || new URL(url.replace(/#.*$/, '')).hostname)
-    .filter(Boolean);
 
   // Signing in with the demo account (or finding out whether the site has
   // one): say so instead of showing the form.
-  if (demoRequested && !error && !optionsError && (signInOptions === null || demo)) {
+  if (
+    demoRequested &&
+    !error &&
+    !optionsError &&
+    (signInOptions === null || demo)
+  ) {
     return (
       <div id="page-login" className="mineral-login">
         <div className="mineral-login-aside">
@@ -167,47 +174,7 @@ const Login = (props) => {
   return (
     <div id="page-login" className="mineral-login">
       <Helmet title={intl.formatMessage(messages.Login)} />
-      <div className="mineral-login-aside">
-        <h2 className="mineral-login-brand">
-          <span className="mineral-login-mark" aria-hidden="true">
-            i
-          </span>
-          <a href="https://inka.sh">Inka</a>
-          {siteNames.length > 0 && (
-            <span className="mineral-login-for">
-              for{' '}
-              {frontends.map(({ url, name }, index) => {
-                const displayUrl = url.replace(/#.*$/, '');
-                return (
-                  <span key={url}>
-                    {index > 0 ? ', ' : null}
-                    <a
-                      href={displayUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      title={displayUrl}
-                      data-initials={getDomainInitials(url)}
-                    >
-                      {name || new URL(displayUrl).hostname}
-                    </a>
-                  </span>
-                );
-              })}
-            </span>
-          )}
-        </h2>
-        <div className="mineral-login-lede">
-          <p className="mineral-login-headline">The editing room.</p>
-          <p className="mineral-login-sub">
-            Write on the page itself. What you see while editing is what
-            readers get after you publish.
-          </p>
-        </div>
-        <p className="mineral-login-meta">
-          {typeof window !== 'undefined' ? window.location.host : null}
-          <span>Headless Visual Editor</span>
-        </p>
-      </div>
+      <AuthAside />
       <div className="mineral-login-sheet">
         <Form
           method="post"
@@ -301,7 +268,9 @@ const Login = (props) => {
           ) : null}
           <div className="mineral-login-foot">
             {config.settings.showSelfRegistration && (
-              <Link to="/register">{intl.formatMessage(messages.register)}</Link>
+              <Link to="/register">
+                {intl.formatMessage(messages.register)}
+              </Link>
             )}
             <Link
               to="/"
