@@ -1142,7 +1142,8 @@ body .mineral-draft-offer-actions .ui.primary.button:hover {
   background: var(--color-accent-strong) !important;
 }
 
-body .Toastify__toast:has(.mineral-draft-offer) .Toastify__close-button {
+body .Toastify__toast:has(.mineral-draft-offer) .Toastify__close-button,
+body .Toastify__toast:has(.mineral-draft-offer) .toast-dismiss-action {
   display: none;
 }
 

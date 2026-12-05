@@ -456,10 +456,17 @@ body .template-edit-modal p {
  * primary action, in the accent. Inline styles, hence !important. */
 
 .empty-image-overlay:has(.empty-image-icon) {
+  gap: 4px;
+}
+
+/* The drop zone's dashed line, 8px inside the selected ring. */
+.empty-image-overlay:has(.empty-image-icon)::before {
+  position: absolute;
   border: 1.5px dashed var(--color-accent);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-accent-wash) 70%, transparent);
-  gap: 4px;
+  content: '';
+  inset: 8px;
+  pointer-events: none;
 }
 
 .empty-image-overlay .empty-image-icon {
