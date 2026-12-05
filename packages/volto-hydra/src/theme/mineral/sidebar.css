@@ -50,14 +50,6 @@
   color: var(--color-ink);
 }
 
-/* With nothing selected, the page is what the sidebar is about. */
-.hydra-sidebar
-  .sidebar-content-wrapper:not(:has(#sidebar-parents > *))
-  .page-header
-  .section-title {
-  color: var(--color-accent-strong);
-}
-
 /* A parent's row: a step of the trail. */
 .hydra-sidebar
   .parent-block-section

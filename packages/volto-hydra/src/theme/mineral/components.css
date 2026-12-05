@@ -314,8 +314,12 @@ body .mineral-label {
 
 body .ui.form .field p.help,
 body .ui.form .field .help,
+body .ui.form .inline.field .help,
 body .field .help,
 body .mineral-hint {
+  /* Pastanaga ruled a line under each field's hint; Mineral fields have
+   * none between them. */
+  border-bottom: 0;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
