@@ -140,43 +140,233 @@ body .template-edit-modal p {
   line-height: var(--leading-base);
 }
 
-/* ── The block chooser ("+") ─────────────────────────────────────────── */
+/* ── The block chooser ("+", Paper 3.2) ─────────────────────────────────
+ * A raised popover, radius 16: the search as a sunken pill; each group's
+ * name as an eyebrow; "Most used" as tiles three to a row (icon over the
+ * name, the line round them); every other group as 40px rows, the icon in
+ * a sunken square and the block's description, when it has one (its
+ * title), under the name. Same buttons, same order. */
 
 .add-new-block-popup .blocks-chooser {
-  overflow: hidden;
+  overflow: hidden auto;
+  padding: 10px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-popover);
   font-family: var(--font-ui);
 }
 
-.blocks-chooser .ui.input > input {
-  border-radius: var(--radius-full);
+.blocks-chooser > .ui.form {
+  padding: 0 0 6px !important;
 }
 
-.blocks-chooser .accordion .title {
-  color: var(--color-ink-muted) !important;
+.blocks-chooser .field.searchbox {
+  display: flex;
+  height: auto !important;
+  align-items: center;
+  margin: 0 !important;
+  gap: 4px;
+}
+
+.blocks-chooser .field.searchbox .clear-search-button {
+  display: inline-flex;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink-muted);
+}
+
+.blocks-chooser .field.searchbox .clear-search-button:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+
+.blocks-chooser .field.searchbox .clear-search-button svg.icon {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor;
+}
+
+.blocks-chooser .field.searchbox .ui.input {
+  width: 100%;
+}
+
+.blocks-chooser .field.searchbox .ui.input > input {
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+.blocks-chooser .field.searchbox .ui.input > input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+}
+
+.blocks-chooser .ui.styled.accordion {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.blocks-chooser .ui.styled.accordion > .title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--color-ink-faint) !important;
+  font-family: var(--font-ui);
   font-size: var(--text-xs) !important;
   font-weight: var(--font-weight-semibold) !important;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
 
-.blocks-chooser .ui.basic.button.block-type,
-.blocks-chooser .button {
-  border-radius: var(--radius-sm) !important;
-  color: var(--color-ink) !important;
+.blocks-chooser .ui.styled.accordion > .title:hover {
+  color: var(--color-ink-muted) !important;
 }
 
-.blocks-chooser .ui.basic.button.block-type:hover,
-.blocks-chooser .button:hover {
+.blocks-chooser .ui.styled.accordion > .title .accordion-tools svg.icon {
+  width: 14px !important;
+  height: 14px !important;
+  fill: currentColor;
+}
+
+.blocks-chooser .ui.styled.accordion > .content {
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Rows: one block a line. */
+.blocks-chooser .ui.styled.accordion > .content > div > div {
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.blocks-chooser .ui.buttons {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.blocks-chooser .ui.buttons > .ui.button {
+  display: grid !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 40px;
+  align-items: center;
+  padding: 5px 8px !important;
+  border: 0 !important;
+  margin: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-ink) !important;
+  column-gap: 10px;
+  font-family: var(--font-ui);
+  font-size: var(--text-base) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  grid-template-columns: 30px 1fr;
+  line-height: var(--leading-xs);
+  text-align: left;
+}
+
+.blocks-chooser .ui.buttons > .ui.button:hover,
+.blocks-chooser .ui.buttons > .ui.button:focus-visible {
   background: var(--color-surface-sunken) !important;
 }
 
-.blocks-chooser .ui.basic.button.block-type svg.icon {
-  color: var(--color-accent);
-  fill: currentColor;
+.blocks-chooser .ui.buttons > .ui.button svg.icon {
+  box-sizing: border-box;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  margin: 0 !important;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-muted);
+  fill: currentColor !important;
+  grid-row: span 2;
+}
+
+.blocks-chooser .ui.buttons > .ui.button[title]::after {
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  content: attr(title);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Most used: tiles, three to a row. */
+.blocks-chooser .ui.styled.accordion > .content.mostUsed > div > div {
+  display: grid !important;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.blocks-chooser
+  .ui.styled.accordion
+  > .content.mostUsed
+  .ui.buttons
+  > .ui.button {
+  display: flex !important;
+  min-height: 64px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px !important;
+  border: 1px solid var(--color-line) !important;
+  border-radius: 10px !important;
+  background: var(--color-surface-raised) !important;
+  font-size: var(--text-sm) !important;
+  gap: 6px;
+}
+
+.blocks-chooser
+  .ui.styled.accordion
+  > .content.mostUsed
+  .ui.buttons
+  > .ui.button:hover {
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent-wash) !important;
+}
+
+.blocks-chooser
+  .ui.styled.accordion
+  > .content.mostUsed
+  .ui.buttons
+  > .ui.button
+  svg.icon {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0;
+  background: transparent;
+}
+
+.blocks-chooser
+  .ui.styled.accordion
+  > .content.mostUsed
+  .ui.buttons
+  > .ui.button::after {
+  display: none;
 }
 
 /* ── The link editor (Paper 3.3) ───────────────────────────────────────
