@@ -2,9 +2,9 @@
  * The ground with the editor's name on the left; the form on a raised sheet
  * (520 wide, radius 20) on the right, 14px from the window's edges. */
 
-#page-login.mineral-login,
-#page-password-reset .mineral-auth,
-.mineral-auth-page {
+body #page-login.mineral-login,
+body #page-password-reset .mineral-auth,
+body .mineral-auth-page {
   position: fixed;
   z-index: 10;
   inset: 0;
@@ -15,7 +15,7 @@
   gap: var(--gap-float);
 }
 
-.mineral-login-aside {
+body .mineral-login-aside {
   display: flex;
   min-width: 0;
   flex: 1;
@@ -24,7 +24,7 @@
   padding: 42px 50px;
 }
 
-.mineral-login-brand {
+body .mineral-login-brand {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -37,11 +37,11 @@
   line-height: var(--leading-sm);
 }
 
-.mineral-login-brand a {
+body .mineral-login-brand a {
   color: inherit;
 }
 
-.mineral-login-mark {
+body .mineral-login-mark {
   display: inline-flex;
   width: 44px;
   height: 44px;
@@ -57,22 +57,22 @@
   line-height: 30px;
 }
 
-.mineral-login-for {
+body .mineral-login-for {
   color: var(--color-ink-muted);
   font-weight: var(--font-weight-regular);
 }
 
-.mineral-login-for a {
+body .mineral-login-for a {
   color: var(--color-ink-muted);
 }
 
-.mineral-login-lede {
+body .mineral-login-lede {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-6);
 }
 
-.mineral-login-headline {
+body .mineral-login-headline {
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -81,7 +81,7 @@
   line-height: 104px;
 }
 
-.mineral-login-sub {
+body .mineral-login-sub {
   max-width: 520px;
   margin: 0;
   color: var(--color-ink-muted);
@@ -89,8 +89,8 @@
   line-height: 30px;
 }
 
-.mineral-login-meta,
-.mineral-login-opening {
+body .mineral-login-meta,
+body .mineral-login-opening {
   display: flex;
   margin: 0;
   color: var(--color-ink-faint);
@@ -100,7 +100,7 @@
   line-height: var(--leading-xs);
 }
 
-.mineral-login-sheet {
+body .mineral-login-sheet {
   display: flex;
   width: var(--container-dialog);
   flex-shrink: 0;
@@ -112,24 +112,24 @@
   box-shadow: var(--shadow-panel);
 }
 
-.ui.form.mineral-login-form {
+body .ui.form.mineral-login-form {
   display: flex;
   width: 100%;
   flex-direction: column;
   gap: var(--spacing-6);
 }
 
-.ui.form.mineral-login-form .field {
+body .ui.form.mineral-login-form .field {
   margin: 0;
 }
 
-.mineral-login-title {
+body .mineral-login-title {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2);
 }
 
-.mineral-login-title h1 {
+body .mineral-login-title h1 {
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -139,43 +139,43 @@
   line-height: var(--leading-3xl);
 }
 
-.mineral-login-title p {
+body .mineral-login-title p {
   margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--text-base);
   line-height: var(--leading-base);
 }
 
-.mineral-login-label-row {
+body .mineral-login-label-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
 }
 
-.ui.form .mineral-login-label-row label {
+body .ui.form .mineral-login-label-row label {
   margin: 0 0 var(--spacing-1-5);
 }
 
-.mineral-login-forgot {
+body .mineral-login-forgot {
   color: var(--color-accent-strong);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-semibold);
 }
 
 /* The login form's fields are the large size of the field (48 high, 16px). */
-.ui.form.mineral-login-form .ui.input > input {
+body .ui.form.mineral-login-form .ui.input > input:is(:not([type]), [type]) {
   height: 48px;
   font-size: var(--text-md);
 }
 
-.mineral-login-error {
+body .mineral-login-error {
   margin: var(--spacing-1-5) 0 0;
   color: var(--color-danger);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
-.mineral-login-foot {
+body .mineral-login-foot {
   display: flex;
   justify-content: space-between;
   color: var(--color-ink-muted);
@@ -184,30 +184,67 @@
   line-height: var(--leading-sm);
 }
 
-.mineral-login-foot a {
+body .mineral-login-foot a {
   color: var(--color-ink-muted);
   font-weight: var(--font-weight-semibold);
 }
 
 @media only screen and (max-width: 1023px) {
-  .mineral-login-headline {
+  body .mineral-login-headline {
     font-size: var(--text-3xl);
     line-height: var(--leading-3xl);
   }
 }
 
 @media only screen and (max-width: 767px) {
-  #page-login.mineral-login {
+  body #page-login.mineral-login {
     flex-direction: column;
   }
 
-  .mineral-login-aside {
+  body .mineral-login-aside {
     padding: var(--spacing-6);
     gap: var(--spacing-6);
   }
 
-  .mineral-login-sheet {
+  body .mineral-login-sheet {
     width: auto;
     padding: var(--spacing-8) var(--spacing-6);
   }
+}
+
+/* Screen 1.2: the failure, said above the fields in the soft danger. */
+body .mineral-login-banner {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 12px 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  gap: 2px;
+  line-height: var(--leading-sm);
+  position: relative;
+}
+
+body .mineral-login-banner::before {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-danger);
+  border-radius: 50%;
+  color: var(--color-danger);
+  content: '!';
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+body .mineral-login-banner b {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
 }

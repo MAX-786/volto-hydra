@@ -13,7 +13,6 @@ import {
   resetLoginRequest,
 } from '@plone/volto/actions/userSession/userSession';
 import { toast } from 'react-toastify';
-import Toast from '@plone/volto/components/manage/Toast/Toast';
 import { getURlsFromEnv } from '../../../../../utils/getSavedURLs';
 import getDomainInitials from '../../../../../utils/getDomainInitials';
 import { LOGIN } from '@plone/volto/constants/ActionTypes';
@@ -104,24 +103,15 @@ const Login = (props) => {
         toast.dismiss('loginFailed');
       }
     }
+    // Mineral (screen 1.2): a failed login is said in the form, in a banner
+    // above the fields, not in a toast; leaving the page forgets it.
     if (error) {
       if (toast.isActive('loggedOut')) {
         toast.dismiss('loggedOut');
       }
-      if (!toast.isActive('loginFailed')) {
-        toast.error(
-          <Toast
-            error
-            title={intl.formatMessage(messages.loginFailed)}
-            content={intl.formatMessage(messages.loginFailedContent)}
-          />,
-          { autoClose: false, toastId: 'loginFailed' },
-        );
-      }
     }
     return () => {
-      if (toast.isActive('loginFailed')) {
-        toast.dismiss('loginFailed');
+      if (error) {
         dispatch(resetLoginRequest());
       }
     };
@@ -247,7 +237,13 @@ const Login = (props) => {
               Could not read the site's sign-in options: {optionsError}
             </p>
           ) : null}
-          <Form.Field error={!!error}>
+          {error ? (
+            <div role="alert" className="mineral-login-banner">
+              <b>{intl.formatMessage(messages.loginFailed)}</b>
+              <span>{intl.formatMessage(messages.loginFailedContent)}</span>
+            </div>
+          ) : null}
+          <Form.Field>
             <label htmlFor="login">
               <FormattedMessage id="Login Name" defaultMessage="Login Name" />
             </label>
@@ -277,12 +273,6 @@ const Login = (props) => {
               placeholder={intl.formatMessage(messages.password)}
               tabIndex={0}
             />
-            {error ? (
-              <p role="alert" className="mineral-login-error">
-                <b>{intl.formatMessage(messages.loginFailed)}.</b>{' '}
-                {intl.formatMessage(messages.loginFailedContent)}
-              </p>
-            ) : null}
           </Form.Field>
           <Button
             primary
