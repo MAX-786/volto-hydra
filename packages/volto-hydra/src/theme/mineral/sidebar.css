@@ -230,35 +230,187 @@
   color: var(--color-ink-faint);
 }
 
-/* Accordion sections of the page's settings. */
+/* Sections of the page's settings (Paper 4.1): a closed section is a 44px
+ * row on the sunken surface; the open one a raised card with a line round
+ * it, its fields inside. */
+.hydra-sidebar #sidebar-metadata > form,
+.hydra-sidebar #sidebar-layouts > form {
+  display: flex;
+  flex-direction: column;
+  padding: 0 22px 22px;
+  gap: 8px;
+}
+
 .hydra-sidebar #sidebar-metadata .ui.styled.accordion,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion {
-  background: transparent;
+  overflow: hidden;
+  border: 1px solid transparent;
+  margin: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+}
+
+.hydra-sidebar #sidebar-metadata .ui.styled.accordion:has(.title.active),
+.hydra-sidebar #sidebar-layouts .ui.styled.accordion:has(.title.active) {
+  border-color: var(--color-line);
+  background: var(--color-surface-raised);
 }
 
 .hydra-sidebar #sidebar-metadata .ui.styled.accordion .title,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .title {
-  padding: 12px 22px !important;
-  border-top: 1px solid var(--color-line-soft) !important;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px !important;
+  border: 0 !important;
   background: transparent;
+  box-shadow: none;
   color: var(--color-ink) !important;
+  font-family: var(--font-ui);
   font-size: var(--text-base);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
   text-transform: none;
 }
 
 .hydra-sidebar #sidebar-metadata .ui.styled.accordion .title:hover,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .title:hover {
-  background: var(--color-surface-sunken);
+  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+.hydra-sidebar #sidebar-metadata .ui.styled.accordion .title svg,
+.hydra-sidebar #sidebar-layouts .ui.styled.accordion .title svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--color-ink-faint);
+  fill: currentColor !important;
 }
 
 .hydra-sidebar #sidebar-metadata .ui.styled.accordion .content,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .content {
-  padding: 4px 22px 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
 }
 
-.hydra-sidebar .ui.form .field {
-  margin-bottom: 18px;
+.hydra-sidebar #sidebar-metadata .ui.styled.accordion .content .ui.segment,
+.hydra-sidebar #sidebar-layouts .ui.styled.accordion .content .ui.segment {
+  padding: 2px 14px;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Fields in the sidebar (Paper 4.1, 4.3): the label above in ink, 13/600,
+ * the hint under it muted, 13px. Form/styles.css sets the sidebar's labels
+ * 12px grey with !important, so these answer with !important too. */
+.hydra-sidebar #sidebar-properties,
+.hydra-sidebar .parent-block-settings {
+  padding: 4px 22px 22px !important;
+}
+
+.hydra-sidebar #sidebar-properties .field,
+.hydra-sidebar #sidebar-metadata .field,
+.hydra-sidebar .parent-block-settings .field {
+  margin-bottom: 14px !important;
+}
+
+.hydra-sidebar #sidebar-properties .field .wrapper > label,
+.hydra-sidebar #sidebar-metadata .field .wrapper > label,
+.hydra-sidebar .parent-block-settings .field .wrapper > label {
+  margin-bottom: 6px !important;
+  color: var(--color-ink) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.hydra-sidebar #sidebar-properties .ui.checkbox label,
+.hydra-sidebar #sidebar-metadata .ui.checkbox label,
+.hydra-sidebar .parent-block-settings .ui.checkbox label {
+  margin-bottom: 0 !important;
+  color: var(--color-ink) !important;
+  font-size: var(--text-base) !important;
+}
+
+.hydra-sidebar #sidebar-properties p.help,
+.hydra-sidebar #sidebar-metadata p.help,
+.hydra-sidebar .parent-block-settings p.help {
+  margin: 6px 0 0 !important;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm) !important;
+  line-height: var(--leading-sm);
+}
+
+.hydra-sidebar #sidebar-properties .field .wrapper,
+.hydra-sidebar .parent-block-settings .field .wrapper {
+  border-bottom: 0;
+}
+
+/* A rich-text field in the sidebar reads as the other inputs: sunken. */
+.hydra-sidebar .field .slate_wysiwyg_box {
+  box-sizing: border-box !important;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.hydra-sidebar .field .slate_wysiwyg_box:focus-within {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+}
+
+/* The text block's help (editor and markdown shortcuts): closed sections,
+ * as in the page's settings. */
+.hydra-sidebar .mineral-help-section {
+  overflow: hidden;
+  margin-top: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.hydra-sidebar .mineral-help-section:has(.segment) {
+  border-color: var(--color-line);
+  background: var(--color-surface-raised);
+}
+
+.hydra-sidebar .mineral-help-section > header.header {
+  display: flex;
+  height: auto;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 14px;
+  border: 0;
+  opacity: 1 !important;
+}
+
+.hydra-sidebar .mineral-help-section > header.header:hover {
+  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+.hydra-sidebar .mineral-help-section > header.header h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-xs);
+  text-transform: none;
+}
+
+.hydra-sidebar .mineral-help-section > .ui.segment {
+  padding: 0 14px 14px;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
 }
 
 .hydra-sidebar .template-locked-info {
