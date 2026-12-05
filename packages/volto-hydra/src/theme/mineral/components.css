@@ -1862,3 +1862,47 @@ body .SingleDatePicker_picker .CalendarMonth_caption {
   font-family: var(--font-ui);
   font-size: var(--text-base);
 }
+
+/* The image field with an image: the picture with rounded corners, the
+ * clear button a raised 30px circle over its top corner. */
+.hydra-sidebar .image-upload-widget-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.hydra-sidebar .image-upload-widget-image img {
+  display: block;
+  width: 100%;
+}
+
+.hydra-sidebar .image-upload-widget-toolbar {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+}
+
+.hydra-sidebar .image-upload-widget-toolbar .ui.basic.icon.button {
+  display: inline-flex;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised) !important;
+  box-shadow: var(--shadow-popover) !important;
+  color: var(--color-ink-muted) !important;
+}
+
+.hydra-sidebar .image-upload-widget-toolbar .ui.basic.icon.button:hover {
+  color: var(--color-danger) !important;
+}
+
+.hydra-sidebar .image-upload-widget-toolbar svg.icon {
+  width: 18px !important;
+  height: 18px !important;
+  fill: currentColor !important;
+}

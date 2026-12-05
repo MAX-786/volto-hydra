@@ -247,7 +247,9 @@
   gap: 8px;
 }
 
-.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion,
+.hydra-sidebar
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
+  > .ui.styled.accordion,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion {
   overflow: hidden;
   border: 1px solid transparent;
@@ -258,8 +260,7 @@
 }
 
 .hydra-sidebar
-  #sidebar-metadata
-  > form
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
   > .ui.styled.accordion:has(> div > .title.active),
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion:has(.title.active) {
   border-color: var(--color-line);
@@ -267,12 +268,18 @@
 }
 
 /* A calendar or a list that opens from a field reaches past the card. */
-.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion:focus-within,
+.hydra-sidebar
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
+  > .ui.styled.accordion:focus-within,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion:focus-within {
   overflow: visible;
 }
 
-.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion > div > .title,
+.hydra-sidebar
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
+  > .ui.styled.accordion
+  > div
+  > .title,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .title {
   display: flex;
   min-height: 44px;
@@ -291,8 +298,7 @@
 }
 
 .hydra-sidebar
-  #sidebar-metadata
-  > form
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
   > .ui.styled.accordion
   > div
   > .title:hover,
@@ -301,8 +307,7 @@
 }
 
 .hydra-sidebar
-  #sidebar-metadata
-  > form
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
   > .ui.styled.accordion
   > div
   > .title
@@ -314,21 +319,42 @@
   fill: currentColor !important;
 }
 
-.hydra-sidebar #sidebar-metadata > form > .ui.styled.accordion > div > .content,
+.hydra-sidebar
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
+  > .ui.styled.accordion
+  > div
+  > .content,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .content {
   padding: 0 !important;
   border: 0 !important;
 }
 
 .hydra-sidebar
-  #sidebar-metadata
-  > form
+  :is(#sidebar-metadata > form, .parent-block-settings > .ui.form)
   > .ui.styled.accordion
   > div
   > .content
   > .ui.segment,
 .hydra-sidebar #sidebar-layouts .ui.styled.accordion .content .ui.segment {
   padding: 2px 14px;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* A block's own fieldsets: AnimateHeight wraps the segment, and the block
+ * settings zero its padding from an id, with !important. */
+.hydra-sidebar
+  :is(#sidebar-properties, .parent-block-settings)
+  > .ui.form
+  > .ui.styled.accordion
+  > div
+  > .content
+  > :is(.rah-static, .rah-animating)
+  > div
+  > .ui.segment {
+  padding: 2px 14px !important;
   border: 0;
   margin: 0;
   background: transparent;
