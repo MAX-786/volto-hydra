@@ -22,8 +22,8 @@ body .quanta-toolbar .volto-hydra-menu-trigger {
   justify-content: center !important;
   padding: 0 7px !important;
   border: 0 !important;
-  margin: 0 !important;
   border-radius: var(--radius-full) !important;
+  margin: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   color: var(--color-ink) !important;
@@ -178,8 +178,8 @@ body .template-edit-modal p {
   align-items: center;
   justify-content: center;
   padding: 0;
-  margin: 0;
   border-radius: 50%;
+  margin: 0;
   background: transparent;
   color: var(--color-ink-muted);
 }
@@ -273,8 +273,8 @@ body .template-edit-modal p {
   align-items: center;
   padding: 5px 8px !important;
   border: 0 !important;
-  margin: 0 !important;
   border-radius: var(--radius-sm) !important;
+  margin: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   color: var(--color-ink) !important;
@@ -293,9 +293,9 @@ body .template-edit-modal p {
 }
 
 .blocks-chooser .ui.buttons > .ui.button svg.icon {
-  box-sizing: border-box;
   width: 30px !important;
   height: 30px !important;
+  box-sizing: border-box;
   padding: 6px;
   border-radius: var(--radius-sm);
   margin: 0 !important;
@@ -445,4 +445,118 @@ body .template-edit-modal p {
 .slate-inline-toolbar.add-link .link-form-container .ui.button svg.icon {
   width: 18px !important;
   height: 18px !important;
+}
+
+/* ── The empty image (Paper 3.5) ────────────────────────────────────────
+ * An image field with no image: Inka lays its picker over the field on the
+ * canvas (.empty-image-overlay) and in the sidebar (.image-upload-widget).
+ * Both are the add-link form in image mode: choose from the site, upload,
+ * or paste an address. On the canvas the field is ringed in a dashed accent
+ * line and the form floats as a raised pill; choosing from the site is the
+ * primary action, in the accent. Inline styles, hence !important. */
+
+.empty-image-overlay:has(.empty-image-icon) {
+  border: 1.5px dashed var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-accent-wash) 70%, transparent);
+  gap: 4px;
+}
+
+.empty-image-overlay .empty-image-icon {
+  width: 44px !important;
+  height: 44px !important;
+  margin-bottom: 8px !important;
+  background: var(--color-accent-soft) !important;
+  color: var(--color-accent-strong);
+}
+
+.empty-image-overlay .link-form-container,
+.image-upload-widget .link-form-container {
+  height: 44px !important;
+  padding: 4px !important;
+  border: 1px solid var(--color-line) !important;
+  border-radius: var(--radius-full) !important;
+  background: var(--color-surface-raised) !important;
+  box-shadow: var(--shadow-popover) !important;
+  font-family: var(--font-ui);
+  gap: 4px !important;
+}
+
+.image-upload-widget .link-form-container {
+  box-shadow: none !important;
+}
+
+.empty-image-overlay .link-form-container .link-input,
+.image-upload-widget .link-form-container .link-input {
+  min-width: 0;
+  height: 34px !important;
+  padding: 0 14px !important;
+  border: 2px solid transparent !important;
+  border-radius: var(--radius-full) !important;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base) !important;
+}
+
+.empty-image-overlay .link-form-container .link-input:focus,
+.image-upload-widget .link-form-container .link-input:focus {
+  border-color: var(--color-accent) !important;
+  background: var(--color-surface-raised);
+}
+
+.empty-image-overlay .link-form-container .link-input::placeholder,
+.image-upload-widget .link-form-container .link-input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.empty-image-overlay .link-form-container .ui.button,
+.image-upload-widget .link-form-container .ui.button {
+  display: inline-flex !important;
+  width: 34px;
+  min-width: 34px;
+  height: 34px !important;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-ink-muted) !important;
+}
+
+.empty-image-overlay .link-form-container .ui.button:hover,
+.image-upload-widget .link-form-container .ui.button:hover {
+  background: var(--color-surface-sunken) !important;
+  color: var(--color-ink) !important;
+}
+
+/* The first button opens the site's images: the primary way in. */
+.empty-image-overlay .link-form-container > .ui.button:first-child,
+.image-upload-widget .link-form-container > .ui.button:first-child,
+.empty-image-overlay .link-form-container .ui.primary.button,
+.image-upload-widget .link-form-container .ui.primary.button {
+  background: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+
+.empty-image-overlay .link-form-container > .ui.button:first-child:hover,
+.image-upload-widget .link-form-container > .ui.button:first-child:hover {
+  background: var(--color-accent-strong) !important;
+  color: var(--color-on-accent) !important;
+}
+
+.empty-image-overlay .link-form-container .ui.button svg,
+.image-upload-widget .link-form-container .ui.button svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: currentColor !important;
+}
+
+.empty-image-overlay .link-form-container .ui.primary.button.disabled,
+.image-upload-widget .link-form-container .ui.primary.button.disabled {
+  opacity: 0.4 !important;
 }

@@ -2008,6 +2008,7 @@ const SyncedSlateToolbar = ({
             {/* Large circular icon - only show when empty */}
             {showIcon && (
               <div
+                className="empty-image-icon"
                 style={{
                   width: '80px',
                   height: '80px',
@@ -2020,7 +2021,7 @@ const SyncedSlateToolbar = ({
                   pointerEvents: 'auto', // Icon itself captures events
                 }}
               >
-                <Icon name={imageSVG} size="40px" color="var(--color-accent)" />
+                <Icon name={imageSVG} size="20px" color="var(--color-accent-strong)" />
               </div>
             )}
             <ImageInput

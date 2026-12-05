@@ -18,8 +18,8 @@ body .ui.button {
   justify-content: center;
   padding: 0 18px;
   border: 1px solid var(--color-line);
-  margin: 0;
   border-radius: var(--radius-full);
+  margin: 0;
   background: var(--color-surface-raised);
   box-shadow: none;
   color: var(--color-ink);
@@ -467,8 +467,8 @@ body .mineral-menu {
   overflow: hidden;
   padding: var(--spacing-1-5) !important;
   border: 0 !important;
-  margin-top: var(--spacing-1) !important;
   border-radius: var(--radius-md) !important;
+  margin-top: var(--spacing-1) !important;
   background: var(--color-surface-raised) !important;
   box-shadow: var(--shadow-popover) !important;
   color: var(--color-ink);
@@ -650,8 +650,8 @@ body .sidebar-container .tabs-wrapper .ui.pointing.secondary.menu {
   min-height: 38px;
   padding: 4px !important;
   border: 0 !important;
-  margin: 0 !important;
   border-radius: 19px !important;
+  margin: 0 !important;
   background: var(--color-surface-sunken) !important;
   box-shadow: none !important;
 }
@@ -665,8 +665,8 @@ body .sidebar-container .tabs-wrapper .ui.pointing.secondary.menu > .item {
   justify-content: center;
   padding: 0 var(--spacing-2) !important;
   border: 0 !important;
-  margin: 0 !important;
   border-radius: 15px !important;
+  margin: 0 !important;
   background: transparent !important;
   color: var(--color-ink-muted) !important;
   font-size: var(--text-sm) !important;
@@ -979,8 +979,8 @@ body .Toastify__toast {
   min-height: 48px;
   align-items: center;
   padding: 6px 8px 6px 16px;
-  margin-bottom: var(--spacing-3);
   border-radius: 24px;
+  margin-bottom: var(--spacing-3);
   background: var(--color-inverse) !important;
   box-shadow: var(--shadow-dock);
   color: var(--color-on-inverse) !important;
@@ -1036,6 +1036,113 @@ body .Toastify__close-button > svg {
 }
 
 body .Toastify__progress-bar {
+  display: none;
+}
+
+/* The draft offer (Paper 3.6) is the one toast that is a light card: a
+ * question with two answers, Discard and the accent Restore draft. Its parts
+ * are laid on a grid: title and Volto's question on the left, the answers
+ * on the right. */
+body .Toastify__toast:has(.mineral-draft-offer) {
+  width: 640px;
+  max-width: calc(100vw - 32px);
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface) !important;
+  box-shadow: var(--shadow-popover);
+  color: var(--color-ink) !important;
+}
+
+body .Toastify__toast:has(.mineral-draft-offer) .Toastify__toast-body {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  gap: 14px;
+}
+
+body
+  .Toastify__toast:has(.mineral-draft-offer)
+  .Toastify__toast-body
+  > svg.icon {
+  box-sizing: content-box;
+  flex-shrink: 0;
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+body .Toastify__toast:has(.mineral-draft-offer) .toast-inner-content {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  color: var(--color-ink);
+  column-gap: 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 2px;
+}
+
+body .Toastify__toast:has(.mineral-draft-offer) .toast-inner-content > div,
+body .mineral-draft-offer {
+  display: contents;
+}
+
+body .Toastify__toast:has(.mineral-draft-offer) .toast-inner-content h4 {
+  color: var(--color-ink);
+  font-size: 15px;
+  grid-column: 1;
+  line-height: 20px;
+}
+
+body .mineral-draft-offer-message {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  grid-column: 1;
+  line-height: 18px;
+}
+
+body .mineral-draft-offer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+body .mineral-draft-offer-actions .ui.button {
+  height: 36px;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: var(--radius-full) !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+body .mineral-draft-offer-actions .ui.basic.button {
+  background: transparent !important;
+  color: var(--color-ink-muted) !important;
+}
+
+body .mineral-draft-offer-actions .ui.basic.button:hover {
+  background: var(--color-surface-sunken) !important;
+  color: var(--color-ink) !important;
+}
+
+body .mineral-draft-offer-actions .ui.primary.button {
+  padding: 0 18px !important;
+  background: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+
+body .mineral-draft-offer-actions .ui.primary.button:hover {
+  background: var(--color-accent-strong) !important;
+}
+
+body .Toastify__toast:has(.mineral-draft-offer) .Toastify__close-button {
   display: none;
 }
 
@@ -1257,8 +1364,8 @@ body .ui.accordion .title svg.icon {
 }
 
 body > aside.sidebar-container .object-browser.ui.segments {
-  margin: 0;
   border: 0;
+  margin: 0;
   background: transparent;
   box-shadow: none;
   color: var(--color-ink);
@@ -1394,8 +1501,8 @@ body > aside.sidebar-container .object-browser .breadcrumbs .mode-switch {
   justify-content: center;
   padding: 0;
   border: 0;
-  margin-left: auto;
   border-radius: 50%;
+  margin-left: auto;
   background: transparent;
   color: var(--color-ink-muted);
 }
@@ -1454,4 +1561,61 @@ body > aside.sidebar-container .object-browser ul.object-listing svg.icon {
 body > aside.sidebar-container .object-browser .ob-fragments-empty {
   color: var(--color-ink-faint);
   font-size: var(--text-sm);
+}
+
+/* ── The image field with no image, in the sidebar (Paper 3.5) ─────────
+ * A dashed card: a sunken square with the image icon and the prompt beside
+ * it, Inka's picker (choose from the site, upload, or an address) under
+ * them. The picker's own look is in canvas.css, shared with the canvas. */
+
+.hydra-sidebar .image-upload-widget {
+  text-align: left;
+}
+
+.hydra-sidebar .image-upload-widget .ui.message {
+  display: flex;
+  flex-direction: column;
+  padding: 10px !important;
+  border: 1.5px dashed var(--color-line);
+  border-radius: var(--radius-md) !important;
+  margin: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  gap: 10px;
+}
+
+.image-upload-widget-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.image-upload-widget-empty-icon {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-faint);
+}
+
+.image-upload-widget-empty-icon svg {
+  fill: currentColor !important;
+}
+
+.image-upload-widget-empty-text {
+  margin: 0 !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-base) !important;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.hydra-sidebar .image-upload-widget .toolbar-wrapper,
+.hydra-sidebar .image-upload-widget .toolbar-inner {
+  width: 100%;
 }
