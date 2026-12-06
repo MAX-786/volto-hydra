@@ -31,7 +31,14 @@ const RailMenuPlace = () => {
         return;
       }
       const top = button.getBoundingClientRect().top;
-      const room = window.innerHeight - GAP - menu.offsetHeight;
+      // The menu box itself can measure 0: the panel inside it is what has
+      // the height, so the taller of the two is the menu's height.
+      const height = Math.max(
+        menu.offsetHeight,
+        menu.scrollHeight,
+        menu.firstElementChild?.offsetHeight || 0,
+      );
+      const room = window.innerHeight - GAP - height;
       toolbar.style.setProperty(
         '--mineral-menu-top',
         `${Math.round(Math.max(GAP, Math.min(top, room)))}px`,
