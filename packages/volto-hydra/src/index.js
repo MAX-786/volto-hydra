@@ -16,6 +16,7 @@ import AuthFrame from './components/Auth/AuthFrame';
 import ViewStatusStrip from './components/Toolbar/ViewStatusStrip';
 import FrontendSwitcherPanel from './components/Toolbar/FrontendSwitcherPanel';
 import MobileSubmenuClose from './components/Toolbar/MobileSubmenuClose';
+import RailMenuPlace from './components/Toolbar/RailMenuPlace';
 import AgentSite from './components/AgentSite/AgentSite';
 import ConnectAgent from './components/ConnectAgent/ConnectAgent';
 import rememberedFrontendUrl from './utils/getRememberedFrontendUrl';
@@ -239,6 +240,8 @@ config.settings.additionalToolbarComponents = {
     // Mineral 2.1: the page's state, last change and address, in view mode.
     { match: '/', component: ViewStatusStrip },
     { match: '/', component: MobileSubmenuClose },
+    // Mineral 2.2, 2.4: Add and More open beside their own button.
+    { match: '/', component: RailMenuPlace },
     // window.__inkaSite, the site-wide agent API (an MCP server drives it).
     { match: '/', component: AgentSite },
   ];

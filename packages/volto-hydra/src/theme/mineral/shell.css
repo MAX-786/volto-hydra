@@ -729,7 +729,7 @@
 
   #toolbar .toolbar-content:has(.personal-tools, .frontend-switcher-panel) {
     top: auto !important;
-    bottom: var(--gap-float);
+    bottom: var(--gap-float) !important;
   }
 
   #toolbar .pusher-puller > * {
@@ -1208,4 +1208,564 @@
  * the preferences keep their Save. */
 body:has(#toolbar .toolbar-content.show) .mineral-view-status {
   display: none !important;
+}
+
+/* ── The More menu and its state menu, as drawn (Paper 2.2, 2.3) ─────────
+ * Add and More open beside their own button, not at the top of the window
+ * (RailMenuPlace writes the button's top to --mineral-menu-top). Volto
+ * gives both menus the class menu-more; the More menu is the one whose
+ * header holds the page's name (h2). The More rows
+ * lead with an icon and carry no chevron; the state row is a label, its
+ * value and a chevron to the right, and its list of moves opens to the
+ * right of the menu, the current one ticked on the accent wash. */
+@media only screen and (min-width: 1024px) {
+  #toolbar .toolbar-content.show:has(.menu-more) {
+    top: var(--mineral-menu-top, var(--gap-float)) !important;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    .pastanaga-menu-list
+    li
+    > a
+    svg.icon {
+    display: none;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    .pastanaga-menu-list
+    li
+    > a {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    .pastanaga-menu-list
+    li
+    > a::before,
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .wrapper::before {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background: var(--color-ink);
+    content: '';
+    mask: var(--mineral-row-icon) center / 16px no-repeat;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    a[href$='/historyview'] {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  #toolbar .toolbar-content .menu-more:has(> header > h2) a[href$='/sharing'] {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  #toolbar .toolbar-content .menu-more:has(> header > h2) a[href$='/aliases'] {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    a[href$='/links-to-item'] {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7h10v10M7 17 17 7' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    a:not(
+      [href$='/historyview'],
+      [href$='/sharing'],
+      [href$='/aliases'],
+      [href$='/links-to-item']
+    )::before {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='1.7'/%3E%3Ccircle cx='12' cy='12' r='3' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E");
+  }
+
+  /* The state row: one 36px line that answers to hover as the rows do. */
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .inline.field {
+    min-height: 36px;
+    padding: 0 0 0 10px;
+    border-radius: var(--radius-sm);
+    margin: 0;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .inline.field:hover,
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .inline.field:has(.react-select__control--is-focused) {
+    background: var(--color-surface-sunken);
+  }
+
+  /* The row is the control: it shows focus (and the open list) by its
+   * sunken fill, so the select draws no ring or rule of its own. */
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .wrapper {
+    border: 0 !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__control {
+    outline: none !important;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .inline.field
+    > .ui.grid,
+  #toolbar
+    .toolbar-content
+    .menu-more:has(> header > h2)
+    li.state-select
+    .inline.field
+    .row {
+    min-height: 36px;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__control {
+    min-height: 36px !important;
+    padding: 0 10px 0 0;
+    border-radius: var(--radius-sm) !important;
+    background: transparent !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__value-container {
+    justify-content: flex-end;
+    padding: 0 6px 0 0;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__single-value {
+    position: static;
+    max-width: none;
+    margin: 0;
+    color: var(--color-ink-muted) !important;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+    transform: none;
+  }
+
+  #toolbar
+    .toolbar-content
+    .state-select
+    .react-select-container:has(input[value='published'])
+    .react-select__single-value {
+    color: var(--color-accent-strong) !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__single-value > span {
+    display: none !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__indicator {
+    padding: 0;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__indicator svg {
+    width: 14px !important;
+    height: 14px !important;
+    fill: var(--color-ink-faint) !important;
+    transform: rotate(-90deg);
+  }
+
+  /* Volto swaps in an up chevron while the list is open: still point right. */
+  #toolbar
+    .toolbar-content
+    .state-select
+    .react-select__control--menu-is-open
+    .react-select__indicator
+    svg {
+    transform: rotate(90deg);
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__indicator-separator {
+    display: none;
+  }
+
+  /* The list of moves: a popover to the right of the menu. */
+  #toolbar .toolbar-content.show:has(.state-select .react-select__menu) {
+    overflow: visible;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__menu {
+    position: absolute;
+    top: -6px;
+    left: calc(100% + 20px);
+    width: 300px;
+    margin: 0 !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__menu-list {
+    padding: 0;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option {
+    display: flex !important;
+    min-height: 40px !important;
+    align-items: center;
+    margin: 0 0 2px;
+    background: transparent !important;
+    cursor: pointer;
+    gap: 10px;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option > span {
+    width: 8px !important;
+    height: 8px !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option--is-focused {
+    background: var(--color-surface-sunken) !important;
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option--is-selected {
+    background: var(--color-accent-wash) !important;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  #toolbar .toolbar-content .state-select .react-select__option svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: var(--color-accent-strong) !important;
+  }
+}
+
+/* ── The Add menu (Paper 2.4) ───────────────────────────────────────────
+ * Volto's list of types this folder allows: each a row led by the page
+ * mark on the accent, its name in the strong weight. */
+@media only screen and (min-width: 1024px) {
+  #toolbar
+    .toolbar-content
+    .menu-more:not(:has(> header > h2))
+    .pastanaga-menu-list
+    li
+    > a {
+    min-height: 48px;
+    justify-content: flex-start;
+    font-weight: var(--font-weight-semibold);
+    gap: 12px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:not(:has(> header > h2))
+    .pastanaga-menu-list
+    li
+    > a::before {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h4' fill='none' stroke='%231f5c53' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 18px no-repeat var(--color-accent-soft);
+    content: '';
+  }
+
+  #toolbar
+    .toolbar-content
+    .menu-more:not(:has(> header > h2))
+    li
+    > a
+    svg.icon {
+    display: none;
+  }
+}
+
+/* ── Personal tools rows (Paper 2.6) ───────────────────────────────────
+ * As in the More menu: each row led by its icon, no chevron. */
+@media only screen and (min-width: 1024px) {
+  #toolbar
+    .toolbar-content
+    .personal-tools
+    .pastanaga-menu-list
+    li
+    > :is(a, button) {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .personal-tools
+    .pastanaga-menu-list
+    li
+    > :is(a, button)
+    svg.icon {
+    display: none;
+  }
+
+  #toolbar
+    .toolbar-content
+    .personal-tools
+    .pastanaga-menu-list
+    li
+    > :is(a, button)::before {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background: var(--color-ink);
+    content: '';
+    mask: var(
+        --mineral-row-icon,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      )
+      center / 16px no-repeat;
+  }
+
+  #toolbar .toolbar-content .personal-tools a#Profile {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* Preferences, the one button among the rows (its label is translated). */
+  #toolbar .toolbar-content .personal-tools .pastanaga-menu-list li > button {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  #toolbar .toolbar-content .personal-tools a[href$='/controlpanel'] {
+    --mineral-row-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v16H3zM3 9h18M9 9v11' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+/* ── The button whose menu is open is the dark one (Paper 2.2–2.6) ──────
+ * Volto marks no rail button as open, so each is known by the menu shown
+ * (Add's by its links to new content: :has() cannot hold another :has()). */
+@media only screen and (min-width: 1024px) {
+  #toolbar:has(.toolbar-content.show .menu-more > header > h2) #toolbar-more,
+  #toolbar:has(.toolbar-content.show a[href*='/add?type=']) #toolbar-add,
+  #toolbar:has(.toolbar-content.show .personal-tools) #toolbar-personal,
+  #toolbar:has(.toolbar-content.show .frontend-switcher-panel)
+    #toolbar-frontend-switcher {
+    background: var(--color-inverse) !important;
+    color: var(--color-on-inverse) !important;
+  }
+}
+
+/* ── Preview width and frontend (Paper 2.5) ────────────────────────────
+ * Inka's panel: the three widths as one segmented control, the active one
+ * raised; the frontends as cards, the one in use ringed in the accent with
+ * its address under its name; Settings (where addresses are added) muted
+ * at the foot. */
+@media only screen and (min-width: 1024px) {
+  #toolbar .toolbar-content .frontend-switcher-panel {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  #toolbar .toolbar-content .frontend-switcher-panel header {
+    padding: 4px 4px 8px !important;
+  }
+
+  #toolbar .toolbar-content .frontend-switcher-panel header h2 {
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  #toolbar .toolbar-content .frontend-switcher-panel header ~ header {
+    padding-top: 14px !important;
+    border-top: 1px solid var(--color-line-soft) !important;
+    margin-top: 12px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list:has(.frontend-switcher-viewport-btn)
+    ul {
+    display: flex;
+    flex-direction: row;
+    padding: 3px;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-sunken);
+    gap: 2px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list:has(.frontend-switcher-viewport-btn)
+    li {
+    flex: 1;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list
+    li
+    > button.frontend-switcher-viewport-btn {
+    width: 100%;
+    min-height: 30px;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    gap: 6px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list
+    li
+    > button.frontend-switcher-viewport-btn:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list
+    li
+    > button.frontend-switcher-viewport-btn.active {
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-thumb);
+    color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .frontend-switcher-viewport-btn
+    svg {
+    width: 14px !important;
+    height: 14px !important;
+    fill: currentColor !important;
+  }
+
+  /* A frontend: its name, and under it its address. */
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list
+    li
+    > button.frontend-switcher-url-item {
+    display: grid;
+    min-height: 48px;
+    align-content: center;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    margin: 0 0 4px;
+    gap: 0;
+    grid-template-columns: 1fr auto;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .frontend-switcher-url-item
+    .frontend-switcher-url-icon {
+    display: none;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .frontend-switcher-url-item
+    .pastanaga-menu-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    grid-column: 1;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .frontend-switcher-url-item::after {
+    overflow: hidden;
+    color: var(--color-ink-muted);
+    content: attr(title);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    grid-column: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list
+    li
+    > button.frontend-switcher-url-item.active {
+    border-color: var(--color-accent);
+    background: var(--color-accent-wash);
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .frontend-switcher-url-item.active::before {
+    width: 16px;
+    height: 16px;
+    background: var(--color-accent-strong);
+    content: '';
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 5 5 9-10' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 16px no-repeat;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .pastanaga-menu-list
+    li
+    > button.frontend-switcher-settings-btn {
+    justify-content: flex-start;
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    gap: 8px;
+  }
+
+  #toolbar
+    .toolbar-content
+    .frontend-switcher-panel
+    .frontend-switcher-settings-btn
+    svg {
+    fill: var(--color-ink-muted) !important;
+  }
 }
