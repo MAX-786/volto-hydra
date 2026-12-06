@@ -465,6 +465,9 @@ class Add extends Component {
                     </Button>
                     <Button
                       className="cancel"
+                      aria-label={this.props.intl.formatMessage(
+                        messages.cancel,
+                      )}
                       onClick={() => this.onCancel()}
                       type="button"
                     >

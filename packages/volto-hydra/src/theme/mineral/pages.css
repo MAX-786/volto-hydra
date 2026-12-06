@@ -1375,6 +1375,133 @@ body.view-unauthorized .content-area main .view-wrapper p a {
   }
 }
 
+/* ── A plain add or edit form ───────────────────────────────────────────
+ * A type whose page isn't written on (an image, a file) is added and
+ * edited in Volto's own form. It takes the settings pattern (8.2): in the
+ * sheet beside the rail, "Add Image" as the page's title in the display
+ * face, its fieldsets as a segmented control, each label beside its field
+ * on a ruled row; Save and Cancel stay in the dock. */
+
+@media only screen and (min-width: 1024px) {
+  body
+    .ui.basic.segment.content-area:has(
+      > main :is(#page-add, #page-edit) .ui.raised.segments
+    ) {
+    min-height: calc(100vh - 2 * var(--gap-float));
+    box-sizing: border-box;
+    padding: 34px 36px 110px;
+    border-radius: var(--radius-xl);
+    margin: var(--gap-float) var(--gap-float) var(--gap-float) 0;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+}
+
+:is(#page-add, #page-edit) > .ui.container:has(.ui.raised.segments) {
+  width: auto !important;
+  max-width: none;
+  margin: 0 !important;
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments {
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments .formtabs.menu {
+  display: inline-flex !important;
+  width: auto !important;
+  min-height: 0;
+  align-self: flex-start;
+  order: -1;
+  padding: 3px;
+  border: 0 !important;
+  border-radius: var(--radius-full);
+  margin: 0 0 18px;
+  background: var(--color-surface-sunken);
+  gap: 2px;
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments .formtabs.menu > .item {
+  width: auto;
+  flex: none !important;
+  padding: 6px 14px !important;
+  border: 0 !important;
+  border-radius: var(--radius-full) !important;
+  margin: 0 !important;
+  color: var(--color-ink-muted) !important;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+:is(#page-add, #page-edit)
+  .ui.form
+  .ui.raised.segments
+  .formtabs.menu
+  > .item.active {
+  background: var(--color-surface-raised) !important;
+  box-shadow: var(--shadow-thumb);
+  color: var(--color-ink) !important;
+}
+
+/* The form's title: Volto's small grey band, made the page's title. */
+:is(#page-add, #page-edit)
+  .ui.form
+  .ui.raised.segments
+  .ui.secondary.attached.segment {
+  order: -2;
+  padding: 0 0 22px !important;
+  border: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 48px;
+  text-transform: none;
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments .inline.field {
+  max-width: 860px;
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--color-line-soft) !important;
+  margin: 0 !important;
+  background: transparent;
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments .inline.field .wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+  border: 0 !important;
+}
+
+:is(#page-add, #page-edit)
+  .ui.form
+  .ui.raised.segments
+  .inline.field
+  .wrapper
+  > label {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+:is(#page-add, #page-edit) .ui.form .ui.raised.segments > div > .ui.message {
+  max-width: 860px;
+  margin: 0 0 14px !important;
+}
+
 /* ── Your profile, your password (Paper 1.5) ───────────────────────────────
  * Volto's profile, change-password and register forms as pages: in the sheet beside the rail, its title
  * in the display face, Cancel and Save as words at the top right, and the
