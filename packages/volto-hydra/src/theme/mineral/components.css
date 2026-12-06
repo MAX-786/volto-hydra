@@ -1128,7 +1128,18 @@ body .Toastify__toast-container--bottom-right {
   right: auto !important;
   bottom: 84px !important;
   left: 50% !important;
+  margin-left: 0 !important;
   transform: translateX(-50%);
+}
+
+/* Where the shell stands (rail and sidebar), over the action dock: the
+ * dock's own centre, between the rail and the sidebar (shell.css). */
+@media only screen and (min-width: 1024px) {
+  body:is(.cms-ui, .has-toolbar) .Toastify__toast-container--bottom-center,
+  body:is(.cms-ui, .has-toolbar) .Toastify__toast-container--top-right,
+  body:is(.cms-ui, .has-toolbar) .Toastify__toast-container--bottom-right {
+    left: calc((100vw + var(--shell-left) - var(--shell-right)) / 2) !important;
+  }
 }
 
 /* With a dialog open the toast would sit over its buttons: it goes to the
@@ -1183,6 +1194,11 @@ body .Toastify__toast--success .toast-inner-content > svg {
 body .Toastify__toast--error svg.icon,
 body .Toastify__toast--error .toast-inner-content > svg {
   color: var(--color-on-inverse-danger);
+}
+
+/* Its cross, which closes it, is quiet whatever the toast says. */
+body .Toastify__toast svg.icon.toast-dismiss-action {
+  color: var(--color-on-inverse-muted);
 }
 
 body .Toastify__toast--warning svg.icon,
