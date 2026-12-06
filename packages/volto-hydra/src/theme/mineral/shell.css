@@ -1117,3 +1117,88 @@
     text-overflow: ellipsis;
   }
 }
+
+/* ── Tablet (Paper 9.5), 768 to 1023px ──────────────────────────────────
+ * Inka's tablet layout stays as it is (mobile-tablet.css: the toolbar a
+ * strip on the right edge, the sidebar beside it, the site filling the
+ * rest), because its tests and Volto's own breakpoints fix it. What
+ * changes is the look: the strip is the rail's surface with the rail's
+ * 40px circles, Save is the accent, Cancel the quiet cross, and the site
+ * sits on the ground. Paper 9.5 also moves the toolbar to a bottom dock
+ * and the sidebar to a bottom sheet; that is a layout change, left for
+ * its own decision. */
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  body:is(.cms-ui, .has-toolbar) {
+    background: var(--color-ground);
+  }
+
+  #toolbar #toolbar-body,
+  #toolbar #toolbar-body.expanded {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+
+  #toolbar #toolbar-body .toolbar-body a,
+  #toolbar #toolbar-body .toolbar-body button {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    margin-right: auto;
+    margin-left: auto;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-ink);
+  }
+
+  #toolbar #toolbar-body .toolbar-body a svg.icon,
+  #toolbar #toolbar-body .toolbar-body button svg.icon {
+    width: 20px !important;
+    height: 20px !important;
+    color: inherit;
+    fill: currentColor !important;
+  }
+
+  #toolbar #toolbar-body .toolbar-body a:hover,
+  #toolbar #toolbar-body .toolbar-body button:hover:not(:disabled) {
+    background: var(--color-surface-sunken);
+  }
+
+  #toolbar #toolbar-body .toolbar-body a.edit.active {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  #toolbar #toolbar-body .toolbar-body #toolbar-save,
+  #toolbar #toolbar-body .toolbar-body button.save {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  #toolbar #toolbar-body .toolbar-body #toolbar-save:hover:not(:disabled),
+  #toolbar #toolbar-body .toolbar-body button.save:hover:not(:disabled) {
+    background: var(--color-accent-strong);
+  }
+
+  #toolbar #toolbar-body .toolbar-body a.cancel,
+  #toolbar #toolbar-body .toolbar-body button.cancel {
+    color: var(--color-ink-muted);
+  }
+
+  #toolbar #toolbar-body .toolbar-body button:disabled {
+    opacity: var(--opacity-disabled);
+  }
+
+  #toolbar #toolbar-body .toolbar-bottom button.user {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+  }
+
+  body #iframeContainer {
+    background: var(--color-surface-raised);
+  }
+}

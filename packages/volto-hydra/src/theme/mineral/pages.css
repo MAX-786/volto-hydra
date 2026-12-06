@@ -1232,3 +1232,145 @@ body.section-controlpanel
   box-shadow: var(--shadow-thumb);
   color: var(--color-ink) !important;
 }
+
+/* ── A page with nothing to show (Paper 9.1, 9.2) ─────────────────────────
+ * Not found, no access, forbidden: Volto's own words, in the sheet beside
+ * the rail. The title in the display face, the words muted in a 560px
+ * column, Volto's links as they are, and the page's number large and
+ * quiet at the right. */
+
+@media only screen and (min-width: 1024px) {
+  body .ui.basic.segment.content-area:has(> main > #view.mineral-nothing-here),
+  body.view-unauthorized .ui.basic.segment.content-area {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 2 * var(--gap-float));
+    box-sizing: border-box;
+    padding: 34px 36px 28px;
+    border-radius: var(--radius-xl);
+    margin: var(--gap-float) var(--gap-float) var(--gap-float) 0;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+}
+
+#view.mineral-nothing-here > *,
+body.view-unauthorized .content-area main > .view-wrapper {
+  position: relative;
+  z-index: 1;
+  width: auto !important;
+  max-width: 600px;
+  margin: 0 !important;
+  font-family: var(--font-ui) !important;
+  text-align: left !important;
+}
+
+#view.mineral-nothing-here h1,
+body.view-unauthorized .content-area main > .view-wrapper h1 {
+  margin: 30px 0 22px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 48px !important;
+  text-align: left !important;
+}
+
+#view.mineral-nothing-here h3,
+body.view-unauthorized .content-area main > .view-wrapper h3 {
+  margin: 0 0 12px;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+#view.mineral-nothing-here p,
+body.view-unauthorized .content-area main > .view-wrapper p {
+  width: auto !important;
+  max-width: 560px;
+  margin: 0 0 14px !important;
+  color: var(--color-ink-muted);
+  font-size: 17px;
+  line-height: 26px;
+  text-align: left !important;
+}
+
+#view.mineral-nothing-here p a:not(.button),
+body.view-unauthorized .content-area main > .view-wrapper p a {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#view.mineral-nothing-here code {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* Its one or two ways on: pills, the main one filled. */
+#view.mineral-nothing-here p:has(> .ui.button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 22px !important;
+  gap: 10px;
+}
+
+#view.mineral-nothing-here p > a:not(.ui.button):last-child:not(:first-child) {
+  display: inline-flex;
+  height: var(--control-md);
+  align-items: center;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  margin: 0 !important;
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-ink) !important;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none !important;
+}
+
+/* The number. */
+@media only screen and (min-width: 1024px) {
+  body
+    .ui.basic.segment.content-area:has(
+      > main > #view.mineral-nothing-here[data-status]
+    )::after,
+  body.view-unauthorized .ui.basic.segment.content-area::after {
+    position: absolute;
+    top: 126px;
+    right: 56px;
+    color: var(--color-line);
+    content: '';
+    font-family: var(--font-display);
+    font-size: 260px;
+    line-height: 240px;
+    pointer-events: none;
+  }
+
+  body
+    .ui.basic.segment.content-area:has(
+      > main > #view.mineral-nothing-here[data-status='404']
+    )::after {
+    content: '404';
+  }
+
+  body
+    .ui.basic.segment.content-area:has(
+      > main
+        > #view.mineral-nothing-here:is(
+          [data-status='401'],
+          [data-status='403']
+        )
+    )::after,
+  body.view-unauthorized .ui.basic.segment.content-area::after {
+    content: '403';
+  }
+}
