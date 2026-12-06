@@ -736,7 +736,9 @@ body .layout-selector {
   gap: 8px;
 }
 
-body .layout-selector select {
+/* Doubled: the Layouts card is a Semantic .ui.form too, whose select rule
+ * would win. */
+body .layout-selector.layout-selector select {
   min-width: 0;
   height: 36px;
   flex: 1;
@@ -753,7 +755,7 @@ body .layout-selector select {
   font-size: var(--text-sm);
 }
 
-body .layout-selector select:focus {
+body .layout-selector.layout-selector select:focus {
   border-color: var(--color-accent);
   background-color: var(--color-surface-raised);
   outline: none;
@@ -775,5 +777,16 @@ body .layout-selector .apply-layout-btn {
 
 body .layout-selector .forced-layout-label {
   color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* The Layouts card is put straight into its slot, not inside a form like
+ * the page's settings: the same inset as theirs. */
+.hydra-sidebar #sidebar-layouts:has(> .page-layouts) {
+  padding: 0 22px 8px;
+}
+
+.hydra-sidebar #sidebar-layouts .page-layout-region {
+  color: var(--color-ink);
   font-size: var(--text-sm);
 }

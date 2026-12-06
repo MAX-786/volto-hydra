@@ -14,7 +14,14 @@
   body
     .ui.basic.segment.content-area:has(
       > main
-        > :is(#page-history, #page-sharing, #aliases, #page-diff, #linkstoitem)
+        > :is(
+          #page-history,
+          #page-sharing,
+          #aliases,
+          #page-diff,
+          #linkstoitem,
+          #rules
+        )
     ) {
     min-height: calc(100vh - 2 * var(--gap-float));
     box-sizing: border-box;
@@ -31,7 +38,13 @@
     #main
     .content-area
     > main
-    > :is(#page-history, #page-sharing, #aliases, #linkstoitem).ui.container {
+    > :is(
+      #page-history,
+      #page-sharing,
+      #aliases,
+      #linkstoitem,
+      #rules
+    ).ui.container {
     width: auto !important;
     margin: 0 !important;
   }
@@ -686,7 +699,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
  * type, the second its words under it, the rest sections split by a
  * line. Tables as in the folder's contents. */
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem)
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules)
   > .ui.raised.segments {
   border: 0;
   margin: 0;
@@ -694,7 +707,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   box-shadow: none;
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem)
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules)
   > .ui.raised.segments
   > .ui.segment {
   padding: 18px 0;
@@ -705,7 +718,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   box-shadow: none !important;
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem)
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules)
   > .ui.raised.segments
   > .ui.segment:first-child {
   padding: 0 0 6px;
@@ -718,7 +731,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   line-height: 1.1;
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem)
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules)
   > .ui.raised.segments
   > .ui.segment:first-child
   + .ui.segment {
@@ -728,9 +741,9 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   font-size: var(--text-base);
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) h2,
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) h3,
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) .ui.header {
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules) h2,
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules) h3,
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules) .ui.header {
   margin: 0 0 8px;
   color: var(--color-ink);
   font-family: var(--font-ui);
@@ -738,14 +751,17 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   font-weight: var(--font-weight-semibold);
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) .ui.table {
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules) .ui.table {
   border: 0 !important;
   margin: 0;
   background: transparent !important;
   box-shadow: none !important;
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) .ui.table thead th {
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules)
+  .ui.table
+  thead
+  th {
   padding: 0 12px 8px !important;
   border: 0 !important;
   border-bottom: 1px solid var(--color-line) !important;
@@ -757,7 +773,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   text-transform: uppercase;
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) .ui.table td {
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules) .ui.table td {
   height: 52px;
   padding: 0 12px !important;
   border: 0 !important;
@@ -767,7 +783,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   font-size: var(--text-base);
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem)
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules)
   .ui.table
   tbody
   tr:hover
@@ -779,7 +795,7 @@ body .contents-upload-modal > .content > .ui.table .close.icon:hover {
   ) !important;
 }
 
-:is(#page-history, #page-sharing, #aliases, #linkstoitem) .ui.table a {
+:is(#page-history, #page-sharing, #aliases, #linkstoitem, #rules) .ui.table a {
   color: var(--color-accent-strong);
   font-weight: var(--font-weight-semibold);
 }
@@ -1480,13 +1496,20 @@ body.view-unauthorized .content-area main .view-wrapper p a {
   gap: 8px;
 }
 
+#page-controlpanel-schema [data-rbd-draggable-id]:has(> .inline.field) {
+  margin: 0 !important;
+}
+
 #page-controlpanel-schema .inline.field .eight.wide.column > .toolbar {
   position: static !important;
   display: flex;
+  height: auto !important;
+  min-height: 0 !important;
   flex: none;
   align-items: center;
   order: 2;
   padding-top: 8px;
+  margin: 0 !important;
 }
 
 #page-controlpanel-schema
@@ -1849,7 +1872,8 @@ body.view-unauthorized .content-area main .view-wrapper p a {
  * card on the ground, the title in the display face, Allow and Cancel. */
 
 body .ui.container.connect-agent {
-  width: min(var(--container-dialog), calc(100vw - 32px)) !important;
+  width: auto !important;
+  max-width: min(var(--container-dialog), calc(100vw - 32px)) !important;
   box-sizing: border-box;
   padding: 36px 40px 32px;
   border-radius: var(--radius-xl);
@@ -1873,4 +1897,36 @@ body .ui.container.connect-agent p {
   color: var(--color-ink-muted);
   font-size: var(--text-base);
   line-height: var(--leading-base, 24px);
+}
+
+/* A folder's own rules: under its title, the rules it has and the one to
+ * add, as a section of the sheet rather than a card of its own. */
+#rules > .ui.segment {
+  padding: 18px 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--color-line-soft) !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+#rules > .ui.segment > div[style*='flex'] {
+  max-width: 560px;
+  align-items: center;
+  margin-top: 8px;
+  font-weight: var(--font-weight-regular);
+  gap: 10px;
+}
+
+#rules > .ui.segment .ui.selection.dropdown {
+  min-width: 0;
+  flex: 1;
+}
+
+#rules > .ui.segment .ui.button {
+  margin: 0 !important;
 }

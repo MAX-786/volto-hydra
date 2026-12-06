@@ -1954,13 +1954,17 @@ body .frontend-settings-overlay .frontend-settings-add-btn {
   height: var(--field-height);
   border: 0;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--color-accent) !important;
   grid-column: 3;
   grid-row: 1;
 }
 
+body .frontend-settings-overlay .frontend-settings-add-btn svg {
+  fill: var(--color-on-accent) !important;
+}
+
 body .frontend-settings-overlay .frontend-settings-add-btn:disabled {
-  background: var(--color-surface-sunken);
+  background: var(--color-surface-sunken) !important;
   opacity: 1;
 }
 
