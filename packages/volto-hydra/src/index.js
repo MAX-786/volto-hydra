@@ -59,6 +59,7 @@ import './theme/mineral/shell.css';
 import './theme/mineral/sidebar.css';
 import './theme/mineral/canvas.css';
 import './theme/mineral/login.css';
+import './theme/mineral/pages.css';
 import columnAfterSVG from '@plone/volto/icons/column-after.svg';
 import columnDeleteSVG from '@plone/volto/icons/column-delete.svg';
 import { applyBlockDefaults } from '@plone/volto/helpers';

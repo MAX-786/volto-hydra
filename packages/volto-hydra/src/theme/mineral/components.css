@@ -523,6 +523,7 @@ body .react-select__multi-value__remove:hover {
 
 body .react-select__menu,
 body .ui.dropdown .menu,
+body .ui.floating.dropdown > .menu,
 body .ui.popup,
 body .mineral-menu {
   overflow: hidden;
