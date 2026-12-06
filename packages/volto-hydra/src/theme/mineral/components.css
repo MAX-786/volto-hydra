@@ -400,7 +400,8 @@ body .field .ui.label.basic.red {
   border: 0;
   margin: var(--spacing-1-5) 0 0;
   background: none;
-  color: var(--color-danger);
+  /* Volto's own form sets its pink with !important. */
+  color: var(--color-danger) !important;
   font-size: var(--text-sm);
   font-weight: var(--font-weight-regular);
   line-height: var(--leading-sm);
