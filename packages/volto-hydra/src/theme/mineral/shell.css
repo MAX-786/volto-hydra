@@ -1210,6 +1210,26 @@
   body #iframeContainer {
     background: var(--color-surface-raised);
   }
+
+  /* A page without the canvas (Site Setup, a form, a folder's contents):
+   * the rail is on the right here, so the page leaves its width there, not
+   * the desktop rail's 80px on the left, and keeps a margin at the top. A
+   * wide table scrolls inside the page. */
+  body.has-toolbar:not(:has(#iframeContainer)) {
+    padding-right: 80px !important;
+    padding-left: 0 !important;
+  }
+
+  body.has-toolbar:not(:has(#iframeContainer)) #main {
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  body.has-toolbar:not(:has(#iframeContainer)) .content-area {
+    padding: 32px 24px 48px !important;
+    margin: 0 !important;
+    overflow-x: auto;
+  }
 }
 
 /* While a menu of the rail is open (personal tools, preferences, add,
