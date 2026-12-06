@@ -1375,6 +1375,132 @@ body.view-unauthorized .content-area main .view-wrapper p a {
   }
 }
 
+/* ── A type's fields (Site Setup › Content types › Fields) ─────────────
+ * Volto's schema editor: its title in the display face, no second card
+ * inside the sheet, fieldsets as tabs with their edit and remove in
+ * Mineral's colours, each field a ruled row with its edit and remove
+ * beside the field rather than over it. */
+
+#page-controlpanel-schema > .ui.disabled.header {
+  margin: 0 0 22px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 48px;
+  opacity: 1;
+}
+
+#page-controlpanel-schema > .ui.container {
+  width: auto !important;
+  margin: 0 !important;
+}
+
+#page-controlpanel-schema .ui.raised.segments,
+#page-controlpanel-schema .ui.raised.segments > .ui.segment,
+#page-controlpanel-schema .ui.segments {
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#page-controlpanel-schema .tabular.menu {
+  min-height: 0;
+  border-bottom: 1px solid var(--color-line-soft) !important;
+  margin: 0 0 8px !important;
+  gap: 4px;
+}
+
+#page-controlpanel-schema .tabular.menu > .item {
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  margin: 0 0 -1px !important;
+  color: var(--color-ink-muted) !important;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: 4px;
+}
+
+#page-controlpanel-schema .tabular.menu > .item.active {
+  border-bottom-color: var(--color-accent) !important;
+  color: var(--color-ink) !important;
+}
+
+#page-controlpanel-schema .ui.noborder.button {
+  padding: 4px !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+#page-controlpanel-schema i.blue.icon {
+  color: var(--color-accent) !important;
+}
+
+#page-controlpanel-schema i.red.icon {
+  color: var(--color-danger) !important;
+}
+
+#page-controlpanel-schema i.grey.icon,
+#page-controlpanel-schema i.drag.handle {
+  color: var(--color-ink-faint) !important;
+}
+
+#page-controlpanel-schema i.large.icon {
+  font-size: 1em;
+}
+
+#page-controlpanel-schema .inline.field {
+  max-width: 960px;
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--color-line-soft) !important;
+  margin: 0 !important;
+}
+
+#page-controlpanel-schema .inline.field .wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+  border: 0 !important;
+}
+
+#page-controlpanel-schema .inline.field .wrapper > label {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+#page-controlpanel-schema .inline.field .eight.wide.column:has(> .toolbar) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 8px;
+}
+
+#page-controlpanel-schema .inline.field .eight.wide.column > .toolbar {
+  position: static !important;
+  display: flex;
+  flex: none;
+  align-items: center;
+  order: 2;
+  padding-top: 8px;
+}
+
+#page-controlpanel-schema
+  .inline.field
+  .eight.wide.column:has(> .toolbar)
+  > :not(.toolbar) {
+  min-width: 0;
+  flex: 1;
+}
+
+#page-controlpanel-schema .inline.field.addfield .wrapper > label {
+  color: var(--color-accent-strong);
+}
+
 /* ── A plain add or edit form ───────────────────────────────────────────
  * A type whose page isn't written on (an image, a file) is added and
  * edited in Volto's own form. It takes the settings pattern (8.2): in the
@@ -1716,4 +1842,35 @@ body.view-unauthorized .content-area main .view-wrapper p a {
   > .ui.message {
   margin: 0 !important;
   grid-column: 1 / -1;
+}
+
+/* ── Connect an agent (Inka) ───────────────────────────────────────────────
+ * A question put to the signed-in person, like the sign-in itself: one
+ * card on the ground, the title in the display face, Allow and Cancel. */
+
+body .ui.container.connect-agent {
+  width: min(var(--container-dialog), calc(100vw - 32px)) !important;
+  box-sizing: border-box;
+  padding: 36px 40px 32px;
+  border-radius: var(--radius-xl);
+  margin: 14vh auto 0 !important;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+body .ui.container.connect-agent h1 {
+  margin: 0 0 14px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 48px;
+}
+
+body .ui.container.connect-agent p {
+  margin: 0 0 22px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base, 24px);
 }

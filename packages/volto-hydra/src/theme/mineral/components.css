@@ -483,6 +483,12 @@ body .react-select__value-container {
   padding: 0 12px !important;
 }
 
+/* Semantic's own select (a rule's condition, a folder's rules): its words
+ * start where react-select's do. */
+body .ui.selection.dropdown {
+  padding-left: 14px !important;
+}
+
 /* The search input inside the select is not a field of its own: the rules
  * for a form's inputs (42px, the well) would make the select 54px high. */
 body .ui.form .react-select__input input:is(input) {
@@ -2233,4 +2239,11 @@ body .pastanaga-menu.preferences .ui.segment.actions {
 
 body .pastanaga-menu.preferences .ui.segment.actions .ui.button.primary {
   order: 1;
+}
+
+/* Volto marks a role held through a group with its group icon in its own
+ * blue, set inline; Mineral's accent instead. */
+body .content-area svg[style*='#007eb1'],
+body .content-area svg[style*='rgb(0, 126, 177)'] {
+  fill: var(--color-accent) !important;
 }

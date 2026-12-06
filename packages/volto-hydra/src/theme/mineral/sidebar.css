@@ -725,3 +725,55 @@
 .hydra-sidebar .multi-select-bar {
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 }
+
+/* Inka's layout chooser is the browser's own select: drawn as Mineral's
+ * select (the sunken well, the chevron at the right, the accent edge on
+ * focus); its list stays the system's. Apply, when shown, a small accent
+ * button. */
+body .layout-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body .layout-selector select {
+  min-width: 0;
+  height: 36px;
+  flex: 1;
+  padding: 0 34px 0 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  appearance: none;
+  background: var(--color-surface-sunken)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%236b7275' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 10px center / 16px;
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+body .layout-selector select:focus {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-raised);
+  outline: none;
+}
+
+body .layout-selector .apply-layout-btn {
+  height: 32px;
+  flex: none;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent, #fff);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+body .layout-selector .forced-layout-label {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
