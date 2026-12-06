@@ -1785,6 +1785,13 @@ body:has(#toolbar .toolbar-content.show) .mineral-view-status {
  * address it publishes to as a field), the new one's three fields on two
  * lines beside the accent Add, the widths as small fields. */
 
+/* The dialog is drawn inside the rail's panel (z-index 3), so the canvas's
+ * own "+" (z-index 10) would sit over it and take its clicks: while the
+ * dialog is open the panel rises above the canvas and the dock. */
+body #toolbar .toolbar-content:has(> .frontend-settings-overlay) {
+  z-index: 10000;
+}
+
 body .frontend-settings-overlay {
   background: var(--color-scrim);
 }
@@ -1834,7 +1841,7 @@ body .frontend-settings-overlay .frontend-settings-body {
 
 body .frontend-settings-overlay .frontend-settings-section-label {
   margin: 0 0 8px;
-  color: var(--color-ink-faint);
+  color: var(--color-ink-muted);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.06em;
