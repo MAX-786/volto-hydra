@@ -595,6 +595,72 @@
     color: var(--color-on-inverse);
   }
 
+  /* While a dialog is open the dock steps aside, under the scrim. */
+  body.dimmed #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) {
+    visibility: hidden;
+  }
+
+  /* Site Setup's panels put a way back (a link, a cross) and sometimes an
+   * Add button in the dock too: the cross light on the dark, Add in words
+   * like Cancel. */
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > a.cancel {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    order: 4;
+    border-radius: 50%;
+    color: var(--color-on-inverse-soft);
+  }
+
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > a.cancel
+    svg.icon {
+    width: 18px !important;
+    height: 18px !important;
+    fill: currentColor !important;
+  }
+
+  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-add {
+    width: auto;
+    height: 36px;
+    min-height: 36px;
+    order: 4;
+    padding: 0 16px;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--color-on-inverse-soft);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-sm);
+  }
+
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > #toolbar-add
+    svg.icon {
+    display: none;
+  }
+
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > #toolbar-add::after {
+    content: attr(aria-label);
+  }
+
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > :is(a.cancel, #toolbar-add):hover {
+    background: var(--color-inverse-raised);
+    color: var(--color-on-inverse);
+  }
+
   #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
     padding: 0 20px;
     margin-left: 2px;
