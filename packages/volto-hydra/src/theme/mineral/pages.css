@@ -1255,7 +1255,7 @@ body.section-controlpanel
 }
 
 #view.mineral-nothing-here > *,
-body.view-unauthorized .content-area main > .view-wrapper {
+body.view-unauthorized .content-area main .view-wrapper {
   position: relative;
   z-index: 1;
   width: auto !important;
@@ -1266,7 +1266,7 @@ body.view-unauthorized .content-area main > .view-wrapper {
 }
 
 #view.mineral-nothing-here h1,
-body.view-unauthorized .content-area main > .view-wrapper h1 {
+body.view-unauthorized .content-area main .view-wrapper h1 {
   margin: 30px 0 22px;
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -1278,7 +1278,7 @@ body.view-unauthorized .content-area main > .view-wrapper h1 {
 }
 
 #view.mineral-nothing-here h3,
-body.view-unauthorized .content-area main > .view-wrapper h3 {
+body.view-unauthorized .content-area main .view-wrapper h3 {
   margin: 0 0 12px;
   color: var(--color-ink);
   font-family: var(--font-ui);
@@ -1287,7 +1287,7 @@ body.view-unauthorized .content-area main > .view-wrapper h3 {
 }
 
 #view.mineral-nothing-here p,
-body.view-unauthorized .content-area main > .view-wrapper p {
+body.view-unauthorized .content-area main .view-wrapper p {
   width: auto !important;
   max-width: 560px;
   margin: 0 0 14px !important;
@@ -1298,7 +1298,7 @@ body.view-unauthorized .content-area main > .view-wrapper p {
 }
 
 #view.mineral-nothing-here p a:not(.button),
-body.view-unauthorized .content-area main > .view-wrapper p a {
+body.view-unauthorized .content-area main .view-wrapper p a {
   color: var(--color-accent-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
