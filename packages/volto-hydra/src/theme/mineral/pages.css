@@ -1113,74 +1113,185 @@ body.section-controlpanel .content-area .ui.table tbody tr:hover td {
   ) !important;
 }
 
-/* The first page (8.1): each group a heading in display type, its panels
- * a list of names, as Paper has them, without Volto's big icons. */
-body.section-controlpanel
-  .content-area
-  .controlpanel
-  .ui.raised.segments
-  > .ui.secondary.segment:not(:last-child) {
-  padding: 22px 0 4px !important;
-  border-top: 0 !important;
-  color: var(--color-ink) !important;
-  font-family: var(--font-display) !important;
-  font-size: var(--text-xl) !important;
-  font-weight: var(--font-weight-regular) !important;
+/* The first page (8.1): Paper's groups, a heading in display type with
+ * how many panels it holds, and under it each panel as a card: Volto's own
+ * icon for it on a tile in the accent's wash, its name, and a line saying
+ * what it holds. */
+.mineral-setup .mineral-setup-groups {
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+  gap: 30px;
 }
 
-.controlpanel .ui.raised.segments > .ui.attached.segment {
-  padding: 0 !important;
-  border-top: 0 !important;
-}
-
-.controlpanel .ui.raised.segments .ui.grid {
-  margin: 0 !important;
-}
-
-.controlpanel .ui.raised.segments .ui.grid > .row {
-  display: grid !important;
-  padding: 0 !important;
-  column-gap: 28px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.controlpanel .ui.raised.segments .ui.grid > .row > .column {
-  width: auto !important;
-  padding: 0 !important;
+.mineral-setup .mineral-setup-group-title {
+  display: flex;
+  align-items: baseline;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--color-line-soft);
-}
-
-.controlpanel .ui.raised.segments .ui.grid > .row > .column > a {
-  display: block;
-  padding: 12px 0;
-}
-
-.controlpanel .ui.raised.segments .ui.grid .ui.icon.header {
-  display: block;
-  margin: 0;
+  margin: 0 0 14px;
   color: var(--color-ink);
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-semibold);
-  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-regular);
+  gap: 10px;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
-.controlpanel .ui.raised.segments .ui.grid .ui.icon.header > svg {
-  display: none;
+.mineral-setup .mineral-setup-count {
+  color: var(--color-ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
 }
 
-.controlpanel .ui.raised.segments .ui.grid > .row > .column > a:hover .header {
+.mineral-setup .mineral-setup-list {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  list-style: none;
+}
+
+.mineral-setup .mineral-setup-list > li {
+  display: flex;
+  margin: 0;
+}
+
+.mineral-setup a.mineral-setup-item {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  gap: 14px;
+  text-decoration: none;
+  transition:
+    border-color var(--motion-press),
+    background-color var(--motion-press),
+    box-shadow var(--motion-press);
+}
+
+.mineral-setup a.mineral-setup-item:hover {
+  border-color: var(--color-accent-soft);
+  background: var(--color-accent-wash);
+  box-shadow: var(--shadow-thumb);
+}
+
+.mineral-setup a.mineral-setup-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.mineral-setup .mineral-setup-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-wash);
   color: var(--color-accent-strong);
 }
 
-/* The versions running, under the panels, as a smaller section. */
+.mineral-setup a.mineral-setup-item:hover .mineral-setup-icon {
+  background: var(--color-accent-soft);
+}
+
+.mineral-setup .mineral-setup-icon > svg.icon {
+  fill: currentColor !important;
+}
+
+.mineral-setup .mineral-setup-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-top: 1px;
+  gap: 3px;
+}
+
+.mineral-setup .mineral-setup-name {
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+.mineral-setup .mineral-setup-desc {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.mineral-setup a.mineral-setup-item:hover .mineral-setup-name {
+  color: var(--color-accent-strong);
+}
+
+/* What is running (Paper 8.1's card): the versions in a sunken box, their
+ * list in columns, in mono, so they read as reference, not as settings. */
 body.section-controlpanel
   .content-area
-  .controlpanel
-  > .ui.raised.segments
-  + .ui.raised.segments
-  > .ui.segment:first-child {
-  font-size: var(--text-xl);
+  .mineral-setup
+  .ui.raised.segments.mineral-setup-versions {
+  padding: 18px 22px 8px;
+  border-radius: var(--radius-lg);
+  margin-top: 36px;
+  background: var(--color-surface-sunken);
+}
+
+body.section-controlpanel
+  .content-area
+  .mineral-setup-versions
+  > .ui.segment.primary {
+  padding: 0 0 10px !important;
+  border-top: 0 !important;
+  color: var(--color-ink-muted) !important;
+  font-family: var(--font-ui) !important;
+  font-size: var(--text-xs) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  letter-spacing: var(--tracking-wide) !important;
+  text-transform: uppercase;
+}
+
+body.section-controlpanel
+  .content-area
+  .mineral-setup-versions
+  > .ui.segment.attached {
+  padding: 0 !important;
+  border-top: 0 !important;
+}
+
+.mineral-setup-versions ul {
+  padding-left: 0;
+  margin: 0 0 14px;
+  column-gap: 28px;
+  columns: 3 220px;
+  list-style: none;
+}
+
+.mineral-setup-versions li {
+  padding: 3px 0;
+  break-inside: avoid;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.mineral-setup-versions h3 {
+  margin: 6px 0 8px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
 }
 
 /* A list with one page has no pages to choose: no empty box under it. */

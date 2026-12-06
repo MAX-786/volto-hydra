@@ -11,7 +11,6 @@ import FrontendSwitcherPlug from './components/Toolbar/FrontendSwitcherPlug';
 import ClearFormattingButton from './components/Toolbar/ClearFormattingButton';
 import formatClearIcon from '@plone/volto/icons/format-clear.svg';
 import SidebarToggleToolbarPlug from './components/Toolbar/SidebarToggleToolbarPlug';
-import HistoryToolbarPlug from './components/Toolbar/HistoryToolbarPlug';
 import AuthFrame from './components/Auth/AuthFrame';
 import ViewStatusStrip from './components/Toolbar/ViewStatusStrip';
 import FrontendSwitcherPanel from './components/Toolbar/FrontendSwitcherPanel';
@@ -84,7 +83,9 @@ const applyConfig = (config) => {
       // First: it sets what the API proxy (Volto's devproxy) asks the API
       // for, so it must run before it (express-middleware/apiAcceptEncoding.js).
       apiAcceptEncoding,
-      ...(idleMinutes ? [idleExit({ minutes: idleMinutes, stopParent: __DEVELOPMENT__ })] : []),
+      ...(idleMinutes
+        ? [idleExit({ minutes: idleMinutes, stopParent: __DEVELOPMENT__ })]
+        : []),
       ...(config.settings.expressMiddleware || []),
       noStore,
     ];
@@ -165,7 +166,9 @@ const applyConfig = (config) => {
             if (
               e &&
               e.message &&
-              e.message.includes("Cannot read properties of null (reading 'focus')")
+              e.message.includes(
+                "Cannot read properties of null (reading 'focus')",
+              )
             ) {
               // Silently ignore - component unmounted before setTimeout fired
               return;
@@ -199,8 +202,7 @@ const applyConfig = (config) => {
     // set by View.jsx), or the first env-default frontend on a fresh
     // session. Without this, settings.publicURL stays at Volto's stock
     // default until the first switch.
-    const currentEditUrl =
-      rememberedFrontendUrl() || getURlsFromEnv()[0]?.url;
+    const currentEditUrl = rememberedFrontendUrl() || getURlsFromEnv()[0]?.url;
     const initial = getCurrentFrontendPublicUrl(getSavedURLs(), currentEditUrl);
     if (initial) config.settings.publicURL = initial;
   }
@@ -215,13 +217,15 @@ const applyConfig = (config) => {
   // freely. Admin-rendered views (/edit, /add, /contents, /controlpanel,
   // /login, /logout, /sharing, …) stay reserved.
   const hydraFrontendOnlyRoutes = ['/search', '/sitemap', '/contact-form'];
-  config.settings.nonContentRoutes = (config.settings.nonContentRoutes || []).filter(
+  config.settings.nonContentRoutes = (
+    config.settings.nonContentRoutes || []
+  ).filter(
     (route) =>
       !(typeof route === 'string' && hydraFrontendOnlyRoutes.includes(route)),
   );
 
   // Frontend Switcher toolbar menu (viewport + frontend URL switching)
-config.settings.additionalToolbarComponents = {
+  config.settings.additionalToolbarComponents = {
     ...config.settings.additionalToolbarComponents,
     frontendSwitcher: {
       component: FrontendSwitcherPanel,
@@ -234,7 +238,6 @@ config.settings.additionalToolbarComponents = {
     ...(config.settings.appExtras || []),
     { match: '/', component: FrontendSwitcherPlug },
     { match: '/', component: SidebarToggleToolbarPlug },
-    { match: '/', component: HistoryToolbarPlug },
     // Mineral 1.3: the sign-in screen's left half beside Volto's reset pages.
     { match: '/passwordreset', component: AuthFrame },
     // Mineral 2.1: the page's state, last change and address, in view mode.
@@ -329,9 +332,10 @@ config.settings.additionalToolbarComponents = {
       //     that the previous Volto Hydra slate sidebar didn't expose.
       //   - These fields are still honored at runtime (block.fixed,
       //     block.readOnly, etc. read straight from data).
-      const blockTab = typeof _slateBlockTabSchema === 'function'
-        ? _slateBlockTabSchema(props?.formData || props?.data || {})
-        : _slateBlockTabSchema;
+      const blockTab =
+        typeof _slateBlockTabSchema === 'function'
+          ? _slateBlockTabSchema(props?.formData || props?.data || {})
+          : _slateBlockTabSchema;
       const blockTabFields = blockTab?.fieldsets?.[0]?.fields || [];
       // Placeholder text for the slate body. props.intl may not be passed
       // (e.g. when called by buildBlockPathMap via getBlockTypeSchema with
@@ -380,8 +384,6 @@ config.settings.additionalToolbarComponents = {
     };
   }
 
-
-
   // A frontend declares its own blocks: Inka's admin keeps only slate (the
   // rich text every region's text is written in) and drops the rest Volto
   // registers, listing included. A block the admin also had
@@ -389,7 +391,8 @@ config.settings.additionalToolbarComponents = {
   // for the admin's schema, onto fields the frontend's didn't have, and blocks
   // the frontend never sent (a teaser converting from an image by its link).
   for (const blockType of Object.keys(config.blocks.blocksConfig)) {
-    if (!INKA_BLOCK_TYPES.includes(blockType)) delete config.blocks.blocksConfig[blockType];
+    if (!INKA_BLOCK_TYPES.includes(blockType))
+      delete config.blocks.blocksConfig[blockType];
   }
 
   const updateAllowedBlocks = () => {

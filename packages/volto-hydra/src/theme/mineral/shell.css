@@ -163,20 +163,6 @@
     opacity: var(--opacity-disabled);
   }
 
-  /* Edit, Contents, Add, History, More: History (a plug) before More. */
-  #toolbar #toolbar-body .toolbar-actions > .mineral-history {
-    order: 4;
-  }
-
-  /* A Site Setup form with Save in the dock (a type's fields) is no page's
-   * history: History stays on the rail's view mode. */
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > .mineral-history {
-    display: none;
-  }
-
   #toolbar #toolbar-body .toolbar-actions > .more {
     order: 5;
   }
@@ -1055,9 +1041,8 @@
 }
 
 /* Below 1024 the toolbar is mobile-tablet.css's bar, measured to fit: the
- * rail's History (also in More) and the dock's status line stay out of it. */
+ * dock's status line stays out of it. */
 @media only screen and (max-width: 1023px) {
-  #toolbar .mineral-history,
   #toolbar .mineral-dock-status {
     display: none !important;
   }
