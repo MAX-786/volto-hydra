@@ -1930,3 +1930,10 @@ body .ui.container.connect-agent p {
 #rules > .ui.segment .ui.button {
   margin: 0 !important;
 }
+
+#page-controlpanel-schema .inline.field.addfield .toolbar {
+  top: 0 !important;
+  bottom: 0;
+  height: auto !important;
+  align-items: center;
+}
