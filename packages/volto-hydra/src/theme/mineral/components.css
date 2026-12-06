@@ -1007,8 +1007,12 @@ body .ui.modal > .actions .ui.button.primary {
  * Mineral answers in words: each button's own name, as a pill. The safe
  * one outlined, the main one filled. */
 body
-  .ui.modal
-  > .actions
+  :is(
+    .ui.modal > .actions,
+    :is(#page-personal-information, #page-change-password, #page-register)
+      .ui.segment.actions,
+    .pastanaga-menu.preferences .ui.segment.actions
+  )
   .ui.button[aria-label]:is(.basic, .icon):has(> svg.icon, > i.icon) {
   display: inline-flex;
   width: auto !important;
@@ -1028,23 +1032,35 @@ body
 }
 
 body
-  .ui.modal
-  > .actions
+  :is(
+    .ui.modal > .actions,
+    :is(#page-personal-information, #page-change-password, #page-register)
+      .ui.segment.actions,
+    .pastanaga-menu.preferences .ui.segment.actions
+  )
   .ui.button[aria-label]:is(.basic, .icon):has(> svg.icon, > i.icon)
   > :is(svg.icon, i.icon) {
   display: none !important;
 }
 
 body
-  .ui.modal
-  > .actions
+  :is(
+    .ui.modal > .actions,
+    :is(#page-personal-information, #page-change-password, #page-register)
+      .ui.segment.actions,
+    .pastanaga-menu.preferences .ui.segment.actions
+  )
   .ui.button[aria-label]:is(.basic, .icon):has(> svg.icon, > i.icon)::after {
   content: attr(aria-label);
 }
 
 body
-  .ui.modal
-  > .actions
+  :is(
+    .ui.modal > .actions,
+    :is(#page-personal-information, #page-change-password, #page-register)
+      .ui.segment.actions,
+    .pastanaga-menu.preferences .ui.segment.actions
+  )
   .ui.button.primary[aria-label]:is(.basic, .icon):has(> svg.icon, > i.icon) {
   background: var(--color-accent) !important;
   box-shadow: none !important;
@@ -1052,8 +1068,12 @@ body
 }
 
 body
-  .ui.modal
-  > .actions
+  :is(
+    .ui.modal > .actions,
+    :is(#page-personal-information, #page-change-password, #page-register)
+      .ui.segment.actions,
+    .pastanaga-menu.preferences .ui.segment.actions
+  )
   .ui.button.primary[aria-label]:is(.basic, .icon):has(
     > svg.icon,
     > i.icon
@@ -1061,40 +1081,49 @@ body
   background: var(--color-accent-strong) !important;
 }
 
+/* (The same worded buttons end the profile and password pages: Inka's Form
+ * draws them as icons there too.) */
+
 /* A dialog's form: each label over its field, as in the sidebar. */
-body .ui.modal .ui.form .inline.field {
+body :is(.ui.modal, .pastanaga-menu) .ui.form .inline.field {
   margin: 0 0 14px !important;
 }
 
-body .ui.modal .ui.form .inline.field > .ui.grid {
+body :is(.ui.modal, .pastanaga-menu) .ui.form .inline.field > .ui.grid {
   margin: 0 !important;
 }
 
-body .ui.modal .ui.form .inline.field > .ui.grid > .row {
+body :is(.ui.modal, .pastanaga-menu) .ui.form .inline.field > .ui.grid > .row {
   display: flex;
   flex-direction: column !important;
   padding: 0 !important;
   gap: 6px;
 }
 
-body .ui.modal .ui.form .inline.field > .ui.grid > .row > .column {
+body
+  :is(.ui.modal, .pastanaga-menu)
+  .ui.form
+  .inline.field
+  > .ui.grid
+  > .row
+  > .column {
   width: 100% !important;
   padding: 0 !important;
 }
 
-body .ui.modal .ui.form .inline.field .wrapper {
+body :is(.ui.modal, .pastanaga-menu) .ui.form .inline.field .wrapper {
   min-height: 0;
   padding: 0 !important;
   border: 0 !important;
 }
 
-body .ui.modal .ui.form .inline.field .wrapper > label {
+body :is(.ui.modal, .pastanaga-menu) .ui.form .inline.field .wrapper > label {
   color: var(--color-ink);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-semibold);
 }
 
-body .ui.modal .ui.form .inline.field p.help {
+body :is(.ui.modal, .pastanaga-menu) .ui.form .inline.field p.help {
   margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--text-xs);
@@ -2025,4 +2054,15 @@ body .SingleDatePicker_picker .CalendarMonth_caption {
   width: 18px !important;
   height: 18px !important;
   fill: currentColor !important;
+}
+
+/* The preferences' foot: Cancel, then Save, at the right. */
+body .pastanaga-menu.preferences .ui.segment.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+body .pastanaga-menu.preferences .ui.segment.actions .ui.button.primary {
+  order: 1;
 }

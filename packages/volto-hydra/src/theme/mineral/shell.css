@@ -1202,3 +1202,10 @@
     background: var(--color-surface-raised);
   }
 }
+
+/* While a menu of the rail is open (personal tools, preferences, add,
+ * more), the status strip steps aside: it sat over the menu's foot, where
+ * the preferences keep their Save. */
+body:has(#toolbar .toolbar-content.show) .mineral-view-status {
+  display: none !important;
+}

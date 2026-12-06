@@ -1374,3 +1374,219 @@ body.view-unauthorized .content-area main .view-wrapper p a {
     content: '403';
   }
 }
+
+/* ── Your profile, your password (Paper 1.5) ───────────────────────────────
+ * Volto's profile, change-password and register forms as pages: in the sheet beside the rail, its title
+ * in the display face, Cancel and Save as words at the top right, and the
+ * fields two by two, each label above its field; the long ones (biography,
+ * portrait) take the whole width. */
+
+@media only screen and (min-width: 1024px) {
+  body:is(
+      .section-personal-information,
+      .section-change-password,
+      .section-register
+    )
+    .ui.basic.segment.content-area {
+    min-height: calc(100vh - 2 * var(--gap-float));
+    box-sizing: border-box;
+    padding: 34px 36px 28px;
+    border-radius: var(--radius-xl);
+    margin: var(--gap-float) var(--gap-float) var(--gap-float) 0;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+}
+
+:is(#page-personal-information, #page-change-password, #page-register),
+:is(#page-personal-information, #page-change-password, #page-register)
+  > .ui.container {
+  width: auto !important;
+  max-width: none;
+  margin: 0 !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.form {
+  position: relative !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.raised.segments,
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.raised.segments
+  > .ui.segment,
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.raised.segments
+  > .ui.segment
+  > .ui.segment {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment.primary {
+  padding: 0 0 26px !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment.primary
+  h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl) !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 48px;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.raised.segments
+  > .ui.segment:has(> .inline.field) {
+  display: grid;
+  max-width: 760px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line-soft);
+  gap: 18px 22px;
+  grid-template-columns: 1fr 1fr;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment
+  > .ui.segment.primary {
+  grid-column: 1 / -1;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field {
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field:is(
+    .field-wrapper-description,
+    .field-wrapper-portrait,
+    [class*='field-wrapper-biography']
+  ) {
+  grid-column: 1 / -1;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field
+  > .ui.grid {
+  margin: 0;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field
+  > .ui.grid
+  > .row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  gap: 6px;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field
+  > .ui.grid
+  > .row
+  > .column {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field
+  .wrapper
+  > label {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field
+  .help {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+
+/* Cancel and Save, at the top right of the page, as on every page of
+ * the sheet. */
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment.actions {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  padding: 0 !important;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 8px;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment.actions
+  .ui.button {
+  height: var(--control-md);
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  margin: 0;
+  float: none;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The title stands over the card, in the page's head, and Volto's 60px
+ * label box (made for labels beside their fields) gives way. */
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.raised.segments
+  > .ui.segment:has(> .inline.field) {
+  position: static !important;
+  margin-top: 80px !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment
+  > .ui.segment.primary {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .inline.field
+  .wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.form
+  .ui.segment.actions {
+  position: absolute !important;
+}
+
+/* The form's "there were some errors" banner runs across both columns. */
+:is(#page-personal-information, #page-change-password, #page-register)
+  .ui.segment
+  > .ui.message {
+  margin: 0 !important;
+  grid-column: 1 / -1;
+}
