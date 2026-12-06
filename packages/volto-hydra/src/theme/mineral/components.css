@@ -1901,6 +1901,61 @@ body .file-widget-dropzone .label-file-widget-input {
   opacity: 1;
 }
 
+/* The field with a file: its preview rounded, and under it the file's name
+ * in a sunken row with the remove button, a small circle, at its end
+ * (Paper, Components · Pickers, "filled"). */
+body .file-widget-dropzone .image-preview {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+body .field-file-name {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--radius-md);
+  margin-top: 8px;
+  background: var(--color-surface-sunken);
+  gap: 8px;
+}
+
+body .field-file-name > a {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body .field-file-name .ui.basic.icon.button.delete-button {
+  display: inline-flex;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-full);
+  margin: 0;
+  box-shadow: none !important;
+  color: var(--color-ink-muted) !important;
+}
+
+body .field-file-name .ui.basic.icon.button.delete-button:hover {
+  background: var(--color-surface-raised) !important;
+  color: var(--color-danger) !important;
+}
+
+body .field-file-name .delete-button svg.icon {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+
 /* ── The date field (Volto's date picker) ───────────────────────────────
  * The date as a full-width well, the clear button a faint 34px circle at
  * its end; the calendar that opens a raised card, the chosen day in the
@@ -2022,10 +2077,72 @@ body .SingleDatePicker_picker .CalendarDay__selected:hover {
   color: var(--color-on-accent);
 }
 
+/* Date and time (Paper, Components · Pickers): the month in the display
+ * face on the left, both arrows as small sunken circles on the right; the
+ * ring is today, the soft fill is hover, the accent is the pick. */
 body .SingleDatePicker_picker .CalendarMonth_caption {
+  padding-left: 22px;
   color: var(--color-ink);
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+}
+
+body .SingleDatePicker_picker .CalendarMonth_caption strong {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+body .SingleDatePicker_picker .DayPickerNavigation_button > div {
+  top: 19px !important;
+  display: flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink) !important;
+}
+
+body .SingleDatePicker_picker .DayPickerNavigation_button:first-child > div {
+  right: 54px !important;
+  left: auto !important;
+}
+
+body .SingleDatePicker_picker .DayPickerNavigation_button > div:hover {
+  background: var(--color-line-soft);
+}
+
+body .SingleDatePicker_picker .DayPickerNavigation_button svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+
+body .SingleDatePicker_picker .DayPicker_weekHeader_li small {
+  color: var(--color-ink-faint);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+body .SingleDatePicker_picker .CalendarDay__default {
+  font-size: var(--text-sm);
+}
+
+body .SingleDatePicker_picker .CalendarDay__today:not(.CalendarDay__selected) {
+  box-shadow: inset 0 0 0 1px var(--color-ink-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+body .SingleDatePicker_picker .CalendarDay__blocked_out_of_range,
+body .SingleDatePicker_picker .CalendarDay__blocked_out_of_range:hover {
+  background: transparent;
+  color: var(--color-ink-faint);
 }
 
 /* The image field with an image: the picture with rounded corners, the
