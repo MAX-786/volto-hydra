@@ -432,6 +432,12 @@ body .ui.form textarea:is(textarea) {
   height: auto;
 }
 
+/* Volto's .inline.field.textarea takes a textarea's padding away (one class
+ * above the rule for the well): its text keeps the well's inset. */
+body .ui.form .field textarea:is(textarea) {
+  padding: 12px 14px;
+}
+
 body .ui.form .ui.input input:is(:not([type]), [type]):focus,
 body .ui.form textarea:is(textarea):focus {
   border-color: var(--color-accent);
@@ -474,6 +480,16 @@ body .ui.selection.dropdown:focus {
 
 body .react-select__value-container {
   padding: 0 12px !important;
+}
+
+/* The search input inside the select is not a field of its own: the rules
+ * for a form's inputs (42px, the well) would make the select 54px high. */
+body .ui.form .react-select__input input:is(input) {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 body .react-select__placeholder {
