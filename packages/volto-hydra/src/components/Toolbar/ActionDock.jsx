@@ -65,20 +65,40 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
   const formData = state?.formData;
   const seen = useRef();
   const [changes, setChanges] = useState(0);
+
+  // A page that opens fills in its blocks' defaults (an image's size and
+  // alignment, say) by itself, which the undo manager keeps as a step too.
+  // Those are not the editor's changes: until the editor first clicks,
+  // types or moves into the page, a change only moves the starting point.
+  const touched = useRef(false);
+  useEffect(() => {
+    const touch = () => {
+      touched.current = true;
+    };
+    document.addEventListener('pointerdown', touch, true);
+    document.addEventListener('keydown', touch, true);
+    window.addEventListener('blur', touch);
+    return () => {
+      document.removeEventListener('pointerdown', touch, true);
+      document.removeEventListener('keydown', touch, true);
+      window.removeEventListener('blur', touch);
+    };
+  }, []);
+
   useEffect(() => {
     // The manager saves a snapshot only when the content differs from the
     // last one; the count follows the same rule.
     const now = JSON.stringify(formData ?? null);
+    const delta = step.current || 1;
+    step.current = 0;
     if (seen.current === undefined || now === seen.current) {
       seen.current = now;
       return;
     }
     seen.current = now;
-    const delta = step.current || 1;
-    step.current = 0;
-    setChanges((n) => Math.max(0, n + delta));
+    if (touched.current) setChanges((n) => Math.max(0, n + delta));
   }, [formData]);
-  const unsaved = canUndo ? Math.max(changes, 1) : 0;
+  const unsaved = canUndo ? changes : 0;
   const reviewState = useSelector((s) => s.content?.data?.review_state);
   const label = stateLabel(reviewState) || intl.formatMessage(messages.newPage);
 
