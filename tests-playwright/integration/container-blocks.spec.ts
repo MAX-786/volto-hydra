@@ -180,10 +180,10 @@ test.describe('Adding Blocks to Containers', () => {
 
     // Should show page-level blocks (Image, Text, Hero) since we're adding at page level
     await expect(
-      blockChooser.getByRole('button', { name: 'Image' }),
+      blockChooser.getByRole('button', { name: 'Image', exact: true }),
     ).toBeVisible();
     await expect(
-      blockChooser.getByRole('button', { name: 'Text' }),
+      blockChooser.getByRole('button', { name: 'Text', exact: true }),
     ).toBeVisible();
 
     await page.keyboard.press('Escape');
@@ -508,14 +508,14 @@ test.describe('Adding Blocks to Containers', () => {
 
     // Should show page-level blocks (Image, Text, Hero)
     await expect(
-      blockChooser.getByRole('button', { name: 'Image' }),
+      blockChooser.getByRole('button', { name: 'Image', exact: true }),
     ).toBeVisible();
     await expect(
-      blockChooser.getByRole('button', { name: 'Text' }),
+      blockChooser.getByRole('button', { name: 'Text', exact: true }),
     ).toBeVisible();
 
     // Select Text to add a new block
-    await blockChooser.getByRole('button', { name: 'Text' }).click();
+    await blockChooser.getByRole('button', { name: 'Text', exact: true }).click();
 
     // Wait for block chooser to close and block to be added
     await expect(blockChooser).not.toBeVisible({ timeout: 5000 });
@@ -1723,8 +1723,8 @@ test.describe('Single Allowed Block Auto-Insert', () => {
 
     // Should see common blocks like Image, Text, Hero - not just Column
     // The page doesn't restrict allowedBlocks, so all common blocks should appear
-    await expect(blockChooser.getByRole('button', { name: 'Image' })).toBeVisible();
-    await expect(blockChooser.getByRole('button', { name: 'Text' })).toBeVisible();
+    await expect(blockChooser.getByRole('button', { name: 'Image', exact: true })).toBeVisible();
+    await expect(blockChooser.getByRole('button', { name: 'Text', exact: true })).toBeVisible();
 
     await page.keyboard.press('Escape');
   });
