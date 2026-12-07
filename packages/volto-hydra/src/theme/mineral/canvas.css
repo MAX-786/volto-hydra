@@ -315,7 +315,9 @@ body .template-edit-modal p {
 .blocks-chooser .ui.styled.accordion > .blocks-chooser-all,
 .blocks-chooser .ui.styled.accordion > .title {
   display: inline-flex;
-  height: 30px;
+  height: 30px !important;
+  min-height: 0 !important;
+  box-sizing: border-box;
   flex: none;
   align-items: center;
   order: 0;
@@ -417,6 +419,10 @@ body .template-edit-modal p {
   background: var(--color-surface-sunken);
   color: var(--color-ink);
   fill: currentColor !important;
+}
+
+/* With a description the icon stands beside both lines. */
+.blocks-chooser .ui.buttons > .ui.button[title]:not([title='']) svg.icon {
   grid-row: span 2;
 }
 
@@ -424,7 +430,7 @@ body .template-edit-modal p {
   background: var(--color-surface-raised);
 }
 
-.blocks-chooser .ui.buttons > .ui.button[title]::after {
+.blocks-chooser .ui.buttons > .ui.button[title]:not([title=''])::after {
   overflow: hidden;
   color: var(--color-ink-muted);
   content: attr(title);
