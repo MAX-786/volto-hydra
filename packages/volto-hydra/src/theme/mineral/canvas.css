@@ -209,10 +209,11 @@ body .template-edit-modal p {
 .blocks-chooser .field.searchbox .ui.input::before {
   position: absolute;
   z-index: 1;
-  top: 12px;
+  top: 50%;
   left: 14px;
   width: 16px;
   height: 16px;
+  margin-top: -8px;
   background: var(--color-ink-faint);
   content: '';
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
@@ -221,8 +222,9 @@ body .template-edit-modal p {
 }
 
 .blocks-chooser .field.searchbox .ui.input > input {
-  height: 40px;
-  padding: 0 14px 0 40px;
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 14px 0 40px !important;
   border: 2px solid transparent;
   border-radius: 20px;
   background: var(--color-surface-sunken);
@@ -397,6 +399,7 @@ body .template-edit-modal p {
   grid-template-columns: 32px 1fr;
   line-height: 18px;
   text-align: left;
+  text-transform: none !important;
 }
 
 .blocks-chooser .ui.buttons > .ui.button:hover,
