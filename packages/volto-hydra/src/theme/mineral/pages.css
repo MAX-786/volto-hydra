@@ -1648,7 +1648,7 @@ body.view-unauthorized .content-area main .view-wrapper p a {
  * edited in Volto's own form. It takes the settings pattern (8.2): in the
  * sheet beside the rail, "Add Image" as the page's title in the display
  * face, its fieldsets as a segmented control, each label beside its field
- * on a ruled row; Save and Cancel stay in the dock. */
+ * on a ruled row; Save and Cancel stay in the rail. */
 
 @media only screen and (min-width: 1024px) {
   body
@@ -1657,7 +1657,7 @@ body.view-unauthorized .content-area main .view-wrapper p a {
     ) {
     min-height: calc(100vh - 2 * var(--gap-float));
     box-sizing: border-box;
-    padding: 34px 36px 110px;
+    padding: 34px 36px 48px;
     border-radius: var(--radius-xl);
     margin: var(--gap-float) var(--gap-float) var(--gap-float) 0;
     background: var(--color-surface);

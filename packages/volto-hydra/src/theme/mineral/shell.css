@@ -1,11 +1,10 @@
 /* Mineral — the shell: three floating pieces on the ground, 14px apart.
  *
  *   rail (56)   the site, in a rounded sheet   sidebar (356)
- *                    [ action dock ]
  *
  * The rail is Volto's own toolbar (#toolbar, Toolbar.jsx), drawn as a pill
- * that floats 14px from the edge. The dock is the same toolbar's
- * .toolbar-actions while a page is edited (it holds Save and Cancel then).
+ * that floats 14px from the edge. It is the only toolbar: while a page is
+ * edited its .toolbar-actions hold Save, Cancel, Undo, Redo and the state.
  * The sidebar is Inka's (Sidebar.jsx). Nothing here changes what any of them
  * holds or does: the same buttons, menus and ids the tests and add-ons use.
  *
@@ -201,7 +200,8 @@
   }
 
   /* Volto's shrink handle and its workflow-state stripe: the rail does not
-   * shrink, and the state is said in words (status strip, dock). */
+   * shrink, and the state is said in words (status strip) and, while
+   * editing, by the state circle at the foot of the rail's tools. */
   #toolbar #toolbar-body .toolbar-handler {
     display: none;
   }
@@ -241,16 +241,6 @@
    * and the chrome drawn over the frame went off its blocks. */
   body:has(#iframeContainer) #main .ui.container.tags {
     display: none;
-  }
-
-  /* While editing, the sheet stops above the action dock (bottom 24, 52
-   * high, then a 12px gap), so the last block of a page that does not
-   * scroll, a footer say, is never under the dock and stays clickable.
-   * Paper lets the dock float over the sheet; this keeps every block in
-   * reach instead. */
-  body:has(#toolbar-save) #iframeContainer {
-    height: calc(100vh - var(--gap-float) - 88px);
-    margin-bottom: 88px;
   }
 
   /* ── Sidebar ────────────────────────────────────────────────────────── */
@@ -318,9 +308,7 @@
   }
 
   /* Closed (Paper 4.4): the handle becomes a tab at the bottom right, 40
-   * high, the panel icon and Volto's own label for it. The sheet stops
-   * above the dock here, so the tab sits on the dock's line (bottom 24,
-   * 52 high) instead of inside the sheet. */
+   * high, the panel icon and Volto's own label for it, 30px up. */
   #sidebar .sidebar-container.hydra-sidebar.collapsed .ui.button.trigger {
     position: fixed;
     top: auto;
@@ -419,255 +407,50 @@
     left: var(--gap-float);
   }
 
-  /* ── Action dock ────────────────────────────────────────────────────── */
+  /* ── Edit tools of the rail (Paper 3.8, one toolbar) ──────────────── */
   /* While a page is edited or added, .toolbar-actions holds Save and
-   * Cancel (and, plugged in by ActionDock.jsx, the state and undo/redo).
-   * It leaves the rail and floats over the bottom of the site's sheet. */
+   * Cancel (and, plugged in by ActionDock.jsx, undo/redo and the page's
+   * state). They stay in the rail, one column, as Volto's own vertical
+   * toolbar had them: Save (the accent circle, with the number of unsaved
+   * changes on its corner), Cancel, Undo, Redo, a line, then the state.
+   * Nothing floats over the site. */
 
   #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) {
-    position: fixed;
-    z-index: 120;
-    bottom: 24px;
-    left: calc((100vw + var(--shell-left) - var(--shell-right)) / 2);
-    height: 52px;
-    flex: none;
-    flex-direction: row;
-    align-items: center;
-    padding: 0 8px 0 18px;
-    border-radius: 26px;
-    background: var(--color-inverse);
-    box-shadow: var(--shadow-dock);
-    color: var(--color-on-inverse);
-    gap: 6px;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-
-  #toolbar .toolbar-actions:has(> #toolbar-save) > .mineral-dock-status {
-    display: flex;
-    align-items: center;
-    order: 1;
-    color: var(--color-on-inverse-muted);
-    font-size: var(--text-base);
-    gap: 8px;
-    line-height: var(--leading-sm);
-  }
-
-  #toolbar .toolbar-actions:has(> #toolbar-save) > .mineral-dock-status::after {
-    width: 1px;
-    height: 20px;
-    margin: 0 4px 0 8px;
-    background: var(--color-inverse-line);
-    content: '';
-  }
-
-  .mineral-dock-dot {
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--color-on-inverse-muted);
-  }
-
-  .mineral-dock-dot[data-state='published'] {
-    background: var(--color-on-inverse-accent);
-  }
-
-  .mineral-dock-dot[data-state='pending'],
-  .mineral-dock-dot[data-state='pending_review'] {
-    background: var(--color-on-inverse-warning);
-  }
-
-  .mineral-dock-state {
-    color: var(--color-on-inverse);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  #toolbar .toolbar-actions:has(> #toolbar-save) > button.undo {
-    order: 2;
-  }
-
-  #toolbar .toolbar-actions:has(> #toolbar-save) > button.redo {
-    order: 3;
-  }
-
-  #toolbar .toolbar-actions:has(> #toolbar-save) > button.cancel {
-    order: 4;
+    position: relative;
   }
 
   #toolbar .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
-    order: 5;
+    order: 1;
   }
 
-  /* Undo and redo: 36px circles, 17px icons, light on the dark. */
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.undo,
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.redo {
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-    min-height: 36px;
-    color: var(--color-on-inverse);
+  #toolbar .toolbar-actions:has(> #toolbar-save) > :is(.cancel, #toolbar-add) {
+    order: 2;
   }
 
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.undo
-    svg.icon,
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.redo
-    svg.icon {
-    width: 17px !important;
-    height: 17px !important;
+  #toolbar .toolbar-actions:has(> #toolbar-save) > button.undo {
+    order: 3;
   }
 
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.undo:hover:not(:disabled),
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.redo:hover:not(:disabled) {
-    background: var(--color-inverse-raised);
-    color: var(--color-on-inverse);
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button:disabled {
-    color: var(--color-ink-muted);
-    opacity: 1;
-  }
-
-  /* Cancel and Save are words in the dock: Volto draws them as icons, with
-   * their name in aria-label (translated), which the dock shows. */
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > button.cancel,
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
-    width: auto;
-    height: 36px;
-    min-height: 36px;
-    padding: 0 16px;
-    border-radius: 18px;
-    color: var(--color-on-inverse-soft);
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--leading-sm);
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.cancel
-    svg.icon,
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > #toolbar-save
-    svg.icon {
-    display: none;
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.cancel::after,
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > #toolbar-save::after {
-    content: attr(aria-label);
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > button.cancel:hover {
-    background: var(--color-inverse-raised);
-    color: var(--color-on-inverse);
-  }
-
-  /* While a dialog is open the dock steps aside, under the scrim. */
-  body.dimmed #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) {
-    visibility: hidden;
-  }
-
-  /* Site Setup's panels put a way back (a link, a cross) and sometimes an
-   * Add button in the dock too: the cross light on the dark, Add in words
-   * like Cancel. */
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > a.cancel {
-    display: inline-flex;
-    width: 36px;
-    height: 36px;
-    align-items: center;
-    justify-content: center;
+  #toolbar .toolbar-actions:has(> #toolbar-save) > button.redo {
     order: 4;
-    border-radius: 50%;
-    color: var(--color-on-inverse-soft);
   }
 
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > a.cancel
-    svg.icon {
-    width: 18px !important;
-    height: 18px !important;
-    fill: currentColor !important;
+  #toolbar .toolbar-actions:has(> #toolbar-save) > .mineral-dock-status {
+    order: 6;
   }
 
-  #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-add {
-    width: auto;
-    height: 36px;
-    min-height: 36px;
-    order: 4;
-    padding: 0 16px;
-    border-radius: 18px;
-    background: transparent;
-    color: var(--color-on-inverse-soft);
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--leading-sm);
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > #toolbar-add
-    svg.icon {
-    display: none;
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > #toolbar-add::after {
-    content: attr(aria-label);
-  }
-
-  #toolbar
-    #toolbar-body
-    .toolbar-actions:has(> #toolbar-save)
-    > :is(a.cancel, #toolbar-add):hover {
-    background: var(--color-inverse-raised);
-    color: var(--color-on-inverse);
-  }
-
+  /* Save: a check on the accent, ringed in its soft tint. */
   #toolbar #toolbar-body .toolbar-actions:has(> #toolbar-save) > #toolbar-save {
-    padding: 0 20px;
-    margin-left: 2px;
+    margin-bottom: 4px;
     background: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
     color: var(--color-on-accent);
-    font-weight: var(--font-weight-semibold);
   }
 
   #toolbar
     #toolbar-body
     .toolbar-actions:has(> #toolbar-save)
-    > #toolbar-save:hover {
+    > #toolbar-save:hover:not(:disabled) {
     background: var(--color-accent-strong);
     color: var(--color-on-accent);
   }
@@ -675,10 +458,131 @@
   #toolbar
     #toolbar-body
     .toolbar-actions:has(> #toolbar-save)
-    > button:focus-visible {
+    > #toolbar-save:focus-visible {
     box-shadow:
-      0 0 0 2px var(--color-inverse),
-      0 0 0 4px var(--color-on-inverse-accent);
+      0 0 0 2px var(--color-surface),
+      0 0 0 4px var(--color-accent);
+  }
+
+  /* The state: a 40px circle under a line, coloured by the workflow
+   * state; its words stay for screen readers and its title. */
+  #toolbar .toolbar-actions:has(> #toolbar-save) > .mineral-dock-status {
+    display: flex;
+    width: 40px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #toolbar
+    .toolbar-actions:has(> #toolbar-save)
+    > .mineral-dock-status::before {
+    width: 20px;
+    height: 1px;
+    margin-top: 2px;
+    background: var(--color-line);
+    content: '';
+  }
+
+  .mineral-dock-dot {
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-surface-sunken);
+  }
+
+  .mineral-dock-dot::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-ink-muted);
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  .mineral-dock-dot[data-state='published'] {
+    border-color: var(--color-accent-soft);
+    background: var(--color-accent-wash);
+  }
+
+  .mineral-dock-dot[data-state='published']::after {
+    background: var(--color-accent);
+  }
+
+  .mineral-dock-dot:is(
+      [data-state='private'],
+      [data-state='draft'],
+      [data-state='visible']
+    ) {
+    border: 1.5px dashed var(--color-warning);
+    background: var(--color-warning-soft);
+  }
+
+  .mineral-dock-dot:is([data-state='pending'], [data-state='pending_review']) {
+    border-color: var(--color-warning);
+    background: var(--color-warning-soft);
+  }
+
+  .mineral-dock-dot:is(
+      [data-state='private'],
+      [data-state='draft'],
+      [data-state='visible'],
+      [data-state='pending'],
+      [data-state='pending_review']
+    )::after {
+    background: var(--color-warning);
+  }
+
+  .mineral-dock-state,
+  .mineral-dock-changes {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* The number of unsaved changes, on Save's top right corner (Save is
+   * the first of the column: 17px down, centred in the rail). */
+  .mineral-dock-count {
+    position: absolute;
+    z-index: 1;
+    top: 11px;
+    left: calc(50% + 8px);
+    min-width: 18px;
+    height: 18px;
+    box-sizing: content-box;
+    padding: 0 5px;
+    border: 2px solid var(--color-surface);
+    border-radius: 11px;
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+    line-height: 18px;
+    pointer-events: none;
+    text-align: center;
+  }
+
+  /* Site Setup's panels put a way back (a link, a cross) and sometimes an
+   * Add button here too: rail icons like the rest. */
+  #toolbar
+    #toolbar-body
+    .toolbar-actions:has(> #toolbar-save)
+    > a.cancel
+    svg.icon {
+    fill: currentColor !important;
   }
 
   /* ── Menus of the rail (More, Add, personal tools, viewport) ──────────── */
@@ -1041,9 +945,10 @@
 }
 
 /* Below 1024 the toolbar is mobile-tablet.css's bar, measured to fit: the
- * dock's status line stays out of it. */
+ * rail's state circle and change count stay out of it. */
 @media only screen and (max-width: 1023px) {
-  #toolbar .mineral-dock-status {
+  #toolbar .mineral-dock-status,
+  #toolbar .mineral-dock-count {
     display: none !important;
   }
 }

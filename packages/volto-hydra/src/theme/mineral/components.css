@@ -1165,7 +1165,8 @@ body .ui.modal > .close {
 }
 
 /* ── Toast and banner ───────────────────────────────────────────────────────
- * Toasts are dark pills, bottom centre above the dock, at most two actions.
+ * Toasts are dark pills, bottom centre, at most two actions (above the
+ * phone and tablet bar; on the desktop the rail holds every tool).
  * Banners (Semantic messages) sit in the page in the soft state colour. */
 
 body .Toastify__toast-container {
@@ -1184,12 +1185,13 @@ body .Toastify__toast-container--bottom-right {
   transform: translateX(-50%);
 }
 
-/* Where the shell stands (rail and sidebar), over the action dock: the
- * dock's own centre, between the rail and the sidebar (shell.css). */
+/* Where the shell stands (rail and sidebar): near the bottom of the
+ * site's sheet, centred between the rail and the sidebar (shell.css). */
 @media only screen and (min-width: 1024px) {
   body:is(.cms-ui, .has-toolbar) .Toastify__toast-container--bottom-center,
   body:is(.cms-ui, .has-toolbar) .Toastify__toast-container--top-right,
   body:is(.cms-ui, .has-toolbar) .Toastify__toast-container--bottom-right {
+    bottom: calc(var(--gap-float) + 16px) !important;
     left: calc((100vw + var(--shell-left) - var(--shell-right)) / 2) !important;
   }
 }

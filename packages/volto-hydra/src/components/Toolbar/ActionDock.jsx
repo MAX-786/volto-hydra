@@ -1,18 +1,17 @@
 /**
- * The action dock: the dark pill at the bottom of the editing screen
- * (Paper, "03 · Shell › Action dock").
- *
- *   ● Draft · Unsaved changes  |  ↶ ↷  |  Cancel  Save
+ * The edit tools of the rail (Paper 3.8, "One toolbar"): while a page is
+ * edited the rail holds, top to bottom, Save, Cancel, Undo, Redo and the
+ * page's workflow state, and nothing floats over the bottom of the page.
  *
  * It holds nothing new. Save and Cancel are Volto's own (Edit.jsx passes them
- * to the Toolbar as `inner`, in .toolbar-actions); the dock is that same
- * .toolbar-actions, drawn at the bottom by shell.css. This component stands in
- * for Volto's UndoToolbar, doing exactly what it does (the same undo manager,
- * the same buttons, classes and labels, the same hotkeys), but plugs its
- * buttons into the dock rather than the rail, and says beside them the page's
- * workflow state and whether there is anything to save.
+ * to the Toolbar as `inner`, in .toolbar-actions); shell.css stacks them in
+ * the rail. This component stands in for Volto's UndoToolbar, doing exactly
+ * what it does (the same undo manager, the same buttons, classes and labels,
+ * the same hotkeys), and plugs beside them the page's workflow state and how
+ * many changes are not saved yet: the number on Save's corner is the number
+ * of steps Undo can take back to the page as it was loaded.
  */
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { useSelector } from 'react-redux';
 import { Plug } from '@plone/volto/components/manage/Pluggable';
@@ -27,7 +26,11 @@ import redoSVG from '@plone/volto/icons/redo.svg';
 const messages = defineMessages({
   undo: { id: 'Undo', defaultMessage: 'Undo' },
   redo: { id: 'Redo', defaultMessage: 'Redo' },
-  unsaved: { id: 'Unsaved changes', defaultMessage: 'Unsaved changes' },
+  unsavedCount: {
+    id: '{count, plural, one {# unsaved change} other {# unsaved changes}}',
+    defaultMessage:
+      '{count, plural, one {# unsaved change} other {# unsaved changes}}',
+  },
   noChanges: { id: 'No changes yet', defaultMessage: 'No changes yet' },
   newPage: { id: 'New page', defaultMessage: 'New page' },
 });
@@ -42,11 +45,40 @@ export const stateLabel = (reviewState) =>
 const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
   const intl = useIntl();
   const undoLevels = maxUndoLevels ?? config.settings.maxUndoLevels;
+
+  // How many changes are not saved: one more for each change of the page's
+  // content, one fewer for each undo, one more for each redo. The undo
+  // manager keeps the same history; it only does not say how long it is.
+  const step = useRef(0);
+  const countUndoRedo = useCallback(
+    (change) => {
+      step.current = change?.type === 'undo' ? -1 : 1;
+      onUndoRedo(change);
+    },
+    [onUndoRedo],
+  );
   const { doUndo, doRedo, canUndo, canRedo } = useUndoManager(
     state,
-    onUndoRedo,
+    countUndoRedo,
     { maxUndoLevels: undoLevels },
   );
+  const formData = state?.formData;
+  const seen = useRef();
+  const [changes, setChanges] = useState(0);
+  useEffect(() => {
+    // The manager saves a snapshot only when the content differs from the
+    // last one; the count follows the same rule.
+    const now = JSON.stringify(formData ?? null);
+    if (seen.current === undefined || now === seen.current) {
+      seen.current = now;
+      return;
+    }
+    seen.current = now;
+    const delta = step.current || 1;
+    step.current = 0;
+    setChanges((n) => Math.max(0, n + delta));
+  }, [formData]);
+  const unsaved = canUndo ? Math.max(changes, 1) : 0;
   const reviewState = useSelector((s) => s.content?.data?.review_state);
   const label = stateLabel(reviewState) || intl.formatMessage(messages.newPage);
 
@@ -55,9 +87,14 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
       <Plug
         pluggable="main.toolbar.top"
         id="mineral-dock-status"
-        dependencies={[reviewState, canUndo, label]}
+        dependencies={[reviewState, unsaved, label]}
       >
-        <div className="mineral-dock-status" role="status" aria-live="polite">
+        <div
+          className="mineral-dock-status"
+          role="status"
+          aria-live="polite"
+          title={label}
+        >
           <span
             className="mineral-dock-dot"
             data-state={reviewState || 'none'}
@@ -65,10 +102,15 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
           />
           <span className="mineral-dock-state">{label}</span>
           <span className="mineral-dock-changes">
-            {intl.formatMessage(
-              canUndo ? messages.unsaved : messages.noChanges,
-            )}
+            {unsaved
+              ? intl.formatMessage(messages.unsavedCount, { count: unsaved })
+              : intl.formatMessage(messages.noChanges)}
           </span>
+          {unsaved > 0 && (
+            <span className="mineral-dock-count" aria-hidden="true">
+              {unsaved > 99 ? '99+' : unsaved}
+            </span>
+          )}
         </div>
       </Plug>
       <Plug
