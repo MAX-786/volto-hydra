@@ -42,6 +42,26 @@ export const stateLabel = (reviewState) =>
       reviewState.slice(1).replace(/[_-]+/g, ' ')
     : '';
 
+/**
+ * Whether `next` only sets what `prev` had not set yet: every value of
+ * `prev` is still there, unchanged, and anything else is new.
+ */
+const onlyFills = (prev, next) => {
+  if (prev === undefined || prev === null) return true;
+  if (
+    typeof prev === 'object' &&
+    typeof next === 'object' &&
+    next !== null &&
+    !Array.isArray(prev) &&
+    !Array.isArray(next)
+  ) {
+    return Object.keys(prev).every(
+      (key) => key in next && onlyFills(prev[key], next[key]),
+    );
+  }
+  return JSON.stringify(prev) === JSON.stringify(next);
+};
+
 const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
   const intl = useIntl();
   const undoLevels = maxUndoLevels ?? config.settings.maxUndoLevels;
@@ -68,8 +88,10 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
 
   // A page that opens fills in its blocks' defaults (an image's size and
   // alignment, say) by itself, which the undo manager keeps as a step too.
-  // Those are not the editor's changes: until the editor first clicks,
-  // types or moves into the page, a change only moves the starting point.
+  // Those are not the editor's changes: until the editor first clicks or
+  // types here, a change that only fills in what was not set yet moves
+  // the starting point instead of counting. (Edits in the page's frame
+  // change what is there, so they count from the first.)
   const touched = useRef(false);
   useEffect(() => {
     const touch = () => {
@@ -77,11 +99,9 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
     };
     document.addEventListener('pointerdown', touch, true);
     document.addEventListener('keydown', touch, true);
-    window.addEventListener('blur', touch);
     return () => {
       document.removeEventListener('pointerdown', touch, true);
       document.removeEventListener('keydown', touch, true);
-      window.removeEventListener('blur', touch);
     };
   }, []);
 
@@ -89,14 +109,14 @@ const ActionDock = ({ state, onUndoRedo, maxUndoLevels }) => {
     // The manager saves a snapshot only when the content differs from the
     // last one; the count follows the same rule.
     const now = JSON.stringify(formData ?? null);
-    const delta = step.current || 1;
+    const delta = step.current;
     step.current = 0;
-    if (seen.current === undefined || now === seen.current) {
-      seen.current = now;
-      return;
-    }
+    const before = seen.current;
     seen.current = now;
-    if (touched.current) setChanges((n) => Math.max(0, n + delta));
+    if (before === undefined || now === before) return;
+    if (!delta && !touched.current && onlyFills(JSON.parse(before), formData))
+      return;
+    setChanges((n) => Math.max(0, n + (delta || 1)));
   }, [formData]);
   const unsaved = canUndo ? changes : 0;
   const reviewState = useSelector((s) => s.content?.data?.review_state);
