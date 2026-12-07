@@ -152,7 +152,6 @@ body .template-edit-modal p {
 .add-new-block-popup .blocks-chooser {
   overflow: hidden auto;
   width: 420px;
-  max-width: calc(100vw - 16px);
   box-sizing: border-box;
   padding: 12px;
   border: 0;

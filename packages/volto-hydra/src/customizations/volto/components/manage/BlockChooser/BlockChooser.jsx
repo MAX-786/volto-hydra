@@ -133,10 +133,18 @@ const BlockChooser = ({
   // view; the other groups are chips that narrow the list under them to
   // one group, and "All" (the start) lists every group. They stay Volto's
   // accordion underneath, each group a title and its content.
+  // A block among the tiles is not listed again under the chips (Paper
+  // 3.2 lists what the tiles do not hold), and a group left with nothing
+  // gets no chip.
   const mostUsedGroup = groupBlocksOrder.find((item) => item.id === 'mostUsed');
+  const listedBlocks = (groupId) =>
+    filter(
+      blocksAvailable[groupId],
+      (block) => !(mostUsedGroup && block.mostUsed),
+    );
   const listedGroups = filter(
     groupBlocksOrder,
-    (item) => item.id !== 'mostUsed',
+    (item) => item.id !== 'mostUsed' && listedBlocks(item.id).length > 0,
   );
   const [activeIndex, setActiveIndex] = React.useState(ALL);
   const isOpen = (index) => activeIndex === ALL || activeIndex === index;
@@ -301,7 +309,7 @@ const BlockChooser = ({
                     duration={500}
                     height={isOpen(index) ? 'auto' : 0}
                   >
-                    {map(blocksAvailable[groupName.id], (block) => (
+                    {map(listedBlocks(groupName.id), (block) => (
                       <ButtonGroup block={block} key={block.id} />
                     ))}
                   </AnimateHeight>
