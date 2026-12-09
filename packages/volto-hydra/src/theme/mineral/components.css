@@ -2647,25 +2647,27 @@ body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-save:hov
   padding-left: 4px;
 }
 
+/* !important: the rail's menus clear every button's background and size
+ * (#toolbar .toolbar-content button), and Preferences opens in one. */
 .mineral-selection-line .mineral-swatch {
-  width: 30px;
-  height: 30px;
+  width: 30px !important;
+  height: 30px !important;
   flex-shrink: 0;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: var(--swatch);
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  background: var(--swatch) !important;
   cursor: pointer;
 }
 
 .mineral-selection-line .mineral-swatch[data-colour='#FFFFFF'] {
-  border-color: var(--color-line);
+  border-color: var(--color-line) !important;
 }
 
 .mineral-selection-line .mineral-swatch.is-on {
   box-shadow:
     0 0 0 2px var(--color-surface),
-    0 0 0 4px var(--color-ink);
+    0 0 0 4px var(--color-ink) !important;
 }
 
 .mineral-selection-line .mineral-swatch:focus-visible {

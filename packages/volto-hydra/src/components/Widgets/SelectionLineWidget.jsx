@@ -79,7 +79,7 @@ const SelectionLineWidget = (props) => {
   };
 
   return (
-    <FormFieldWrapper {...props} columns={1} className="mineral-selection-line">
+    <FormFieldWrapper {...props} className="mineral-selection-line">
       <div className="mineral-swatches" role="radiogroup" aria-label={props.title}>
         {SELECTION_SWATCHES.map(({ name, hex }) => (
           <button

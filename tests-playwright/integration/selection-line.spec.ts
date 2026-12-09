@@ -53,7 +53,11 @@ test.describe('selection line (Paper 1.5)', () => {
     await helper.navigateToView(PAGE);
 
     const field = await openPreferences(page);
+    await expect(field.getByText('Selection line', { exact: true })).toBeVisible();
     await expect(field.getByText("The line Inka draws round the block you picked.", { exact: false })).toBeVisible();
+    // Each swatch shows its colour (the rail's menus clear buttons' backgrounds).
+    await expect(field.getByRole('radio', { name: 'Orange' })).toHaveCSS('background-color', ORANGE);
+    await expect(field.getByRole('radio', { name: 'Teal' })).toHaveCSS('background-color', TEAL);
     await expect(field.getByRole('radio', { name: 'Teal' })).toHaveAttribute('aria-checked', 'true');
 
     await field.getByRole('radio', { name: 'Orange' }).click();
