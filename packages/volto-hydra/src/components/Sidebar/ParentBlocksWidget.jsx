@@ -880,16 +880,20 @@ const ParentBlockSection = ({
 const useClientLayoutEffect =
   typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
-/** How long the sidebar keeps a new selection's settings in place after it last moved. */
-const SETTLE_MS = 1000;
-/** And at most, however long its sections keep moving. */
-const SETTLE_MAX_MS = 5000;
+/**
+ * How long the sidebar keeps a new selection's settings in place after it
+ * last moved, once they and the page's form are drawn.
+ */
+const SETTLE_MS = 2000;
+/** And at most, however long its sections keep moving (or a container's settings, which have neither). */
+const SETTLE_MAX_MS = 8000;
 
 /**
  * Scroll the sidebar so the selected block's settings start right under the
  * stuck rows above them (the page's, its parents', its own), and keep them
  * there while the sidebar settles: until the author scrolls or reaches into
- * it, or until nothing in it has moved for SETTLE_MS. Returns the stop.
+ * it, or until its settings and the page's form are drawn and nothing in it
+ * has moved for SETTLE_MS (SETTLE_MAX_MS at most). Returns the stop.
  *
  * This used to poll every 100ms for up to 2s, waiting for a form or a text
  * box to appear in the settings, and scroll once when one did. So the new
@@ -938,9 +942,15 @@ export function holdSettingsInView(scroller, settings) {
     userEvents.forEach((type) => scroller.removeEventListener(type, stop));
     scroller.removeEventListener('scroll', onScroll);
   };
+  // Not before the page's own form and the block's settings are drawn: the
+  // page's form is above the settings, and on a busy machine it can come in
+  // well after them and push them out of view.
+  const drawn = () =>
+    !!settings.querySelector('form, [role="textbox"]') &&
+    !!scroller.querySelector('#sidebar-metadata form');
   const settleLater = () => {
     clearTimeout(quietTimer);
-    quietTimer = setTimeout(stop, SETTLE_MS);
+    quietTimer = setTimeout(() => (drawn() ? stop() : settleLater()), SETTLE_MS);
   };
 
   place();
