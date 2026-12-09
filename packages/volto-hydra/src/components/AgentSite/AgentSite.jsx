@@ -24,6 +24,7 @@ import {
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import { lockedBy } from './lockedBy';
 import { contentState } from './contentState';
+import { allowNextLeave } from '../Toolbar/leaving';
 
 /** A rejected action's error as an Error naming the call. */
 const failure = (what, error) => new Error(
@@ -210,6 +211,10 @@ export function siteApi(dispatch, history, token) {
      * unlocks its page, its unsaved changes are dropped).
      */
     navigate(path) {
+      // An agent leaves as it means to: an editor's unsaved changes are
+      // dropped (adminDriver's park), so the question a person is asked
+      // before leaving them (LeaveGuard) is not put to it.
+      allowNextLeave();
       history.push(path);
     },
   };
