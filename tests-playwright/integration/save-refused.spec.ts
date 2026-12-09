@@ -61,7 +61,7 @@ test.describe('a save the CMS cannot take', () => {
     await helper.navigateToEdit('/unstorable-link-page');
     await expect(helper.getIframe().locator('[data-block-uid="intro-1"]')).toBeVisible({ timeout: 15000 });
 
-    await page.locator('#toolbar-save, button:has-text("Save")').first().click();
+    await new AdminUIHelper(page).clickSave();
 
     const alert = page.getByRole('alert').filter({ hasText: "Can't save yet" });
     await expect(alert).toBeVisible({ timeout: 10000 });
@@ -93,7 +93,7 @@ test.describe('a save the CMS cannot take', () => {
     await helper.moveCursorToEnd(editor);
     await editor.pressSequentially(' edited', { delay: 10 });
 
-    await page.locator('#toolbar-save, button:has-text("Save")').first().click();
+    await new AdminUIHelper(page).clickSave();
 
     const alert = page.getByRole('alert').filter({ hasText: "wasn't saved" });
     await expect(alert).toBeVisible({ timeout: 10000 });

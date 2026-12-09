@@ -399,6 +399,7 @@ import { searchContent } from '@plone/volto/actions/search/search';
 import PageLayoutsSection from '../Sidebar/PageLayoutsSection';
 import ChildBlocksWidget from '../Sidebar/ChildBlocksWidget';
 import ParentBlocksWidget from '../Sidebar/ParentBlocksWidget';
+import { allowNextLeave } from '../Toolbar/leaving';
 import { expandSidebar } from '../Sidebar/expandSidebar';
 import {
   assignTemplate,
@@ -4157,6 +4158,9 @@ const Iframe = (props) => {
               log('INIT: iframe navigated to different page, following to view mode:', contentPath, '(raw:', event.data.currentPath, ', base:', iframeBasePath, ')');
               // Update persistedIframe BEFORE history.push so useEffect won't reload iframe
               persistedIframe = { frontendUrl: u, path: contentPath, isEdit: false };
+              // The frame asked already (the browser's "leave site?"): the
+              // editor follows it without asking again (LeaveGuard).
+              allowNextLeave();
               history.push(contentPath);
               return; // Don't send INITIAL_DATA - admin will re-render with new page
             }

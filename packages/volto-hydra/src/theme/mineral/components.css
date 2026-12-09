@@ -2254,3 +2254,384 @@ body .content-area svg[style*='#007eb1'],
 body .content-area svg[style*='rgb(0, 126, 177)'] {
   fill: var(--color-accent) !important;
 }
+
+/* ── Leaving with changes (Paper 3.7) ───────────────────────────────────────
+ * Volto's dialog, saying what is not saved: one row per change, since when.
+ * "Leave anyway" is a word in danger red on the left, away from the two
+ * pills: keep editing (safe, outlined) and save and leave (filled). */
+
+body .ui.modal.mineral-leave-dialog > .content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+body .ui.modal.mineral-leave-dialog .mineral-leave-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.mineral-change-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  margin: 0;
+  background: var(--color-line-soft);
+  list-style: none;
+  overflow: clip;
+}
+
+.mineral-change {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--color-surface-sunken);
+  gap: 10px;
+}
+
+.mineral-change-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.mineral-change-label {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mineral-change-age {
+  flex-shrink: 0;
+  color: var(--color-ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+body .ui.modal.mineral-leave-dialog > .actions {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 24px !important;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .mineral-leave-gap {
+  flex: 1 1 0;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .ui.button {
+  height: var(--control-md);
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-sm);
+  white-space: nowrap;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-anyway {
+  order: 0;
+  padding: 0 14px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-danger) !important;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-anyway:hover {
+  background: var(--color-danger-soft) !important;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-keep {
+  background: var(--color-surface-raised) !important;
+  box-shadow: inset 0 0 0 1px var(--color-line) !important;
+  color: var(--color-ink) !important;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-save {
+  background: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+}
+
+body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-save:hover {
+  background: var(--color-accent-strong) !important;
+}
+
+/* ── Save, then what happens (Paper 3.9) ────────────────────────────────────
+ * A panel beside the rail's Save: the page's state, what can happen to it
+ * after saving (radio rows; the chosen one washed in accent, with its
+ * publishing date when it publishes), and the button that does it. */
+
+.mineral-save-panel {
+  position: fixed;
+  z-index: 1001;
+  display: flex;
+  width: 360px;
+  max-height: calc(100vh - 32px);
+  flex-direction: column;
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow:
+    0 1px 2px #23282b14,
+    0 16px 40px #23282b29;
+  font-family: var(--font-ui);
+  overflow-y: auto;
+}
+
+.mineral-save-head {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 14px;
+  gap: var(--spacing-1);
+}
+
+.mineral-save-title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-xl);
+}
+
+.mineral-save-page {
+  display: flex;
+  align-items: center;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  gap: var(--spacing-2);
+  line-height: var(--leading-sm);
+}
+
+.mineral-save-page > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mineral-save-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-warning);
+}
+
+.mineral-save-dot[data-state='published'] {
+  background: var(--color-accent);
+}
+
+.mineral-save-dot[data-state='pending'] {
+  background: var(--color-info);
+}
+
+.mineral-save-choices {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 12px 12px;
+  gap: 6px;
+}
+
+.mineral-save-choices > [role='radiogroup'] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mineral-save-eyebrow {
+  padding: 6px 8px 4px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-xs);
+  text-transform: uppercase;
+}
+
+.mineral-save-choice {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  gap: var(--spacing-3);
+}
+
+.mineral-save-choice.is-chosen {
+  padding-bottom: 2px;
+  border-color: var(--color-accent-soft);
+  background: var(--color-accent-wash);
+}
+
+.mineral-save-choice.is-chosen:has(.mineral-save-date) {
+  padding-bottom: 12px;
+}
+
+.mineral-save-option {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  gap: var(--spacing-3);
+  text-align: left;
+}
+
+.mineral-save-choice:not(.is-chosen) .mineral-save-option:hover {
+  background: var(--color-surface-sunken);
+}
+
+.mineral-save-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.mineral-save-radio {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-line);
+  border-radius: 50%;
+  margin-top: 1px;
+  background: var(--color-surface-raised);
+}
+
+.mineral-save-option[aria-checked='true'] .mineral-save-radio {
+  border: 5px solid var(--color-accent);
+}
+
+.mineral-save-words {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mineral-save-label {
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+}
+
+.mineral-save-option[aria-checked='true'] .mineral-save-label {
+  color: var(--color-accent-strong);
+}
+
+.mineral-save-hint {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.mineral-save-date {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 0 40px;
+  gap: 6px;
+}
+
+.mineral-save-date-label {
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-xs);
+}
+
+.mineral-save-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mineral-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.mineral-chip.is-on {
+  border-color: var(--color-inverse);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  font-weight: var(--font-weight-semibold);
+}
+
+.mineral-chip.mineral-chip-date.is-on {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-regular);
+}
+
+.mineral-save-shortcut {
+  padding: 4px 10px 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+.mineral-save-shortcut kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.mineral-save-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--color-line-soft);
+  gap: 6px;
+}
+
+.mineral-save-foot > button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.mineral-save-foot > .mineral-save-cancel:hover {
+  background: var(--color-surface-sunken);
+}
+
+.mineral-save-foot > .mineral-save-commit {
+  padding: 8px 16px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.mineral-save-foot > .mineral-save-commit:hover {
+  background: var(--color-accent-strong);
+}

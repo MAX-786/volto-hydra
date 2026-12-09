@@ -1184,6 +1184,11 @@ class Form extends Component {
               // Form state — setState(state) wrote phantom fields), so dropping
               // them loses nothing and makes each undo map to one edit.
               state={{ formData }}
+              // Names the page's fields in the list of unsaved changes.
+              schema={this.props.schema}
+              // What was typed on the canvas reaches the form before Cancel
+              // asks whether anything is unsaved.
+              flushEdits={() => this.flushEditsRef.current?.()}
               enableHotKeys
               onUndoRedo={({ state }) => {
                 if (this.props.global) {
