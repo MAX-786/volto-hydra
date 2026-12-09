@@ -2635,3 +2635,87 @@ body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-save:hov
 .mineral-save-foot > .mineral-save-commit:hover {
   background: var(--color-accent-strong);
 }
+
+/* ── Preferences › Selection line (Paper 1.5) ─────────────────────────────
+ * Six round swatches and a hex field: the colour Inka draws over the site.
+ * The chosen swatch is ringed in ink, a gap of the surface between. */
+.mineral-selection-line .mineral-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-left: 4px;
+}
+
+.mineral-selection-line .mineral-swatch {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+.mineral-selection-line .mineral-swatch[data-colour='#FFFFFF'] {
+  border-color: var(--color-line);
+}
+
+.mineral-selection-line .mineral-swatch.is-on {
+  box-shadow:
+    0 0 0 2px var(--color-surface),
+    0 0 0 4px var(--color-ink);
+}
+
+.mineral-selection-line .mineral-swatch:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.mineral-selection-line .mineral-hex {
+  display: flex;
+  flex: 1 1 110px;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-surface-sunken);
+}
+
+.mineral-selection-line .mineral-hex:focus-within {
+  border-color: var(--color-accent);
+}
+
+.mineral-selection-line .mineral-hex.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.mineral-selection-line .mineral-hex-chip {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--swatch);
+}
+
+.mineral-selection-line .mineral-hex input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+}
+
+.mineral-selection-line .mineral-hex-error {
+  margin: 6px 0 0;
+  color: var(--color-danger);
+  font-size: 12px;
+}

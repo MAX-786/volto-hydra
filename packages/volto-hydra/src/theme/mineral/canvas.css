@@ -532,7 +532,7 @@ body .template-edit-modal p {
 /* The drop zone's dashed line, 8px inside the selected ring. */
 .empty-image-overlay:has(.empty-image-icon)::before {
   position: absolute;
-  border: 1.5px dashed var(--color-accent);
+  border: 1.5px dashed var(--inka-selection);
   border-radius: var(--radius-sm);
   content: '';
   inset: 8px;

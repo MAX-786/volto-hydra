@@ -899,6 +899,24 @@ export class Bridge {
   }
 
   /**
+   * The editor's selection colour (Preferences › Selection line), for the
+   * chrome this page draws itself: the drop line, the drag ghost's ring, the
+   * resize box. Kept as --inka-selection on this page's root, a name no site
+   * uses; anything not a hex colour puts back Inka's teal.
+   *
+   * @param {string|null} colour - '#RRGGBB', or null for the default
+   */
+  applySelectionColour(colour) {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    if (typeof colour === 'string' && /^#[0-9a-f]{6}$/i.test(colour)) {
+      root.style.setProperty('--inka-selection', colour);
+    } else {
+      root.style.removeProperty('--inka-selection');
+    }
+  }
+
+  /**
    * Central method for receiving form data from Admin UI.
    * Sets both formData and lastReceivedFormData for echo detection.
    * All incoming data (INITIAL_DATA, FORM_DATA) should use this.
@@ -2178,7 +2196,7 @@ export class Bridge {
       growthBox.className = 'volto-hydra-edge-growth';
       Object.assign(growthBox.style, {
         position: 'fixed',
-        background: 'rgba(0, 126, 177, 0.08)',
+        background: 'color-mix(in srgb, var(--inka-selection, #2F7F73) 8%, transparent)',
         zIndex: '10000',
         pointerEvents: 'none',
         display: 'none',
@@ -2198,8 +2216,8 @@ export class Bridge {
         position: 'fixed',
         left: `${r.left}px`, top: `${r.top}px`,
         width: `${r.width}px`, height: `${r.height}px`,
-        background: 'rgba(0, 126, 177, 0.15)',
-        outline: '2px dashed rgba(0, 126, 177, 0.6)',
+        background: 'color-mix(in srgb, var(--inka-selection, #2F7F73) 15%, transparent)',
+        outline: '2px dashed color-mix(in srgb, var(--inka-selection, #2F7F73) 60%, transparent)',
         outlineOffset: '-2px',
         zIndex: '10000', pointerEvents: 'none',
       });
@@ -2264,7 +2282,7 @@ export class Bridge {
         growthBox.style.height = `${Math.max(0, bottom - top)}px`;
         const moving = edge === 'top' ? 'borderTopWidth' : 'borderBottomWidth';
         growthBox.style[moving] = valid ? '6px' : '1px';
-        growthBox.style.borderColor = '#007eb1';
+        growthBox.style.borderColor = 'var(--inka-selection, #2F7F73)';
         growthBox.style.borderStyle = 'solid';
       } else {
         const left = Math.min(edge === 'left' ? endCoord : cRect.right,
@@ -2277,12 +2295,12 @@ export class Bridge {
         growthBox.style.width = `${Math.max(0, right - left)}px`;
         const moving = edge === 'left' ? 'borderLeftWidth' : 'borderRightWidth';
         growthBox.style[moving] = valid ? '6px' : '1px';
-        growthBox.style.borderColor = '#007eb1';
+        growthBox.style.borderColor = 'var(--inka-selection, #2F7F73)';
         growthBox.style.borderStyle = 'solid';
       }
       // Visually distinguish expel from absorb.
       growthBox.style.background = dragKindIsExpel
-        ? 'rgba(220, 53, 69, 0.06)' : 'rgba(0, 126, 177, 0.08)';
+        ? 'rgba(220, 53, 69, 0.06)' : 'color-mix(in srgb, var(--inka-selection, #2F7F73) 8%, transparent)';
       growthBox.style.display = 'block';
     };
 
@@ -4791,6 +4809,8 @@ export class Bridge {
               this.setFormDataFromAdmin(e.data.data, 'INITIAL_DATA', e.data.blockPathMap);
               // Static conversion graph for convert-reachable drop spots (drag).
               if (e.data.conversionMap) this.conversionMap = e.data.conversionMap;
+              // The editor's selection colour, for what this page draws itself.
+              this.applySelectionColour(e.data.selectionColour);
 
               // Store Slate configuration for keyboard shortcuts and toolbar
               this.slateConfig = e.data.slateConfig || { hotkeys: {}, toolbarButtons: [] };
@@ -5195,6 +5215,8 @@ export class Bridge {
               }
             }
           }
+        } else if (event.data.type === 'SELECTION_COLOUR') {
+          this.applySelectionColour(event.data.colour);
         } else if (event.data.type === 'SLASH_MENU_CLOSED') {
           // Admin closed the slash menu (user selected a block type or dismissed)
           log('Received SLASH_MENU_CLOSED');
@@ -11385,7 +11407,7 @@ export class Bridge {
           opacity: '0.96',
           borderRadius: '10px',
           overflow: 'hidden',
-          boxShadow: '0 0 0 2px #2F7F73, 0 12px 32px #23282B47',
+          boxShadow: '0 0 0 2px var(--inka-selection, #2F7F73), 0 12px 32px #23282B47',
           ...(clear ? { backgroundColor: getComputedStyle(document.body).backgroundColor || '#fff' } : {}),
         });
       }
@@ -11675,7 +11697,7 @@ export class Bridge {
             if (!shade) {
               shade = document.createElement('div');
               shade.className = 'volto-hydra-drop-shade';
-              shade.style.cssText = 'position:absolute;background:rgba(47,127,115,0.08);border:1.5px dashed #2F7F73;border-radius:12px;pointer-events:none;z-index:9998;';
+              shade.style.cssText = 'position:absolute;background:color-mix(in srgb, var(--inka-selection, #2F7F73) 8%, transparent);border:1.5px dashed var(--inka-selection, #2F7F73);border-radius:12px;pointer-events:none;z-index:9998;';
               document.body.appendChild(shade);
             }
             const shadeRect = emptyShadeEl.getBoundingClientRect();
@@ -11792,7 +11814,7 @@ export class Bridge {
             Object.assign(dropIndicator.style, {
               left: `${indicatorPos}px`, top: `${rect.top + window.scrollY}px`,
               width: `${indicatorSize}px`, height: `${rect.height}px`,
-              borderTop: 'none', borderLeft: '3px solid #2F7F73', borderRadius: '0', display: 'block'
+              borderTop: 'none', borderLeft: '3px solid var(--inka-selection, #2F7F73)', borderRadius: '0', display: 'block'
             });
             dropIndicator.dataset.axis = 'x';
           } else {
@@ -11804,7 +11826,7 @@ export class Bridge {
             Object.assign(dropIndicator.style, {
               top: `${indicatorPos}px`, left: `${rect.left}px`,
               width: `${rect.width}px`, height: `${indicatorSize}px`,
-              borderLeft: 'none', borderTop: '3px solid #2F7F73', borderRadius: '0', display: 'block'
+              borderLeft: 'none', borderTop: '3px solid var(--inka-selection, #2F7F73)', borderRadius: '0', display: 'block'
             });
             dropIndicator.dataset.axis = 'y';
           }
@@ -15690,7 +15712,7 @@ export class Bridge {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #2F7F73;
+          background: var(--inka-selection, #2F7F73);
         }
         .volto-hydra-drop-indicator[data-axis='y']::before { top: -5.5px; left: -4px; }
         .volto-hydra-drop-indicator[data-axis='y']::after { top: -5.5px; right: -4px; }

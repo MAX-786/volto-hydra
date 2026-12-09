@@ -138,6 +138,11 @@
   --color-accent-strong: #1f5c53;
   --color-accent-soft: #dcebe6;
   --color-accent-wash: #f1f7f5;
+  /* What Inka draws over the site (selected ring, add button, resize
+   * handles): the editor's own pick in Preferences › Selection line, set on
+   * the root by utils/selectionColour.js; the accent until they pick one. */
+  --inka-selection: var(--color-accent);
+  --inka-selection-ink: var(--color-on-accent);
   --color-on-accent: #ffffff;
   --color-danger: #b4432f;
   --color-danger-soft: #f6e3dd;

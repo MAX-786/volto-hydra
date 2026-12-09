@@ -400,6 +400,10 @@ import PageLayoutsSection from '../Sidebar/PageLayoutsSection';
 import ChildBlocksWidget from '../Sidebar/ChildBlocksWidget';
 import ParentBlocksWidget from '../Sidebar/ParentBlocksWidget';
 import { allowNextLeave } from '../Toolbar/leaving';
+import {
+  readSelectionColour,
+  SELECTION_EVENT,
+} from '../../utils/selectionColour';
 import { expandSidebar } from '../Sidebar/expandSidebar';
 import {
   assignTemplate,
@@ -3104,6 +3108,7 @@ const Iframe = (props) => {
                 blockPathMap: stripBlockPathMapForPostMessage(resendBlockPathMap),
                 conversionMap: getConversionMap(config.blocks.blocksConfig),
                 selectedBlockUid: selectedBlock,
+                selectionColour: readSelectionColour(),
                 slateConfig: {
                   hotkeys: config.settings.slate?.hotkeys || {},
                   toolbarButtons,
@@ -4935,6 +4940,7 @@ const Iframe = (props) => {
             blockPathMap: stripBlockPathMapForPostMessage(blockPathMap),
             conversionMap: getConversionMap(config.blocks.blocksConfig),
             selectedBlockUid: selectedBlock,
+            selectionColour: readSelectionColour(),
             slateConfig: { hotkeys: config.settings.slate?.hotkeys || {}, toolbarButtons },
           }, origin);
           pendingInitialDataRef.current = null;
@@ -5039,6 +5045,7 @@ const Iframe = (props) => {
           blockPathMap: stripBlockPathMapForPostMessage(blockPathMap),
           conversionMap: getConversionMap(config.blocks.blocksConfig),
           selectedBlockUid: selectedBlock,
+          selectionColour: readSelectionColour(),
           slateConfig: { hotkeys: config.settings.slate?.hotkeys || {}, toolbarButtons },
         }, origin);
         pendingInitialDataRef.current = null;
@@ -6173,6 +6180,20 @@ const Iframe = (props) => {
     postTemplateEditMode(nextEdit);
   };
 
+  // The selection colour changed in Preferences: the frame draws its own
+  // chrome (drop line, drag ghost), so it is told too.
+  useEffect(() => {
+    const onColour = (event) => {
+      if (!iframeOriginRef.current) return;
+      document.getElementById('previewIframe')?.contentWindow?.postMessage(
+        { type: 'SELECTION_COLOUR', colour: event.detail },
+        iframeOriginRef.current,
+      );
+    };
+    window.addEventListener(SELECTION_EVENT, onColour);
+    return () => window.removeEventListener(SELECTION_EVENT, onColour);
+  }, []);
+
   // Show or hide a block's empty optional fields on the canvas (#296, #765).
   // Hydra owns which blocks are revealed — it's edit state that must never reach
   // formData — so the admin sends the intent and reads the result back off
@@ -6789,9 +6810,9 @@ const Iframe = (props) => {
               top: `${iframeRect.top + rect.top - 2}px`,
               width: `${rect.width + 4}px`,
               height: `${rect.height + 4}px`,
-              // Mineral: the selected ring, 2px accent, radius 12.
+              // Mineral: the selected ring, 2px in the selection colour, radius 12.
               background: 'transparent',
-              border: '2px solid var(--color-accent)',
+              border: '2px solid var(--inka-selection)',
               borderRadius: 12,
               pointerEvents: 'none',
               zIndex: 1,
@@ -6816,13 +6837,12 @@ const Iframe = (props) => {
               top: `${iframeTop + blockUI.rect.top - 2}px`,
               width: `${blockUI.rect.width + 4}px`,
               height: `${blockUI.rect.height + 4}px`,
-              // Mineral: selected is a 2px accent ring (radius 12) on the accent wash
-              // (multiplied, so the block's own colours show through), the same
-              // while typing (Paper 3.1); the field being typed in is marked by
-              // the soft underline below.
-              background: 'var(--color-accent-wash)',
-              mixBlendMode: 'multiply',
-              border: '2px solid var(--color-accent)',
+              // Mineral: selected is a 2px ring (radius 12) in the editor's
+              // selection colour, and nothing else: no fill, so the block keeps
+              // its own colours (Paper 1.5, "Selection line"). The same while
+              // typing; the field being typed in is marked by the underline below.
+              background: 'transparent',
+              border: '2px solid var(--inka-selection)',
               borderRadius: 12,
               transition: 'border-color var(--motion-outline) var(--ease-out)',
               pointerEvents: 'none',
@@ -6839,7 +6859,7 @@ const Iframe = (props) => {
                 width: `${blockUI.focusedFieldRect.width}px`,
                 height: '2px',
                 borderRadius: 2,
-                background: 'var(--color-accent-soft)',
+                background: 'color-mix(in srgb, var(--inka-selection) 40%, transparent)',
                 pointerEvents: 'none',
                 zIndex: 2,
               }}
@@ -6865,7 +6885,7 @@ const Iframe = (props) => {
           const isVertical = edge === 'top' || edge === 'bottom';
           const base = {
             position: 'fixed',
-            background: 'color-mix(in srgb, var(--color-accent) 35%, transparent)',
+            background: 'color-mix(in srgb, var(--inka-selection) 35%, transparent)',
             pointerEvents: 'none',
             zIndex: 2,
           };
@@ -6930,8 +6950,8 @@ const Iframe = (props) => {
                 width: '24px',
                 height: '24px',
                 borderRadius: '4px',
-                border: `2px solid ${isChecked ? 'var(--color-accent)' : 'var(--color-ink-faint)'}`,
-                background: isChecked ? 'var(--color-accent)' : 'var(--color-surface-raised)',
+                border: `2px solid ${isChecked ? 'var(--inka-selection)' : 'var(--color-ink-faint)'}`,
+                background: isChecked ? 'var(--inka-selection)' : 'var(--color-surface-raised)',
                 cursor: 'pointer',
                 zIndex: 10,
                 display: 'flex',
@@ -7269,12 +7289,12 @@ const Iframe = (props) => {
                 zIndex: 10,
                 width: '30px',
                 height: '30px',
-                // Mineral: an accent circle with a soft accent glow.
+                // Mineral: a circle in the selection colour with a soft glow.
                 boxSizing: 'border-box',
-                background: 'var(--color-accent)',
-                color: 'var(--color-on-accent)',
+                background: 'var(--inka-selection)',
+                color: 'var(--inka-selection-ink)',
                 border: 'none',
-                boxShadow: '0 4px 10px color-mix(in srgb, var(--color-accent) 30%, transparent)',
+                boxShadow: '0 4px 10px color-mix(in srgb, var(--inka-selection) 30%, transparent)',
                 borderRadius: '50%',
                 cursor: 'pointer',
                 display: 'flex',

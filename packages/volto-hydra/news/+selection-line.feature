@@ -1,0 +1,1 @@
+The selected block is marked by a line only, no fill, so the block keeps its own colours. Each editor picks the line's colour in Preferences › Selection line (six swatches or a hex colour, kept per browser); the add button, resize handles, drop line and drag ghost follow it.
