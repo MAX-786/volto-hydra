@@ -1,6 +1,7 @@
 import React from 'react';
 import { getURlsFromEnv } from '../../utils/getSavedURLs';
 import getDomainInitials from '../../utils/getDomainInitials';
+import InkaMark from '../InkaMark';
 
 /**
  * The left half of the sign-in screens (Paper "1.1 Login" to "1.4"): the
@@ -17,7 +18,7 @@ const AuthAside = () => {
     <div className="mineral-login-aside">
       <h2 className="mineral-login-brand">
         <span className="mineral-login-mark" aria-hidden="true">
-          i
+          <InkaMark size={26} />
         </span>
         <a href="https://inka.sh">Inka</a>
         {siteNames.length > 0 && (
