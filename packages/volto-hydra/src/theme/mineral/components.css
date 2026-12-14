@@ -2379,6 +2379,7 @@ body .ui.modal.mineral-leave-dialog > .actions .ui.button.mineral-leave-save:hov
   z-index: 1001;
   display: flex;
   width: 360px;
+  max-width: calc(100vw - 16px);
   max-height: calc(100vh - 32px);
   flex-direction: column;
   border: 1px solid var(--color-line-soft);

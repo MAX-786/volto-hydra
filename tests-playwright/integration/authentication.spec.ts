@@ -215,7 +215,9 @@ test.describe('Authentication and Access Control', () => {
     // Drawn as a mask in the accent: no text, and the mark's own drawing.
     expect(mark.content).toMatch(/^(""|'')$/);
     expect(mark.mask).toContain('svg');
-    expect(decodeURIComponent(mark.mask)).toContain('M16 2.6 V29.4');
+    // The mark's centre cross, as written (V29.4) or as the production build
+    // minifies it (v26.8).
+    expect(decodeURIComponent(mark.mask)).toMatch(/M16 2\.6 ?(V29\.4|v26\.8)/);
     expect(mark.width).toBe('40px');
   });
 

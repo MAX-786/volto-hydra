@@ -13,7 +13,13 @@
  * Ctrl+S still saves at once and leaves the state as it is, and a page with
  * no workflow, or none this author may move, saves at once too.
  */
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { defineMessages, useIntl } from 'react-intl';
 import { useDispatch, useStore } from 'react-redux';
@@ -118,7 +124,7 @@ const SavePanel = ({ changesNow, flush, title }) => {
       event.preventDefault();
       event.stopPropagation();
       const rect = button.getBoundingClientRect();
-      setPlace({ top: rect.top, left: rect.right + 12 });
+      setPlace({ anchor: rect, top: rect.top, left: rect.right + 12 });
       setChoice(KEEP);
       setWhen(null);
       setCount(latest.current().length);
@@ -152,6 +158,34 @@ const SavePanel = ({ changesNow, flush, title }) => {
       document.removeEventListener('pointerdown', onDown, true);
     };
   }, [open]);
+
+  // The panel stays on screen. Beside Save when there is room (the rail on
+  // the left); else on Save's other side (the tablet's rail on the right);
+  // else above it (the phone's rail along the bottom). Measured once drawn.
+  useLayoutEffect(() => {
+    const el = panel.current;
+    const anchor = place?.anchor;
+    if (!open || !el || !anchor) return;
+    const gap = 12;
+    const edge = 8;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    let { left, top } = { left: anchor.right + gap, top: anchor.top };
+    if (left + w > vw - edge) {
+      left = anchor.left - gap - w;
+      if (left < edge) {
+        left = anchor.left + anchor.width / 2 - w / 2;
+        top = anchor.top - gap - h;
+      }
+    }
+    left = Math.max(edge, Math.min(left, vw - w - edge));
+    top = Math.max(edge, Math.min(top, vh - h - edge));
+    if (left !== place.left || top !== place.top) {
+      setPlace({ anchor, left, top });
+    }
+  }, [open, place]);
 
   // Opening puts the focus on the choice already made, for the keyboard.
   useEffect(() => {
