@@ -337,7 +337,7 @@ import { createPortal, flushSync } from 'react-dom';
 import { usePopper } from 'react-popper';
 import { useSelector, useDispatch } from 'react-redux';
 import { getURlsFromEnv } from '../../utils/getSavedURLs';
-import { newTemplateSettings } from '../../utils/newTemplateSettings';
+import { templateKinds } from '../../utils/newTemplateSettings';
 import { setSidebarTab } from '@plone/volto/actions';
 import blockSVG from '@plone/volto/icons/block.svg';
 import columnAfterSVG from '@plone/volto/icons/column-after.svg';
@@ -1737,8 +1737,8 @@ const Iframe = (props) => {
     );
     try {
       if (template._isNew) {
-        // New template: POST to parent folder so Plone creates it (as the type
-        // Make template gave it, newTemplateSettings) and
+        // New template: POST to parent folder so Plone creates it (as the type,
+        // and with the fields, of the kind Make template made: templateKinds) and
         // populates server-side fields (UID, created, …). The id goes in the body
         // so Plone keeps our slug instead of deriving one from the title.
         const lastSlash = templateId.lastIndexOf('/');
@@ -1748,6 +1748,7 @@ const Iframe = (props) => {
         await assertCanAddTo(api, parentFolder);
         await api.post(parentFolder, {
           data: {
+            ...template._newFields,
             '@type': template['@type'],
             id,
             title: template.title || id,
@@ -1757,6 +1758,7 @@ const Iframe = (props) => {
         });
         // Mutate in place so the cached reference stays valid; next save PATCHes.
         delete template._isNew;
+        delete template._newFields;
         rememberStored(templateId, template);
       } else {
         await api.patch(templateId, {
@@ -2020,7 +2022,7 @@ const Iframe = (props) => {
             }
           }
           templateCacheRef.current[templateId] = template._isNew
-            ? { ...updatedTemplate, _isNew: true }
+            ? { ...updatedTemplate, _isNew: true, _newFields: template._newFields }
             : updatedTemplate;
           // A new template (Make template) is created at the id its Short name
           // gives it, and the page's references follow it there.
@@ -6092,23 +6094,18 @@ const Iframe = (props) => {
     };
   };
 
-  // "Make Template": the block becomes a new template, unlocked for editing.
-  const makeTemplate = (blockId) => {
+  // "Make <kind>": the block becomes a new template of one of the kinds the
+  // frontend offers (templateKinds), unlocked for editing.
+  const makeTemplate = (blockId, kind) => {
     // Create a new template from the selected block
     const blockData = getBlockById(properties, iframeSyncState.blockPathMap, blockId);
     if (!blockData) return;
 
-    // Generate a unique template ID and instance ID. The folder it
-    // starts in and its content type are the deployment's settings
-    // (newTemplateSettings); the user can save it elsewhere via the
-    // sidebar 'folder' field after creation.
-    let settings;
-    try {
-      settings = newTemplateSettings();
-    } catch (e) {
-      toast.error(<Toast error title="Couldn't make a template" content={e.message} />);
-      return;
-    }
+    // Generate a unique template ID and instance ID. The folder it starts
+    // in, its content type and any other fields are the kind's, as the
+    // frontend sent them; the user can save it elsewhere via the sidebar
+    // 'folder' field after creation.
+    const settings = kind;
     const templateCount = Object.values(properties.blocks || {})
       .filter(b => instanceOf(b) === templateIdOf(b))
       .length;
@@ -6150,6 +6147,8 @@ const Iframe = (props) => {
       },
       'blocks_layout': { items: [blockId] },
       _isNew: true,
+      // The kind's other fields, sent when it is created (persistTemplateDoc).
+      _newFields: settings.fields,
     };
 
     // Update Redux
@@ -6269,7 +6268,10 @@ const Iframe = (props) => {
       // once it is unlocked, may remove it.
       isFixed: !!pathInfo?.isFixed && !editingTemplate,
       isInTemplate: !!templateIdOf(block),
-      onMakeTemplate: () => makeTemplate(blockId),
+      makeTemplateKinds: templateKinds(config.settings).map((kind) => ({
+        title: kind.title,
+        onMake: () => makeTemplate(blockId, kind),
+      })),
       isTemplateInstance: canEditTemplate,
       isEditingTemplate: editingTemplate,
       // Locked: a block of the template opens it; the template itself, already

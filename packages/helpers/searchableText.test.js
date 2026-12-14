@@ -63,6 +63,35 @@ const schemas = {
       },
     },
   },
+  quiz: {
+    properties: {
+      questions: { widget: 'object_list', idField: 'field_id', typeField: 'field_type' },
+    },
+  },
+  choice: {
+    searchableFields: ['label', 'options'],
+    properties: {
+      label: { type: 'string' },
+      options: {
+        type: 'array',
+        multilingual_options: { labels: 'labelled', switch: 'labelled_on' },
+      },
+      labelled: {
+        widget: 'object_list',
+        schema: {
+          properties: {
+            label: { type: 'string' },
+            value: { type: 'string', multilingual_options: { language_independent: true } },
+          },
+        },
+      },
+      labelled_on: { type: 'boolean' },
+    },
+  },
+  tags: {
+    searchableFields: ['words'],
+    properties: { words: { type: 'array', multilingual_options: { labels: 'named' } } },
+  },
   inObject: {
     properties: {
       box: { widget: 'object', schema: { properties: { items: { widget: 'blocks_layout' } } } },
@@ -355,6 +384,140 @@ describe('the HTML: each field marked with its path, for a translator', () => {
     expect(htmlOf({ '@type': 'pdf', file: [{ '@id': '/files/report', title: 'Annual report' }] })).toBe(
       '<div data-field="file" data-format="reference" translate="no">Annual report</div>',
     );
+  });
+});
+
+describe('the HTML names every container in the block: a guide to its ids', () => {
+  /**
+   * A translation's blocks are copies, each under a new id at every depth (Inka's Translate,
+   * cloneBlocksForTranslation). A backend that writes translations has no schema, so the
+   * search text names each container whose items have ids, with or without words: a region's
+   * holder (`data-regions`: the object holding `blocks` and `blocks_layout`, every list in the
+   * layout naming keys of `blocks`), and an object list (`data-list`, keyed by `data-id-field`).
+   * A child the indexer visits carries its own.
+   */
+  const guide = (html) => [...html.matchAll(/<div (data-regions|data-list)="([^"]*)"(?: data-id-field="([^"]*)")?><\/div>/g)]
+    .map(([, kind, at, idField]) => (kind === 'data-list' ? `list ${at} by ${idField}` : `regions ${at}`));
+
+  test('object lists at any depth, each with the field its items are keyed by', () => {
+    const html = htmlOf({
+      '@type': 'table',
+      table: {
+        rows: [
+          { key: 'r1', cells: [{ key: 'c1', '@type': 'tableHeaderCell', value: slate('Header') }] },
+          { key: 'r2', cells: [{ key: 'c2', '@type': 'tableCell', blocks: [{ '@id': 's', '@type': 'slate', value: slate('Cell') }] }] },
+        ],
+      },
+    });
+    expect(guide(html)).toEqual([
+      'list table/rows by key',
+      'list table/rows/0/cells by key',
+      'list table/rows/1/cells by key',
+      'list table/rows/1/cells/0/blocks by @id',
+    ]);
+  });
+
+  test('a list whose items have no words is named too', () => {
+    const html = htmlOf({ '@type': 'form', subblocks: [{ field_id: 'f1' }] });
+    expect(guide(html)).toEqual(['list subblocks by field_id']);
+    expect(htmlText(html)).toBe('');
+  });
+
+  test('regions the indexer visits: the block\'s own, and data\'s', () => {
+    expect(guide(htmlOf({
+      '@type': 'section',
+      title: 'Jobs',
+      blocks: { c: { '@type': 'card', title: 'Its own' } },
+      blocks_layout: { items: ['c'], aside: [] },
+    }))).toEqual(['regions ']);
+    expect(guide(htmlOf({
+      '@type': 'accordion',
+      data: { blocks: { p: { '@type': 'panel', title: 'P' } }, blocks_layout: { items: ['p'] } },
+    }))).toEqual(['regions data']);
+  });
+
+  test('a region it doesn\'t visit, and what its blocks hold, at their keys', () => {
+    const html = htmlOf({
+      '@type': 'inObject',
+      box: {
+        blocks: {
+          s: {
+            '@type': 'section',
+            blocks: { f: { '@type': 'form', subblocks: [{ field_id: 'f1' }] } },
+            blocks_layout: { items: ['f'] },
+          },
+        },
+        blocks_layout: { items: ['s'] },
+      },
+    });
+    expect(guide(html)).toEqual([
+      'regions box',
+      'regions box/blocks/s',
+      'list box/blocks/s/blocks/f/subblocks by field_id',
+    ]);
+  });
+
+  test('a block with no words and children has a guide and nothing else', () => {
+    const page = withSearchableText(pageOf({
+      b: { '@type': 'section', blocks: { c: { '@type': 'empty' } }, blocks_layout: { items: ['c'] } },
+    }), { ...options, format: 'html' });
+    expect(page.blocks.b.searchableText).toBe('<div data-regions=""></div>');
+    expect(read(page.blocks.b)).toBe('');
+  });
+
+  test('a block with no containers has none', () => {
+    expect(htmlOf({ '@type': 'card', title: 'T' })).toBe('<div data-field="title">T</div>');
+  });
+
+  test('plain text has no guide', () => {
+    expect(stored({ '@type': 'form', title: 'T', subblocks: [{ field_id: 'f1' }] }, 'text')).toBe('T');
+  });
+});
+
+describe('a list of values: its words are labels in a translation', () => {
+  /**
+   * A list of strings can be both what people read and what is stored (a form's plain options:
+   * each is the answer it submits). Its schema says so with `multilingual_options.labels`: the
+   * field its translation's labels go in, an object list of `{ label, value }`, and optionally
+   * `switch`, a field turned on to use them. The HTML says so for a backend with no schema, in
+   * additional attributes on each word's field, as `data-format` says how a field is read:
+   * `data-labels` and `data-switch`, their paths written as `data-field`'s. The translation
+   * keeps the list, so what it stores is the same in every language.
+   */
+  const question = (more) => ({
+    '@type': 'quiz',
+    questions: [{ field_id: 'q1', field_type: 'choice', label: 'Can we call?', ...more }],
+  });
+
+  test('each word says where its labels go and what turns them on', () => {
+    const labelled = ' data-labels="questions/0/labelled" data-switch="questions/0/labelled_on"';
+    expect(htmlOf(question({ options: ['Yes', 'No'] }))).toBe(
+      '<div data-list="questions" data-id-field="field_id"></div>'
+      + '<div data-field="questions/0/label">Can we call?</div>'
+      + `<div data-field="questions/0/options/0"${labelled}>Yes</div>`
+      + `<div data-field="questions/0/options/1"${labelled}>No</div>`,
+    );
+  });
+
+  test('with no switch declared, none is named', () => {
+    expect(htmlOf({ '@type': 'tags', words: ['Red'] })).toBe(
+      '<div data-field="words/0" data-labels="named">Red</div>',
+    );
+  });
+
+  test('its labels already in use are words like any other, the list not marked', () => {
+    const html = htmlOf(question({
+      showing: 'labelled',
+      options: ['Yes'],
+      labelled_on: true,
+      labelled: [{ label: 'Yes please', value: 'yes' }],
+    }));
+    expect(html).not.toContain('data-labels');
+    expect(html).toContain('Yes please');
+  });
+
+  test('plain text is the words alone', () => {
+    expect(stored({ '@type': 'tags', words: ['Red'] }, 'text')).toBe('Red');
   });
 });
 

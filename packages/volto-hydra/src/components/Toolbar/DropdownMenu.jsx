@@ -60,7 +60,7 @@ const DropdownMenu = ({
   onUnwrap, // Handler for unwrap: () => void
   isFixed = false, // Template blocks that can't be moved/deleted
   isInTemplate = false, // Whether block is already part of a template
-  onMakeTemplate, // Handler for "Make Template" action
+  makeTemplateKinds = [], // [{ title, onMake }]: one "Make …" item per kind of template the frontend offers (templateKinds)
   isTemplateInstance = false, // This block is a top-level template instance (host)
   isEditingTemplate = false, // Currently editing this template
   onToggleTemplateEdit = null, // Toggle template edit mode for this instance: () => void
@@ -326,10 +326,11 @@ const DropdownMenu = ({
           the option is intentionally hidden for template content rather than
           producing a template with dangling foreign references. To fork a template,
           edit it in place instead. */}
-      {onMakeTemplate && !isInTemplate && !isFixed && (
-        <>
+      {!isInTemplate && !isFixed && makeTemplateKinds.map((kind) => (
+        <React.Fragment key={kind.title}>
           <div
             className="volto-hydra-dropdown-item"
+            data-template-kind={kind.title}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -342,11 +343,11 @@ const DropdownMenu = ({
             onMouseLeave={(e) => (e.target.style.background = 'transparent')}
             onClick={() => {
               onClose();
-              onMakeTemplate();
+              kind.onMake();
             }}
           >
             <Icon name={templateSVG} size="18px" />
-            Make Template
+            Make {kind.title}
           </div>
           <div
             style={{
@@ -355,8 +356,8 @@ const DropdownMenu = ({
               margin: '0 10px',
             }}
           />
-        </>
-      )}
+        </React.Fragment>
+      ))}
       {/* Wrap selected blocks in a container — opens BlockChooser overlay
           filtered to compatible container types. Visible during multi-select. */}
       {onOpenWrapChooser && canWrap && (
