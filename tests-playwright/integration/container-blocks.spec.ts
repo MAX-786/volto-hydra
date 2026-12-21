@@ -963,7 +963,10 @@ test.describe('Hierarchical Sidebar', () => {
     await expect(sidebarParents).toBeVisible({ timeout: 5000 });
 
     // Find all title input fields in the parent blocks sidebar
-    // Each parent block (Columns, Column) should have a title field
+    // Each parent block (Columns, Column) should have a title field, once its
+    // settings are open (a parent's start closed).
+    await helper.openParentSettings(/^Columns$/);
+    await helper.openParentSettings(/^Column$/);
     // Wait for at least 2 title fields to appear (may take time on nuxt)
     const parentTitleInputs = sidebarParents.locator(
       'input[name="title"], .field-wrapper-title input',
@@ -2218,6 +2221,28 @@ test.describe('Container Block Drag and Drop', () => {
     await helper.clickContainerBlockInIframe('grid-cell-1', { waitForToolbar: false });
     await helper.waitForSidebarCurrentBlock('Teaser');
 
+    // A drag is driven in viewport coordinates, and boundingBox() will hand
+    // out a box that is scrolled off the top of it without complaining. When
+    // the row sits at the very edge, the "centre of grid-cell-2" lands on the
+    // toolbar instead of the cell, and the indicator computed for it comes
+    // back horizontal: wide and short, which fails the shape asserted below.
+    // That is what happened on CI, where the trace has the move going to
+    // y=68. So put both ends of the drag where they can actually be hit.
+    const gridCell2 = iframe.locator('[data-block-uid="grid-cell-2"]');
+    // Not scrollIntoViewIfNeeded(), and not a bare toBeInViewport(): "needed"
+    // means no part of it is showing, and the assertion passes on a sliver, so
+    // a cell hanging half off the top satisfies both and nothing moves. Only
+    // asking for the whole of it reproduces as a failure and then fixes.
+    await gridCell2.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(
+      gridCell1,
+      'all of the cell being dragged is on screen',
+    ).toBeInViewport({ ratio: 1 });
+    await expect(
+      gridCell2,
+      'all of the cell it is dragged onto is on screen',
+    ).toBeInViewport({ ratio: 1 });
+
     // Start dragging
     const dragHandle = await helper.getDragHandle();
     const handleBox = await dragHandle.boundingBox();
@@ -2230,7 +2255,6 @@ test.describe('Container Block Drag and Drop', () => {
     await page.mouse.down();
 
     // Move to grid-cell-2 (sibling in horizontal layout)
-    const gridCell2 = iframe.locator('[data-block-uid="grid-cell-2"]');
     const cell2Box = await gridCell2.boundingBox();
     expect(cell2Box).not.toBeNull();
 
@@ -4300,8 +4324,11 @@ test.describe('Multi-Container Field Operations', () => {
     await helper.clickBlockInIframe('facet-type');
     const sidebar = page.locator('.sidebar-container');
     // Confirm the facet's sidebar is up before escape (Title field is on
-    // checkboxFacet's schema).
-    await expect(sidebar.getByLabel('Title').first()).toBeVisible({ timeout: 5_000 });
+    // checkboxFacet's schema). In its own settings: the page has a Title too,
+    // and getByLabel found only the page's (the block's label is not linked).
+    await expect(
+      page.locator('#sidebar-properties .field-wrapper-title input').first(),
+    ).toBeVisible({ timeout: 5_000 });
 
     // Escape → search parent. Search block has the Headline field which
     // facet children don't have.
@@ -4326,9 +4353,9 @@ test.describe('Multi-Container Field Operations', () => {
     // Press Escape to navigate to parent (columns)
     await helper.escapeToParent();
 
-    // Verify the columns block is now selected - Title field should be editable
-    const sidebar = page.locator('.sidebar-container');
-    await expect(sidebar.getByLabel('Title')).toBeVisible();
+    // Verify the columns block is now selected - its Title field editable
+    await helper.waitForSidebarCurrentBlock('Columns');
+    await expect(page.locator('#sidebar-properties .field-wrapper-title input')).toBeVisible();
   });
 
   test('clicking block in sidebar ChildBlocksWidget selects it in iframe', async ({
@@ -4354,7 +4381,8 @@ test.describe('Multi-Container Field Operations', () => {
 
     // Wait for sidebar to show columns block with child blocks widget
     const sidebar = page.locator('.sidebar-container');
-    await expect(sidebar.getByLabel('Title')).toBeVisible();
+    await helper.waitForSidebarCurrentBlock('Columns');
+    await expect(page.locator('#sidebar-properties .field-wrapper-title input')).toBeVisible();
 
     // ChildBlocksWidget lists each column child as a row button. Click
     // the first Column entry — col-1 — to navigate sidebar focus.
