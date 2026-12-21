@@ -1,13 +1,28 @@
 /**
- * Volto's Personal Preferences, with Inka's Selection line under the language
- * (Paper 1.5): the colour of the line drawn round the block the editor picked.
- * That one is kept per browser and applied as it is chosen
- * (SelectionLineWidget); Save keeps the language as before.
+ * HYDRA: forked for TWO things, both about the one language choice that is
+ * the editor's own to make.
+ *
+ * 1. The language field in the toolbar's own panel is the ONLY place in the
+ *    admin where a language change is a preference rather than a side effect
+ *    of reading content, so it is the only one allowed to move the admin's
+ *    language. It says so by dispatching a marked action, which the store
+ *    middleware lets through; every other `changeLanguage` in Volto is
+ *    dropped there (see middleware/adminLanguage.js, which explains why).
+ *
+ * 2. The choices are the languages this admin ships the words for, not every
+ *    language Volto knows a name for. Upstream offers all of them and then
+ *    declines the ones `supportedLanguages` omits — with the "Saved" toast
+ *    outside that guard, so the editor is told their choice took while
+ *    nothing moved (see ../../../../../supportedLanguages.js).
+ *
+ * Nothing else about this component differs from upstream's. If that stops
+ * being true, say so here.
  */
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import map from 'lodash/map';
 import keys from 'lodash/keys';
+import filter from 'lodash/filter';
 import { defineMessages, useIntl } from 'react-intl';
 import { toast } from 'react-toastify';
 import { compose } from 'redux';
@@ -16,7 +31,7 @@ import { withCookies } from 'react-cookie';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
 import { Form } from '@plone/volto/components/manage/Form';
 import languages from '@plone/volto/constants/Languages.cjs';
-import { changeLanguage } from '@plone/volto/actions/language/language';
+import { setAdminLanguage } from '../../../../../actions';
 import { toGettextLang } from '@plone/volto/helpers/Utils/Utils';
 import config from '@plone/volto/registry';
 
@@ -49,15 +64,6 @@ const messages = defineMessages({
     id: 'Success',
     defaultMessage: 'Success',
   },
-  selectionLine: {
-    id: 'Selection line',
-    defaultMessage: 'Selection line',
-  },
-  selectionLineDescription: {
-    id: "The line Inka draws round the block you picked. Pick one that stands out on your site's colours. Only the line is drawn, the block's own colours stay as they are.",
-    defaultMessage:
-      "The line Inka draws round the block you picked. Pick one that stands out on your site's colours. Only the line is drawn, the block's own colours stay as they are.",
-  },
 });
 
 const PersonalPreferences = (props) => {
@@ -70,11 +76,11 @@ const PersonalPreferences = (props) => {
       const langFileName = toGettextLang(language);
       import(/* @vite-ignore */ '@root/../locales/' + langFileName + '.json')
         .then((locale) => {
-          dispatch(changeLanguage(language, locale.default));
+          dispatch(setAdminLanguage(language, locale.default));
         })
         .catch(() => {
           // If locale file doesn't exist, still switch language with empty locale
-          dispatch(changeLanguage(language, {}));
+          dispatch(setAdminLanguage(language, {}));
         });
     }
     toast.success(<Toast success title={intl.formatMessage(messages.saved)} />);
@@ -93,7 +99,7 @@ const PersonalPreferences = (props) => {
           {
             id: 'default',
             title: intl.formatMessage(messages.default),
-            fields: ['language', 'selection_line'],
+            fields: ['language'],
           },
         ],
         properties: {
@@ -101,12 +107,12 @@ const PersonalPreferences = (props) => {
             description: intl.formatMessage(messages.languageDescription),
             title: intl.formatMessage(messages.language),
             type: 'string',
-            choices: map(keys(languages), (lang) => [lang, languages[lang]]),
-          },
-          selection_line: {
-            title: intl.formatMessage(messages.selectionLine),
-            description: intl.formatMessage(messages.selectionLineDescription),
-            widget: 'selectionLine',
+            choices: map(
+              filter(keys(languages), (lang) =>
+                config.settings.supportedLanguages.includes(lang),
+              ),
+              (lang) => [lang, languages[lang]],
+            ),
           },
         },
         required: [],
