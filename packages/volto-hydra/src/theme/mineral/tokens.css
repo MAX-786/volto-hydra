@@ -139,9 +139,11 @@
   --color-accent-soft: #dcebe6;
   --color-accent-wash: #f1f7f5;
   /* What Inka draws over the site (selected ring, add button, resize
-   * handles): the editor's own pick in Preferences › Selection line, set on
-   * the root by utils/selectionColour.js; the accent until they pick one. */
+   * handles). The selected ring is two lines close together, as the site's
+   * own colours are not known: the accent, which shows on a light page, and
+   * just outside it the halo, a pale teal that shows on a dark one. */
   --inka-selection: var(--color-accent);
+  --inka-selection-halo: #cdeee6;
   --inka-selection-ink: var(--color-on-accent);
   --color-on-accent: #ffffff;
   --color-danger: #b4432f;

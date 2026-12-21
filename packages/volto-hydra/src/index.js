@@ -30,8 +30,6 @@ import {
   subscribeToAllowedBlocksListChanges,
 } from './utils/allowedBlockList';
 import ArrayAwareUrlWidget from './components/Widgets/ArrayAwareUrlWidget';
-import SelectionLineWidget from './components/Widgets/SelectionLineWidget';
-import { startSelectionColour } from './utils/selectionColour';
 import HiddenBlocksWidget from './components/Widgets/HiddenBlocksWidget';
 import HiddenObjectListWidget from './components/Widgets/HiddenObjectListWidget';
 import FieldMappingWidget from './components/Widgets/FieldMappingWidget';
@@ -306,11 +304,6 @@ const applyConfig = (config) => {
   // to this wrapper by installCopyFromTargetEnhancers, which renders the field's
   // real widget plus a per-field "reset to linked content" sync affordance.
   config.widgets.widget.copyFromTargetField = CopyFromTargetField;
-
-  // Preferences › Selection line: the colour Inka draws over the site, per
-  // browser (Paper 1.5). Applied on the admin's root as it boots.
-  config.widgets.widget.selectionLine = SelectionLineWidget;
-  startSelectionColour();
 
   // Add the slate block in the sidebar with proper initialization.
   // blockSchema is used by applyBlockDefaults to set initial values for new blocks.

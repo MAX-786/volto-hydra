@@ -400,10 +400,6 @@ import PageLayoutsSection from '../Sidebar/PageLayoutsSection';
 import ChildBlocksWidget from '../Sidebar/ChildBlocksWidget';
 import ParentBlocksWidget from '../Sidebar/ParentBlocksWidget';
 import { allowNextLeave } from '../Toolbar/leaving';
-import {
-  readSelectionColour,
-  SELECTION_EVENT,
-} from '../../utils/selectionColour';
 import { expandSidebar } from '../Sidebar/expandSidebar';
 import {
   assignTemplate,
@@ -3137,7 +3133,6 @@ const Iframe = (props) => {
                 blockPathMap: stripBlockPathMapForPostMessage(resendBlockPathMap),
                 conversionMap: getConversionMap(config.blocks.blocksConfig),
                 selectedBlockUid: selectedBlock,
-                selectionColour: readSelectionColour(),
                 slateConfig: {
                   hotkeys: config.settings.slate?.hotkeys || {},
                   toolbarButtons,
@@ -4969,7 +4964,6 @@ const Iframe = (props) => {
             blockPathMap: stripBlockPathMapForPostMessage(blockPathMap),
             conversionMap: getConversionMap(config.blocks.blocksConfig),
             selectedBlockUid: selectedBlock,
-            selectionColour: readSelectionColour(),
             slateConfig: { hotkeys: config.settings.slate?.hotkeys || {}, toolbarButtons },
           }, origin);
           pendingInitialDataRef.current = null;
@@ -5074,7 +5068,6 @@ const Iframe = (props) => {
           blockPathMap: stripBlockPathMapForPostMessage(blockPathMap),
           conversionMap: getConversionMap(config.blocks.blocksConfig),
           selectedBlockUid: selectedBlock,
-          selectionColour: readSelectionColour(),
           slateConfig: { hotkeys: config.settings.slate?.hotkeys || {}, toolbarButtons },
         }, origin);
         pendingInitialDataRef.current = null;
@@ -6206,20 +6199,6 @@ const Iframe = (props) => {
     postTemplateEditMode(nextEdit);
   };
 
-  // The selection colour changed in Preferences: the frame draws its own
-  // chrome (drop line, drag ghost), so it is told too.
-  useEffect(() => {
-    const onColour = (event) => {
-      if (!iframeOriginRef.current) return;
-      document.getElementById('previewIframe')?.contentWindow?.postMessage(
-        { type: 'SELECTION_COLOUR', colour: event.detail },
-        iframeOriginRef.current,
-      );
-    };
-    window.addEventListener(SELECTION_EVENT, onColour);
-    return () => window.removeEventListener(SELECTION_EVENT, onColour);
-  }, []);
-
   // Show or hide a block's empty optional fields on the canvas (#296, #765).
   // Hydra owns which blocks are revealed — it's edit state that must never reach
   // formData — so the admin sends the intent and reads the result back off
@@ -6839,9 +6818,11 @@ const Iframe = (props) => {
               top: `${iframeRect.top + rect.top - 2}px`,
               width: `${rect.width + 4}px`,
               height: `${rect.height + 4}px`,
-              // Mineral: the selected ring, 2px in the selection colour, radius 12.
+              // Mineral: the selected ring, radius 12: 2px of teal for light
+              // pages, with 2px of pale teal just outside it for dark ones.
               background: 'transparent',
               border: '2px solid var(--inka-selection)',
+              boxShadow: '0 0 0 2px var(--inka-selection-halo)',
               borderRadius: 12,
               pointerEvents: 'none',
               zIndex: 1,
@@ -6866,12 +6847,15 @@ const Iframe = (props) => {
               top: `${iframeTop + blockUI.rect.top - 2}px`,
               width: `${blockUI.rect.width + 4}px`,
               height: `${blockUI.rect.height + 4}px`,
-              // Mineral: selected is a 2px ring (radius 12) in the editor's
-              // selection colour, and nothing else: no fill, so the block keeps
-              // its own colours (Paper 1.5, "Selection line"). The same while
-              // typing; the field being typed in is marked by the underline below.
+              // Mineral: selected is a ring (radius 12) and nothing else: no
+              // fill, so the block keeps its own colours. Two lines close
+              // together, as the site's colours are not known: 2px of teal,
+              // which shows on a light page, and 2px of pale teal just outside
+              // it, which shows on a dark one. The same while typing; the
+              // field being typed in is marked by the underline below.
               background: 'transparent',
               border: '2px solid var(--inka-selection)',
+              boxShadow: '0 0 0 2px var(--inka-selection-halo)',
               borderRadius: 12,
               transition: 'border-color var(--motion-outline) var(--ease-out)',
               pointerEvents: 'none',
