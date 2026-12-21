@@ -103,7 +103,7 @@ test.describe('a save the CMS cannot take', () => {
     await expect.poll(navItems).toHaveLength(before.length + 1);
     const added = (await navItems()).find((uid) => !before.includes(uid))!;
 
-    await page.locator('#toolbar-save, button:has-text("Save")').first().click();
+    await helper.clickSave();
 
     // The alert is short, however many blocks: the save didn't happen, and how many to fix.
     const alert = page.locator('.Toastify__toast--error').filter({ hasText: "Can't save yet" });
@@ -160,7 +160,7 @@ test.describe('a save the CMS cannot take', () => {
     // still on its way from the page would otherwise land after the refusal's.
     await helper.waitForBlockSelectedInAdmin(second);
 
-    await page.locator('#toolbar-save, button:has-text("Save")').first().click();
+    await helper.clickSave();
 
     const alert = page.locator('.Toastify__toast--error').filter({ hasText: "Can't save yet" });
     await expect(alert).toContainText('2 blocks need fixing.', { timeout: 10000 });

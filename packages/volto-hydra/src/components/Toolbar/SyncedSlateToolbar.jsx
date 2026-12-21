@@ -1440,9 +1440,10 @@ const SyncedSlateToolbar = ({
 
   // Calculate how many buttons fit based on constrained width.
   // The toolbar reserves fixed-width affordances at both ends:
-  //   - Desktop, measured: drag handle 22 + step-up 32 (rendered whenever a
-  //     block is selected, on desktop too) + menu/⋯ 26 + the gaps, padding and
-  //     border = 92, plus the separator before step-up (SEPARATOR_WIDTH) = 102
+  //   - Desktop, measured in Mineral: drag handle 32 + step-up 32 (rendered
+  //     whenever a block is selected, on desktop too) + menu/⋯ 33 + the gaps
+  //     (2 each) and padding (2 left, 4 right) = 110, plus the separator
+  //     before step-up (SEPARATOR_WIDTH) = 120
   //   - Mobile  (@media max-width:767px): mobile-tablet.css HIDES the drag
   //     handle and SHOWS chevron-up/down (~64). And step-up-btn
   //     (~32) is rendered when any block is selected. Plus menu/⋯ (30) +
@@ -1462,7 +1463,7 @@ const SyncedSlateToolbar = ({
     window.matchMedia('(max-width: 767px)').matches;
   // A separator between groups: 1px line, 3px margin each side, the flex gap.
   const SEPARATOR_WIDTH = 10;
-  const FIXED_WIDTH = (isPhoneViewport ? 136 : 92) + SEPARATOR_WIDTH;
+  const FIXED_WIDTH = (isPhoneViewport ? 136 : 110) + SEPARATOR_WIDTH;
   const availableForButtons = constrainedMaxWidth - FIXED_WIDTH;
 
   // Format dropdown counts as ~1.5 buttons worth of space
